@@ -3901,10 +3901,11 @@ body.scr-train .lcPlate i{
 body.scr-listen #listen #lsChips{
   display:none!important;
 }
-/* 글자 마을 · 단어 숲 상단 총합 진행 알약 표시 (어떤 기차를 탈까? 등과 동일 톤) */
+/* 글자 마을 · 단어 숲 · 낱말 구출 상단 총합 진행 알약 표시 (어떤 기차를 탈까? 등과 동일 톤) */
 body.scr-vil #vil.map>.top #vilSub,
 body.scr-vil #vil.all>.top #vilSub,
-body.scr-words #words>.top #wdSub{
+body.scr-words #words>.top #wdSub,
+body.scr-wordq #wordq.choosing>.top #wqSub{
   display:inline-flex!important;
   position:static!important;
   margin-top:2px!important;
@@ -3918,19 +3919,23 @@ body.scr-words #words>.top #wdSub{
   box-shadow:0 2px 6px rgba(33,50,94,.08)!important;
   white-space:nowrap!important;
 }
+body.scr-wordq #wordq:not(.choosing)>.top #wqSub{display:none!important;}
 body.scr-vil #vil.map>.top,
 body.scr-vil #vil.all>.top,
-body.scr-words #words>.top{
+body.scr-words #words>.top,
+body.scr-wordq #wordq.choosing>.top{
   flex-wrap:wrap!important;
 }
 body.scr-vil #vil.map>.top .wrTopR,
 body.scr-vil #vil.all>.top .wrTopR,
-body.scr-words #words>.top .wrTopR{
+body.scr-words #words>.top .wrTopR,
+body.scr-wordq #wordq.choosing>.top .wrTopR{
   display:contents!important;
 }
 body.scr-vil #vil.map>.top #vilSub,
 body.scr-vil #vil.all>.top #vilSub,
-body.scr-words #words>.top #wdSub{
+body.scr-words #words>.top #wdSub,
+body.scr-wordq #wordq.choosing>.top #wqSub{
   order:3!important;
   margin-left:auto!important;
   margin-right:auto!important;
@@ -4157,7 +4162,7 @@ body.scr-words #words>.top #wdSub{
   <p class="say" id="lsSay"></p>
 </section>
 <section class="screen" id="wordq">
-  <div class="top"><button class="vback" id="wqBack" aria-label="단계 고르기로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#21325E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>홈</span></button><h1>낱말 구출</h1><div class="wrTopR"><button class="wqBook" id="wqBook">📖 낱말 도감</button></div></div>
+  <div class="top"><button class="vback" id="wqBack" aria-label="단계 고르기로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#21325E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>홈</span></button><h1>낱말 구출</h1><div class="wrTopR"><button class="wqBook" id="wqBook">📖 낱말 도감</button><span class="badge" id="wqSub"></span></div></div>
   <div class="road tRoad"><div class="gauge" id="wqGauge"></div><div class="runner" id="wqRunner"></div><div class="goal" id="wqGoal"></div></div>
   <div class="tIntro" id="wqIntro"><div class="tiS tiH"><span class="tiB" id="wqIntroHB"></span><div class="tiF" id="wqIntroH"></div></div><div class="tiS tiV"><span class="tiB" id="wqIntroVB"></span><div class="tiF" id="wqIntroV"></div></div></div>
   <div class="wqMain" id="wqMain"><div class="wqAsk"><span class="wqPic" id="wqPic"></span><button class="spk" id="wqSpk" aria-label="다시 듣기"><svg viewBox="0 0 24 24" fill="none" stroke="#21325E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg></button><button class="lsHint" id="wqHint" aria-label="힌트">💡 힌트</button></div><div class="wqSlots" id="wqSlots"></div><div class="wqOpts" id="wqOpts"></div></div>
@@ -5484,7 +5489,7 @@ const lsChoose=()=>{cardIntroStop('ls');LS.busy=true;LS.n=0;$('listen').classLis
  $('lsSky').innerHTML=[7,8,1,4,2,3].map((k,gi)=>{const o=stOpen(k),tot=lsTot(k),dn=((P.lsDone||{})[k]||[]).filter(x=>tot.includes(x)).length,T=Math.max(tot.length,1);
   const pc=Math.round(dn/T*100),full=tot.length&&dn>=tot.length;
   return `<button class="trChoice lsChoice${o?'':' lock'}${full?' full':''}" data-k="${k}" style="--sc:${o?STG[k].c:'#B8B8C8'};--d:${gi*.4}s"><span class="lbBall"><span class="lbFill" style="height:${pc}%"></span><span class="lbShine"></span><span class="lbTxt">${ic[k]==='각'?'<span class="batChar" data-ch="각">각</span>':ic[k]}</span>${o?'':'<span class="lbLock">🔒</span>'}${full?'<span class="lbStar">⭐</span>':''}</span>${(P.lsRnd||{})[k]?`<span class="lbMedal">${P.lsRnd[k]>3?`🏅<b>×${P.lsRnd[k]}</b>`:'🏅'.repeat(P.lsRnd[k])}</span>`:''}<span class="lbKnot"></span><span class="lbStr"></span><span class="lbTag"><b><i>${lsL(k).n}</i></b><span class="tcN">${(P.lsRnd||{})[k]?`<em class="lbLap">${P.lsRnd[k]+1}바퀴</em>`:''}${dn}/${tot.length}</span></span></button>`}).join('');
- $('lsSub').textContent='어떤 풍선을 터뜨릴까?'};
+ {let lf=0,lt=0;[7,8,1,4,2,3].forEach(k=>{const tot=lsTot(k);lt+=tot.length;lf+=(P.lsRnd||{})[k]?tot.length:((P.lsDone||{})[k]||[]).filter(x=>tot.includes(x)).length});$('lsSub').textContent='소리 '+lf+'/'+lt}};
 const lsGo=k=>{LS.st=k;P.lsSt=k;save();$('listen').classList.remove('choosing');$('lsSky').innerHTML='';LS.n=0;lsDraw();cardIntro('ls','히히, 풍선을 다 섞었지롱!',()=>lsStart())};
 $('lsSky').addEventListener('click',e=>{const c=e.target.closest('.lsChoice');if(!c)return;e.stopImmediatePropagation();if(c.closest('.picked'))return;const k=+c.dataset.k;if(!stOpen(k)){boing();c.classList.remove('nope');void c.offsetWidth;c.classList.add('nope');speak(stLockMsg(k));return}hush();$('lsSky').classList.add('picked');c.classList.add('popGo');tone([523,659,784]);setTimeout(()=>{$('lsSky').classList.remove('picked');lsGo(k)},650)},true);
 $('lsBack').addEventListener('click',()=>{tone([523,659]);if($('listen').classList.contains('choosing'))return goHome();lsChoose();speak('어떤 풍선을 터뜨릴까?')});
@@ -5529,7 +5534,7 @@ const wqHeroAt=(h,l,anim)=>{const f=document.querySelector(`#wqYard .wqFloe[data
 const wqAllDone=()=>[1,2,3,4,5].every(wqDoneF);
 const wqChoose=keep=>{cardIntroStop('wq');$('wordq').classList.add('choosing');$('wqMain').style.visibility='hidden';const sel=wqSelF(),hv=HEROES[P.hero],gold=wqAllDone();
  $('wqYard').innerHTML=`<div class="wqScene"><div class="wqSea"><i></i><i></i><i></i></div>${[1,2,3,4,5].map(wqFloe).join('')}<span class="wqFlag">${gold?'🏆':'🏁'}</span><span class="wqHero" id="wqHero">${hv?hv.svg:''}</span><div class="wqStarBox" id="wqStarBox"></div></div><div class="wqFoot">${gold?'<b class="wqGold">🏆 낱말 구출 완성!</b>':''}</div>`;
- requestAnimationFrame(()=>{wqHeroAt($('wqHero'),sel,false);if(keep&&!wqCard(sel))wqShowStars(sel)});$('wqSay').textContent='얼음을 골라 봐!'};
+ requestAnimationFrame(()=>{wqHeroAt($('wqHero'),sel,false);if(keep&&!wqCard(sel))wqShowStars(sel)});{let wh=0,wt=0;[1,2,3,4,5].forEach(f=>{const pg=wqProgF(f);wh+=pg.have;wt+=pg.tot});$('wqSub').textContent='구한 낱말 '+wh+'/'+wt};$('wqSay').textContent='얼음을 골라 봐!'};
 const wqShowStars=f=>{const bx=$('wqStarBox'),fl=document.querySelector(`#wqYard .wqFloe[data-l="${f}"]`);if(!bx||!fl)return;const sc=bx.parentElement.getBoundingClientRect(),fr=fl.getBoundingClientRect();
  bx.innerHTML=wqStars(f);bx.dataset.f=f;bx.classList.remove('on');void bx.offsetWidth;bx.classList.add('on');
  bx.style.left='50%';bx.style.top='auto';bx.style.bottom='10px';document.querySelectorAll('#wqYard .wqFloe').forEach(x=>x.classList.toggle('dim',+x.dataset.l!==f));$('wqSay').textContent=WQ_F[f]+' — 별을 골라 봐!'};
@@ -5673,7 +5678,7 @@ const trFace=(k,sub,gi)=>{const o=stOpen(k),pg=trProg(k),cur=P.allOpen?3:Math.mi
 const lcPick=(k,l)=>{const t=document.querySelector(`#trYard .lcT[data-k="${k}"]`);if(!t)return;t.querySelectorAll('.lcLamp').forEach(x=>x.classList.toggle('on',+x.dataset.l===l));const h=t.querySelector('.lcHand');const tgt=t.querySelector(`.lcLamp[data-l="${l}"]`);if(h&&tgt)tgt.appendChild(h);const g=t.querySelector('.lcGo');if(g){g.dataset.l=l;g.querySelector('.lcGoS').innerHTML=lcStars(l,'#FFD23F')}};
 const trChoose=()=>{cardIntroStop('tr');$('train').classList.remove('hideW','reveal');TR.play=0;TR.list=[];TR.n=0;TR.busy=true;$('train').classList.add('choosing');$('trTrain').style.transition='none';$('trTrain').classList.remove('leave','enter');$('trTrain').innerHTML='';$('trPic').textContent='';$('trWord').textContent='';
  const card=(k,ic,sub)=>{const o=stOpen(k),pg=trProg(k),tot=pg.tot,dn=pg.have,full=pg.lv>3,sel=trSelLv(k),lvB=`<span class="tlLv">${pg.lv>3?'🏆 금별 완성':TR_LV[pg.lv]}</span>`,_x=`<span class="tlLvs">${[1,2,3].map(l=>`<span class="tlLvC${l===sel?' on':''}${l>Math.min(3,pg.lv)?' lk':''}${l<pg.lv?' ok':''}" data-lv="${l}" data-k="${k}">${TR_REW[l]}<span class="tlT"> ${TR_LV[l].split(' ').slice(1).join(' ')}</span>${l<pg.lv?' ✓':''}</span>`).join('')}</span>`;return `<button class="trChoice trLane${o?'':' lock'}${full?' full':''}" data-k="${k}" style="--sc:${o?STG[k].c:'#B8B8C8'};--p:${(dn/tot).toFixed(3)}"><span class="tlSign"><b><i>${STG[k].n}</i>${STG[k].t} 기차</b><small>${sub}</small></span><span class="tlTrack">${lvB}<span class="tlRail"></span><span class="tlTrain"><span class="tlCar">${ic}</span><i class="cp"></i><span class="tlEng">${trEngine}</span></span><span class="tlSt"><span class="tlFlag">${full?'🏆':TR_REW[pg.lv]}</span><span class="tcN">${full?'완성':dn+'/'+tot}</span></span></span>${o?'':'<em>🔒</em>'}</button>`};
- $('trYard').innerHTML=`<div class="lcWrap">${trFace(4,'고 + ㅁ = 곰',0)}${trFace(6,'다 + ㄹ ㄱ = 닭',1)}</div>`;stChips($('trChips'),[4,6],0,k=>{trGo(k)});roadDraw('tr',0,8,false);$('trSub').textContent='어떤 기차를 탈까?'};
+ $('trYard').innerHTML=`<div class="lcWrap">${trFace(4,'고 + ㅁ = 곰',0)}${trFace(6,'다 + ㄹ ㄱ = 닭',1)}</div>`;stChips($('trChips'),[4,6],0,k=>{trGo(k)});roadDraw('tr',0,8,false);{let tf=0,tt=0;[4,6].forEach(k=>{const pg=trProg(k),T=pg.tot;tt+=T*3;tf+=pg.lv>3?T*3:(pg.lv-1)*T+pg.have});$('trSub').textContent='기차 '+tf+'/'+tt}};
 const trGo=k=>{TR.st=k;P.trSt=k;save();$('train').classList.remove('choosing');$('trYard').innerHTML='';TR.list=[];roadDraw('tr',0,k===6?TRW[6].length:TR_N,false);cardIntro('tr','히히, 기차 받침을 내가 다 떼어 버렸지롱!',()=>trStart())};
 $('trYard').addEventListener('click',e=>{const c=e.target.closest('.trChoice');if(!c)return;e.stopImmediatePropagation();if($('trYard').classList.contains('picked'))return;const k=+c.dataset.k;if(!stOpen(k)){boing();c.classList.remove('nope');void c.offsetWidth;c.classList.add('nope');speak(stLockMsg(k));return}if(trS(k).lv>1){tone([523,659]);trPickOpen(k);return}trDepart(k,1)},true);
 const trDepart=(k,l)=>{hush();P.trSel=P.trSel||{};P.trSel[k]=l;save();trChoose();const c=document.querySelector(`#trYard .lcT[data-k="${k}"]`);$('trYard').classList.add('picked');if(c){c.classList.add('dep');const lp=c.querySelector(`.lcLamp[data-l="${l}"]`);lp&&lp.classList.add('fire')}chooSfx();let tA=0,tB=0,tG=0;const tgo=()=>{if(tG||!tA||!tB)return;tG=1;$('trYard').classList.remove('picked','leaving');trGo(k)};const dk=vPick('depart');setTimeout(()=>{if(dk)playClip(dk,()=>{tB=1;tgo()});else heroSay('칙칙폭폭, 출발!',()=>{tB=1;tgo()})},150);setTimeout(()=>{tB=1;tgo()},4500);setTimeout(()=>$('trYard').classList.add('leaving'),850);setTimeout(()=>{tA=1;tgo()},1250)};
