@@ -2257,9 +2257,25 @@ body.scr-write #write>:first-child{margin-left:0!important;}
   width:33px!important;height:33px!important;min-height:0!important;min-width:0!important;padding:0!important;
   border:0!important;border-radius:50%!important;box-shadow:0 2px 5px rgba(33,50,94,.22)!important;flex:none!important;
 }
-#write .pen.on{
-  outline:0!important;transform:none!important;
-  box-shadow:0 0 0 2.5px #FFF8EE, 0 0 0 5.5px #FF7A3D, 0 2px 5px rgba(33,50,94,.2)!important;
+#write .pen.on,
+body.scr-write #write .vbar .pens .pen.on{
+  outline:0!important;
+  transform:scale(1.16)!important;
+  position:relative!important;
+  z-index:2!important;
+  box-shadow:0 0 0 3px #FFFDF8, 0 0 0 6px #FF7A3D, 0 4px 10px rgba(33,50,94,.25)!important;
+}
+body.scr-write #write .vbar .pens .pen.on::after{
+  content:'✓';
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-size:17px;
+  font-weight:900;
+  line-height:1;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
 }
 #write .wrBar>button:not(#wrDone):not(.frOnly),#write .wrBar>button.frOnly{
   align-items:center!important;justify-content:center!important;gap:2px;
