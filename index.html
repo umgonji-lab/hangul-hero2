@@ -3882,10 +3882,10 @@ body.scr-fac #fac .fXv{
 /* 각 기차 기관차 명패(③ 각 · ⑥ 닭): 모바일 12px → 큼직하게 확대 */
 body.scr-train .lcPlate{
   top:12.5%!important;
-  font-size:clamp(22px,6.2vw,32px)!important;
+  font-size:clamp(24px,6.8vw,34px)!important;
   font-weight:700!important;
-  padding:4px 16px 4px 8px!important;
-  gap:8px!important;
+  padding:4px 20px!important;
+  gap:0!important;
   line-height:1.15!important;
   border:2.5px solid #21325E!important;
   background:#FFFDF8!important;
@@ -5635,7 +5635,7 @@ ${[68,84,100,116,132].map(x=>`<path d="M${x} 209 L${(x+(100-x)*.22).toFixed(1)} 
 const trFace=(k,sub,gi)=>{const o=stOpen(k),pg=trProg(k),cur=P.allOpen?3:Math.min(3,pg.lv),sel=o?trSelLv(k):0,gold=pg.lv>3,col=o?STG[k].c:'#A9A9B8';
  const lamp=l=>{const lk=!o||l>cur,done=l<pg.lv,now=!lk&&!done&&l===Math.min(3,pg.lv),[x,y]=LC_POS[l];return `<button class="lcLamp${l===3?' top':''}${lk?' lk':''}${done?' ok':''}${now?' now':''}${l===sel?' on':''}" data-k="${k}" data-l="${l}" style="left:${x}%;top:${y}%" aria-label="${RT_NM[l]}${lk?' 잠김':''}"><span class="lcBeam"></span><span class="lcGlass">${lk?RT_LOCK:lcStars(l,l===3?'#FFC233':'#FFD23F')}</span>${done?`<i class="lcCnt ok">${pg.tot}/${pg.tot}</i>`:now&&!gold?`<i class="lcCnt">${pg.have}/${pg.tot}</i>`:''}<span class="lcTag">${RT_NM[l]}</span>${l===sel&&!lk?'<span class="lcHand" aria-hidden="true">👆</span>':''}</button>`};
  const st=!o?`<span class="lcLock">${RT_LOCK}<span>${stLockMsg(k)}</span></span>`:'';
- return `<div class="lcT${o?'':' lock'}${gold?' gold':''}" data-k="${k}" style="--sc:${col};--gi:${gi}"><div class="lcFace">${LC_SVG(k)}<span class="lcPlate"><i>${STG[k].n}</i>${(STG[k].t==='각'||STG[k].t==='닭')?`<span class="batChar" data-ch="${STG[k].t}">${STG[k].t}</span>`:STG[k].t}</span>${lamp(3)}${lamp(1)}${lamp(2)}</div><div class="lcFoot">${st}${o?`<button class="lcGo" data-k="${k}" data-l="${sel}"><span class="lcGoS">${lcStars(sel,'#FFD23F')}</span>출발!</button>`:''}</div></div>`};
+ return `<div class="lcT${o?'':' lock'}${gold?' gold':''}" data-k="${k}" style="--sc:${col};--gi:${gi}"><div class="lcFace">${LC_SVG(k)}<span class="lcPlate">${(STG[k].t==='각'||STG[k].t==='닭')?`<span class="batChar" data-ch="${STG[k].t}">${STG[k].t}</span>`:STG[k].t}</span>${lamp(3)}${lamp(1)}${lamp(2)}</div><div class="lcFoot">${st}${o?`<button class="lcGo" data-k="${k}" data-l="${sel}"><span class="lcGoS">${lcStars(sel,'#FFD23F')}</span>출발!</button>`:''}</div></div>`};
 const lcPick=(k,l)=>{const t=document.querySelector(`#trYard .lcT[data-k="${k}"]`);if(!t)return;t.querySelectorAll('.lcLamp').forEach(x=>x.classList.toggle('on',+x.dataset.l===l));const h=t.querySelector('.lcHand');const tgt=t.querySelector(`.lcLamp[data-l="${l}"]`);if(h&&tgt)tgt.appendChild(h);const g=t.querySelector('.lcGo');if(g){g.dataset.l=l;g.querySelector('.lcGoS').innerHTML=lcStars(l,'#FFD23F')}};
 const trChoose=()=>{cardIntroStop('tr');$('train').classList.remove('hideW','reveal');TR.play=0;TR.list=[];TR.n=0;TR.busy=true;$('train').classList.add('choosing');$('trTrain').style.transition='none';$('trTrain').classList.remove('leave','enter');$('trTrain').innerHTML='';$('trPic').textContent='';$('trWord').textContent='';
  const card=(k,ic,sub)=>{const o=stOpen(k),pg=trProg(k),tot=pg.tot,dn=pg.have,full=pg.lv>3,sel=trSelLv(k),lvB=`<span class="tlLv">${pg.lv>3?'🏆 금별 완성':TR_LV[pg.lv]}</span>`,_x=`<span class="tlLvs">${[1,2,3].map(l=>`<span class="tlLvC${l===sel?' on':''}${l>Math.min(3,pg.lv)?' lk':''}${l<pg.lv?' ok':''}" data-lv="${l}" data-k="${k}">${TR_REW[l]}<span class="tlT"> ${TR_LV[l].split(' ').slice(1).join(' ')}</span>${l<pg.lv?' ✓':''}</span>`).join('')}</span>`;return `<button class="trChoice trLane${o?'':' lock'}${full?' full':''}" data-k="${k}" style="--sc:${o?STG[k].c:'#B8B8C8'};--p:${(dn/tot).toFixed(3)}"><span class="tlSign"><b><i>${STG[k].n}</i>${STG[k].t} 기차</b><small>${sub}</small></span><span class="tlTrack">${lvB}<span class="tlRail"></span><span class="tlTrain"><span class="tlCar">${ic}</span><i class="cp"></i><span class="tlEng">${trEngine}</span></span><span class="tlSt"><span class="tlFlag">${full?'🏆':TR_REW[pg.lv]}</span><span class="tcN">${full?'완성':dn+'/'+tot}</span></span></span>${o?'':'<em>🔒</em>'}</button>`};
