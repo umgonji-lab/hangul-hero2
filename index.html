@@ -3837,6 +3837,43 @@ body.scr-write #write.blankTab #wrPad{
   border-color:#E2D4C0!important;
   color:#5E5245!important;
 }
+
+/* ── 아이 눈높이 메뉴 개편: 받침 글자 하단 초록 강조 + 큰 대표 글자 + 심플 얼음판 배지 ── */
+#write .wrTabs #wrT6 .batChar{
+  position:relative;display:inline-block;line-height:1;
+}
+#write .wrTabs #wrT6 .batChar::after{
+  content:attr(data-ch);
+  position:absolute;left:0;top:0;right:0;bottom:0;
+  color:#1E9E5C;
+  clip-path:inset(54% 0 0 0);
+  pointer-events:none;
+}
+#write .wrTabs #wrT6.on .batChar::after{
+  color:#C6FFE0;
+}
+#write .wrTabs .vb{
+  font-size:clamp(16px,4.4vw,20px)!important;
+  letter-spacing:-.01em;
+}
+body.scr-wordq #wqYard .wqJB{
+  font-size:clamp(22px,3.6vw,34px)!important;
+  font-weight:700!important;
+  letter-spacing:-.02em;
+}
+body.scr-wordq #wqYard .wqTagMin{
+  padding:2px 10px!important;
+  min-width:auto!important;
+  gap:0!important;
+}
+body.scr-wordq #wqYard .wqTagMin em{
+  font-size:13.5px!important;
+  font-weight:700!important;
+}
+body.scr-fac #fac .fXv{
+  font-size:clamp(18px,4.2vw,23px)!important;
+  letter-spacing:.02em;
+}
 </style>
 </head>
 <body>
@@ -4022,7 +4059,7 @@ body.scr-write #write.blankTab #wrPad{
 </section>
 <section class="screen" id="write">
   <div class="top"><h1>따라 써 봐</h1><div class="wrTopR"><button class="buddy" aria-label="내 영웅"></button><button class="vb frOnly" id="artBtn"><span class="inkIco" aria-hidden="true">🖼️</span><span class="inkT">내 그림</span><b id="artCnt"></b></button><button class="vb" id="inkBtn"><span class="inkIco" aria-hidden="true">📒</span><span class="inkT">내 글자</span><b id="inkCnt"></b></button><span class="badge" id="wrSub"></span></div></div>
-  <div class="wrTabs"><button class="vb wrTB" id="wrT9"><i class="tn" style="background:#8A8FA3">🎨</i>백지 연습</button><button class="vb" id="wrT1"><i class="tn" style="background:#E63946">1</i>자음</button><button class="vb" id="wrT2"><i class="tn" style="background:#E63946">1</i>모음</button><button class="vb" id="wrT3"><i class="tn" style="background:#E63946">1</i>글자</button><button class="vb wrTx" id="wrT4" data-t="3"><i class="tn" style="background:#7A4FD0">2</i>쌍둥이</button><button class="vb wrTx" id="wrT5" data-t="4"><i class="tn" style="background:#1D6FC4">3</i>겹모음</button><button class="vb wrTx" id="wrT6" data-t="5"><i class="tn" style="background:#1E9E5C">4</i>받침</button></div>
+  <div class="wrTabs"><button class="vb wrTB" id="wrT9"><i class="tn" style="background:#8A8FA3">🎨</i>백지 연습</button><button class="vb" id="wrT1"><i class="tn" style="background:#E63946">1</i>ㄱㄴㄷ</button><button class="vb" id="wrT2"><i class="tn" style="background:#E63946">1</i>ㅏㅑㅓ</button><button class="vb" id="wrT3"><i class="tn" style="background:#E63946">1</i>가나다</button><button class="vb wrTx" id="wrT4" data-t="3"><i class="tn" style="background:#7A4FD0">2</i>ㄲㄸㅃ</button><button class="vb wrTx" id="wrT5" data-t="4"><i class="tn" style="background:#1D6FC4">3</i>ㅐㅔㅘ</button><button class="vb wrTx" id="wrT6" data-t="5"><i class="tn" style="background:#1E9E5C">4</i><span class="batChar" data-ch="각">각</span></button></div>
   <div class="wrStrip" id="wrStrip"></div>
   <div class="wrMain"><div class="wrPad" id="wrPad"><canvas id="wrG"></canvas><canvas id="wrCv"></canvas><button class="wrModel" id="wrModel" aria-label="글자 보기"></button><i class="stamp" id="stamp">참 잘<br>썼어요</i><span class="wrPeek" id="wrPeek" aria-hidden="true"></span></div><div class="vbar wrBar"><span class="pens" id="pens" role="group" aria-label="글자 색"></span><span class="wrSizes frOnly" id="wrSizes" role="group" aria-label="선 굵기"><button type="button" class="wrSz" data-w="0.014" aria-label="가늘게"><i style="width:7px;height:7px"></i></button><button type="button" class="wrSz on" data-w="0.028" aria-label="보통"><i style="width:12px;height:12px"></i></button><button type="button" class="wrSz" data-w="0.052" aria-label="굵게"><i style="width:18px;height:18px"></i></button></span><button id="wrNew" class="frOnly">🗒️ 새 종이</button><button id="wrSave" class="go2 frOnly">💾 저장</button><button id="wrBlank">📄 백지</button><button id="wrShow">순서 보기</button><button id="wrDot">점선 보기</button><button id="wrClear" aria-label="지우개"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#21325E" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-5px;margin-right:6px"><path d="M14 4l6 6-9 9H6l-3-3z" fill="#FF8FA3"/><path d="M9 9l6 6" /><path d="M11 19h9"/></svg>지우개</button><button class="go2" id="wrDone">다 썼어!</button></div></div>
   <p class="say" id="wrSay"></p>
@@ -4270,7 +4307,7 @@ const GOLDN=()=>Object.values(P.gold||{}).reduce((a,x)=>a+x.length,0);
 // 매번 다르게: 모음 4개(옆 2, 아래 2), 보기, 정답 위치, 상황 이야기를 섞음
 const ALLV=['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ'],VS=['ㅏ','ㅑ','ㅓ','ㅕ','ㅣ'],VT=['ㅗ','ㅛ','ㅜ','ㅠ','ㅡ'],PICKC=['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 // 동네: 1 기본 · 2 쌍둥이 · 3 모음 · 4 받침 (집 하나 = 창문 10개)
-const TOWNS=[{n:'자음 마을',col:'#E63946',roof:'#E63946',plate:'가'},{n:'쌍둥이 마을',col:'#7A4FD0',roof:'#8E5BD9',plate:'까'},{n:'합체 모음 마을',col:'#1D6FC4',roof:'#1D7FE0',plate:'개'},{n:'받침 마을',col:'#1E9E5C',roof:'#2BB673',plate:'각'},{n:'모음 마을',col:'#D9822B',roof:'#F08A24',plate:'아'}];
+const TOWNS=[{n:'가 마을',col:'#E63946',roof:'#E63946',plate:'가'},{n:'까 마을',col:'#7A4FD0',roof:'#8E5BD9',plate:'까'},{n:'개 마을',col:'#1D6FC4',roof:'#1D7FE0',plate:'개'},{n:'각 마을',col:'#1E9E5C',roof:'#2BB673',plate:'각'},{n:'아 마을',col:'#D9822B',roof:'#F08A24',plate:'아'}];
 const TORD=[4,0,3,1,2],TRK=t=>TORD.indexOf(t);
 const JI={'ㄱ':1,'ㄴ':4,'ㄹ':8,'ㅁ':16,'ㅂ':17,'ㅅ':19,'ㅇ':21},sylJ=(c,v,b)=>String.fromCharCode(syl(c,v).charCodeAt(0)+(b?JI[b]:0)),MC10=['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅎ'];
 const MISSIONS=[
@@ -4421,7 +4458,7 @@ $('selGo').addEventListener('click',()=>{P.hero=pickH;P.name=$('kidName').value.
 
 // 2. 홈
 const homeExtra=()=>{let lf=0,lt=0;[7,8,1,2,3,4].forEach(k=>{const tot=lsTot(k);lt+=tot.length;lf+=(P.lsRnd||{})[k]?tot.length:((P.lsDone||{})[k]||[]).filter(x=>tot.includes(x)).length});$('wbL').style.width=(lt?Math.round(lf/lt*100):0)+'%';$('wnL').textContent='소리 '+lf+'/'+lt;
- let tf=0,tt=0;[4,6].forEach(k=>{const pg=trProg(k),T=pg.tot;tt+=T*3;tf+=pg.lv>3?T*3:(pg.lv-1)*T+pg.have});$('wbT').style.width=Math.round(tf/tt*100)+'%';$('wnT').textContent=stOpen(4)?'기차 '+tf+'/'+tt:'🔒 받침 마을';$('wTrain').classList.toggle('locked',!stOpen(4))};
+ let tf=0,tt=0;[4,6].forEach(k=>{const pg=trProg(k),T=pg.tot;tt+=T*3;tf+=pg.lv>3?T*3:(pg.lv-1)*T+pg.have});$('wbT').style.width=Math.round(tf/tt*100)+'%';$('wnT').textContent=stOpen(4)?'기차 '+tf+'/'+tt:'🔒 각 마을';$('wTrain').classList.toggle('locked',!stOpen(4))};
 const goHome=greet=>{const h=HEROES[P.hero],t=tgt();$('homeHero').innerHTML=h.svg;$('homeVil').innerHTML=VIL.eat(t);$('homeTitle').textContent=callName()+', 오늘은 어디로 출동할까?';
  const ct=TCUR(),aM=TORD.reduce((a,t)=>a+TMADE(t),0),aA=TORD.reduce((a,t)=>a+TALL(t),0),aG=TORD.reduce((a,t)=>a+TGOLD(t),0),pr=[[aM,aA,'글자'],[P.words.length,[0,1,2,3].filter(TOPEN).reduce((a,z)=>a+ZW(z).length,0),'단어'],[TRALL().reduce((a,k)=>a+Math.min(3,+P.trace[k]||0),0),TRALL().length*3,'별'],[Math.min(P.fac||0,50),50,'합체']];[pr[2],pr[3]]=[pr[3],pr[2]];pr.forEach(([n,m,u],i)=>{$('wb'+(i+1)).style.width=Math.round(n/m*100)+'%';$('wn'+(i+1)).textContent=u+' '+n+'/'+m});
  try{homeExtra()}catch(e){}
@@ -4604,7 +4641,7 @@ const WZ={};
  ['가방',`<path d="M36 34 v-10 q0 -10 14 -10 q14 0 14 10 v10" stroke="#21325E" stroke-width="5" fill="none"/><rect x="16" y="32" width="68" height="56" rx="10" fill="#1D7FE0" ${S3}/><rect x="30" y="56" width="40" height="22" rx="5" fill="#7AD3FF" ${S3}/><rect x="44" y="50" width="12" height="10" rx="2" fill="#FFC300" ${S3}/>`],
  ['낙타',`<path d="M14 66 q4 -24 22 -26 q8 -22 18 0 q8 -18 18 0 q10 -4 14 -24 q12 0 12 10 q-6 4 -8 4 q-2 30 -10 36 v24M30 66 v24M44 66 v24M64 66 v24" fill="#E0B07A" ${S3} stroke-linejoin="round"/><path d="M14 66 h66" ${S3}/><circle cx="90" cy="20" r="2.5" fill="#21325E"/>`],
  ['사랑',`<path d="M50 88 s-38 -22 -38 -50 a20 20 0 0 1 38 -10 a20 20 0 0 1 38 10 c0 28 -38 50 -38 50z" fill="#E63946" ${S3}/><ellipse cx="32" cy="36" rx="5" ry="9" fill="#fff" opacity=".5"/>`]]]].forEach(([z,L])=>L.forEach(x=>{WORDS.push(x);WZ[x[0]]=z}));
-const WZN=['자음 숲','쌍둥이 숲','합체 모음 숲','받침 숲'],wz=w=>WZ[w]||0,ZW=z=>WORDS.map(x=>x[0]).filter(w=>wz(w)===z),ZDONE=z=>ZW(z).filter(w=>P.words.includes(w)).length;
+const WZN=['가 숲','까 숲','개 숲','각 숲'],wz=w=>WZ[w]||0,ZW=z=>WORDS.map(x=>x[0]).filter(w=>wz(w)===z),ZDONE=z=>ZW(z).filter(w=>P.words.includes(w)).length;
 // 숲속 친구 (단어 3개마다 한 마리)
 const FRIENDS=[['다람쥐','<ellipse cx="62" cy="52" rx="20" ry="30" fill="#C9763A" stroke="#21325E" stroke-width="3" transform="rotate(20 62 52)"/><circle cx="38" cy="62" r="20" fill="#E0A458" stroke="#21325E" stroke-width="3"/><circle cx="32" cy="42" r="14" fill="#E0A458" stroke="#21325E" stroke-width="3"/><circle cx="28" cy="40" r="2.5" fill="#21325E"/><path d="M28 30 l-2 -8 l8 6z" fill="#E0A458" stroke="#21325E" stroke-width="2.5"/>'],
  ['부엉이','<ellipse cx="50" cy="58" rx="28" ry="32" fill="#8A5530" stroke="#21325E" stroke-width="3"/><circle cx="38" cy="46" r="11" fill="#fff" stroke="#21325E" stroke-width="3"/><circle cx="62" cy="46" r="11" fill="#fff" stroke="#21325E" stroke-width="3"/><circle cx="38" cy="46" r="5" fill="#21325E"/><circle cx="62" cy="46" r="5" fill="#21325E"/><path d="M46 58 l4 6 l4 -6z" fill="#FFC300" stroke="#21325E" stroke-width="2"/><path d="M26 30 l6 -12 l6 12M62 30 l6 -12 l6 12" fill="#8A5530" stroke="#21325E" stroke-width="2.5"/>'],
@@ -4755,8 +4792,8 @@ let fXb=false,fHitN=0,fMode=1,fTgt='',fc=null,fv=null,fb=null,fMiss=0,fBusy=fals
 let fPrev='';const facPick=()=>{let y;do{y=rnd(ALLSYL())}while(y===fPrev);fPrev=y;return y};
 const facDraw=()=>{const F=$('fac');F.classList.toggle('hasany',!!(fc||fv||fb));F.classList.toggle('free',fMode===2);F.classList.toggle('bt',false);F.classList.toggle('hasb',fMode===2&&!!fb);
  $('fM1').classList.toggle('on',fMode===1);$('fM2').classList.toggle('on',fMode===2);$('fT').textContent=fTgt;
- const CL=fMode===2&&fXb?Object.keys(COMP):fMode===2&&fXc?XC:Object.keys(CH);$('fRowC').innerHTML=CL.map(c=>`<button data-c="${c}" class="${c===fc&&!fXb?'sel':''}${fXb?' gb2':''}${fMode===2&&fb&&(c===fb||(!fXb&&(COMP[fb]||[]).includes(c)))?' selb':''}" aria-label="${NAME[c]}">${c}</button>`).join('')+(fMode===2?(fXb?`<button class="fXv" id="fXb" aria-label="기본 자음">ㄱㄴ<small>기본</small></button>`:`<button class="fXv" id="fXc" aria-label="${fXc?'기본 자음':'쌍자음 보기'}">${fXc?'ㄱㄴ<small>기본</small>':'ㄲㄸ<small>더 보기</small>'}</button>`+(fXc?'':`<button class="fXv fXbB" id="fXb" aria-label="겹받침 보기">ㄺㄳ<small>겹받침</small></button>`)):'');
- const VL=fMode===2&&fXv?XV:ALLV;$('fRowV').innerHTML=VL.map(v=>`<button data-v="${v}" class="${v===fv?'sel':''}" aria-label="${NAME[v]}">${v}</button>`).join('')+(fMode===2?`<button class="fXv" id="fXv" aria-label="${fXv?'기본 모음':'다른 모음 더 보기'}">${fXv?'ㅏㅓ<small>기본</small>':'ㅐㅘ<small>더 보기</small>'}</button>`:'');
+ const CL=fMode===2&&fXb?Object.keys(COMP):fMode===2&&fXc?XC:Object.keys(CH);$('fRowC').innerHTML=CL.map(c=>`<button data-c="${c}" class="${c===fc&&!fXb?'sel':''}${fXb?' gb2':''}${fMode===2&&fb&&(c===fb||(!fXb&&(COMP[fb]||[]).includes(c)))?' selb':''}" aria-label="${NAME[c]}">${c}</button>`).join('')+(fMode===2?(fXb?`<button class="fXv" id="fXb" aria-label="기본 자음">ㄱㄴ</button>`:`<button class="fXv" id="fXc" aria-label="${fXc?'기본 자음':'쌍자음 보기'}">${fXc?'ㄱㄴ':'ㄲㄸ'}</button>`+(fXc?'':`<button class="fXv fXbB" id="fXb" aria-label="겹받침 보기">ㄺㄳ</button>`)):'');
+ const VL=fMode===2&&fXv?XV:ALLV;$('fRowV').innerHTML=VL.map(v=>`<button data-v="${v}" class="${v===fv?'sel':''}" aria-label="${NAME[v]}">${v}</button>`).join('')+(fMode===2?`<button class="fXv" id="fXv" aria-label="${fXv?'기본 모음':'다른 모음 더 보기'}">${fXv?'ㅏㅓ':'ㅐㅘ'}</button>`:'');
  $('fRowB').innerHTML=BTS.map(k=>`<button data-b="${k}" class="${k===fb?'sel':''}" aria-label="${NAME[k]} 받침">${k}</button>`).join('');
  [['fC',fc],['fV',fv],['fB',fb]].forEach(([id,x])=>{$(id).textContent=x||'';$(id).classList.toggle('full',!!x)});drawNote()};
 const drawNote=()=>{$('fac').classList.toggle('hascur',fMode===2&&!!fCur);const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');if(fGoal&&fMode===2){const k=NOTE.length;$('fLine').innerHTML=`<span class="gDone">${esc(NOTE)}</span>`+[...fGoal].slice(k).map((g,i)=>`<span class="gb${i===0?' nx':''}${i===0&&gHint?' show':''}" data-i="${k+i}"><i>${esc(g)}</i></span>`).join('')+(k>=fGoal.length?'<span class="gOk">⭐</span>':'');$('fLine').classList.add('goal');$('fOut').classList.toggle('tap',!!fCur);gwBtn();return}$('fLine').classList.remove('goal');gwBtn();$('fLine').innerHTML=NOTE?esc(NOTE)+'<span class="cur"></span>':'';$('fLine').scrollLeft=1e6;$('fOut').classList.toggle('tap',fMode===2&&!!fCur)};
@@ -5420,7 +5457,7 @@ const wqOptH=x=>WQ.play===3?`<button class="wqOpt picO" data-w="${x}" aria-label
 const wqPosOf=f=>(innerWidth<560?{1:[27,86],2:[73,69],3:[27,52],4:[73,35],5:[27,18]}:{1:[11,64],2:[30,34],3:[50,64],4:[70,34],5:[89,64]})[f];
 const wqSelF=()=>{const s=wqS().sel||1;return wqOpen(s)?s:1};
 const wqFloe=f=>{const lk=!wqOpen(f),done=wqDoneF(f),pg=wqProgF(f),sel=wqSelF(),[x,y]=wqPosOf(f);
- return `<button class="wqFloe${lk?' lk':''}${done?' ok':''}${f===sel?' on':''}" data-l="${f}" style="left:${x}%;top:${y}%;--d:${f*.4}s" aria-label="${WQ_F[f]}${lk?' 잠김':''}"><svg class="wqIceSvg" viewBox="0 0 120 68" aria-hidden="true"><path d="M8 31 L22 17 L58 11 L98 15 L114 29 L112 45 L96 59 L52 63 L16 57 L6 45 Z" fill="rgba(33,50,94,.22)"/><path d="M8 26 L22 12 L58 6 L98 10 L114 24 L112 40 L96 54 L52 58 L16 52 L6 40 Z" class="side"/><path d="M8 24 L22 10 L58 4 L98 8 L114 22 L100 34 L56 40 L18 36 Z" class="top"/><path d="M30 14 L52 10 M70 10 L88 13" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg><span class="wqFS">${lk?RT_LOCK:`<b class="wqJB">${WQ_FB[f]}</b>`}</span><span class="lcTag wqTag"><b>${WQ_F[f]}</b><em class="${done?'ok':''}">${done?'✓ 완료':`${pg.have}/${pg.tot}`}</em></span></button>`};
+ return `<button class="wqFloe${lk?' lk':''}${done?' ok':''}${f===sel?' on':''}" data-l="${f}" style="left:${x}%;top:${y}%;--d:${f*.4}s" aria-label="${WQ_F[f]}${lk?' 잠김':''}"><svg class="wqIceSvg" viewBox="0 0 120 68" aria-hidden="true"><path d="M8 31 L22 17 L58 11 L98 15 L114 29 L112 45 L96 59 L52 63 L16 57 L6 45 Z" fill="rgba(33,50,94,.22)"/><path d="M8 26 L22 12 L58 6 L98 10 L114 24 L112 40 L96 54 L52 58 L16 52 L6 40 Z" class="side"/><path d="M8 24 L22 10 L58 4 L98 8 L114 22 L100 34 L56 40 L18 36 Z" class="top"/><path d="M30 14 L52 10 M70 10 L88 13" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg><span class="wqFS">${lk?RT_LOCK:`<b class="wqJB">${WQ_FB[f]}</b>`}</span><span class="lcTag wqTag wqTagMin"><em class="${done?'ok':''}">${done?'✓':`${pg.have}/${pg.tot}`}</em></span></button>`};
 const wqStars=f=>{const o=wqS().st[f];return [1,2,3].map(m=>{const op=wqMsOpen(f,m),dn=o.lv>m,cur=o.lv===m;return `<button class="wqStar${op?'':' lk'}${dn?' ok':''}${cur?' now':''}" data-m="${m}" aria-label="${WQ_NM[m+1]}">${op?`<b>${WQ_MS[m]}</b>`:RT_LOCK}<span>${WQ_NM[m+1]}</span>${(()=>{const T=wqItems(f).length*WQ_NEED;return dn?`<i class="ok">${T}/${T}</i>`:cur?`<i>${wqProgF(f).have}/${T}</i>`:`<i class="zero">0/${T}</i>`})()}</button>`}).join('')};
 const wqHeroAt=(h,l,anim)=>{const f=document.querySelector(`#wqYard .wqFloe[data-l="${l}"]`);if(!f||!h)return;const sc=h.parentElement.getBoundingClientRect(),fr=f.getBoundingClientRect();
  const tx=fr.left+fr.width/2-sc.left,ty=fr.top+fr.height*.16-sc.top;
