@@ -4078,6 +4078,44 @@ body.scr-write #write .wrTabs .vb:not(#wrT9),
   overflow:visible!important;
   text-shadow:none!important;
 }
+/* 글자 공장 '마음대로' 모드 크기·높이·정렬 최적화 (미션 탭과 시각 균형 맞춤) */
+body.scr-fac #fac.free{
+  --fb:clamp(42px,min(11.2vw,calc((100dvh - 390px)/4.2)),92px)!important;
+}
+body.scr-fac #fac.free .fTop{
+  gap:clamp(8px,1.4dvh,14px)!important;
+  justify-content:center!important;
+  padding-top:0!important;
+}
+body.scr-fac #fac.free .fNote{
+  gap:6px!important;
+  align-items:center!important;
+}
+body.scr-fac #fac.free .fLine{
+  min-height:48px!important;
+  padding:4px 14px!important;
+  display:flex!important;
+  align-items:center!important;
+  overflow-x:auto!important;
+  scrollbar-width:none!important;
+  background-image:none!important;
+}
+body.scr-fac #fac.free .fLine::-webkit-scrollbar{display:none!important;}
+body.scr-fac #fac.free #fRowC,
+body.scr-fac #fac.free #fRowV{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:center!important;
+}
+body.scr-fac #fac.free #fRowV{
+  margin-top:clamp(6px,1.2dvh,12px)!important;
+}
+body.scr-fac #fac .fMode .buddy{
+  width:34px!important;
+  height:34px!important;
+  margin-right:2px!important;
+}
 /* 홈 버튼: 따뜻한 크림·노랑 동글 알약 + 채워진 귀여운 집 */
 #homeBtn,button.homeb{
   background:linear-gradient(180deg,#FFFBF0 0%,#FFEFC8 100%)!important;
