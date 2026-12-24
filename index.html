@@ -4004,11 +4004,19 @@ body.scr-wordq .wqFloe.on .wqJB{
 body.scr-wordq .wqFloe .lcTag.wqTag{
   top:calc(100% - 8px)!important;
 }
-/* 홈 카드 '낱말 구출' 빙판+펭귄 아이콘 시각 크기 보정 (옆으로 긴 비율이라 1.24배 확대) */
+/* 홈 카드 '낱말 구출' 빙판+펭귄 아이콘 시각 크기 보정 (아래 글자 '낱말 구출' 가리지 않도록 .wi 안에 클리핑 + b 전면 배치) */
+#home .world[aria-label="낱말 구출"] .wi{
+  overflow:hidden!important;
+  border-radius:16px!important;
+}
 #home .world[aria-label="낱말 구출"] .wico img,
 #home .world[aria-label="낱말 구출"] img{
-  transform:scale(1.24)!important;
+  transform:scale(1.18)!important;
   transform-origin:center center!important;
+}
+#home .world[aria-label="낱말 구출"] b{
+  position:relative!important;
+  z-index:2!important;
 }
 /* 따라 써 봐 탭 개편: 왼쪽 🎨 백지 연습(2행 병합 큰 버튼) + 우측 6개 탭 3×2 */
 body.scr-write #write .wrTabs,
