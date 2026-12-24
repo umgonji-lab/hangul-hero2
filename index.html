@@ -4096,8 +4096,10 @@ body.scr-fac #fac #fXv{
   border-radius:16px!important;
   box-shadow:0 2px 0 rgba(33,50,94,.08)!important;
 }
-/* 홈 버튼: 따뜻한 크림·노랑 동글 알약 + 채워진 귀여운 집 */
-#homeBtn,button.homeb{
+/* 홈 버튼: 따뜻한 크림·노랑 동글 알약 + 채워진 귀여운 집 (전 화면 공통 최우선) */
+#homeBtn,button.homeb,
+body.scr-vil #homeBtn,body.scr-words #homeBtn,body.scr-wmake #homeBtn,
+body.scr-wordq #homeBtn,body.scr-fac #homeBtn,body.scr-listen #homeBtn,body.scr-train #homeBtn{
   background:linear-gradient(180deg,#FFFBF0 0%,#FFEFC8 100%)!important;
   border:2px solid #F0C26B!important;
   border-radius:16px!important;
@@ -4107,6 +4109,11 @@ body.scr-fac #fac #fXv{
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
+}
+body.scr-vil #homeBtn svg path,body.scr-words #homeBtn svg path,body.scr-wmake #homeBtn svg path,
+body.scr-wordq #homeBtn svg path,body.scr-fac #homeBtn svg path,body.scr-listen #homeBtn svg path,body.scr-train #homeBtn svg path{
+  stroke:revert!important;
+  stroke-width:revert!important;
 }
 #homeBtn:active,button.homeb:active{
   transform:translateY(2px)!important;
