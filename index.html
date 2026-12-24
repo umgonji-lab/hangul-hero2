@@ -5402,7 +5402,7 @@ const lsGen=st=>{if(st>=7)return lsGenJ(st);const B=['ㄱ','ㄴ','ㄷ','ㄹ','�
  if(made.length>=4)pool=[...made.filter(x=>x!==t&&x[0]!==t),...pool];
  pool=uniq(pool.filter(x=>x!==t&&lsNat(x)));return {t,pool:made.length>=4?[...shuffle(pool.slice(0,made.length-1)).slice(0,2),...shuffle(pool.slice(made.length-1))]:shuffle(pool)}};
 let lsPool=[];
-window.__LS=LS;const lsDraw=()=>{roadDraw('ls',LS.n,LS_N,LS.n>=LS_N);$('lsSub').textContent=lsL(LS.st).n+' '+lsL(LS.st).t+' · '+LS.n+'/'+LS_N;stChips($('lsChips'),[7,8,1,4,2,3],LS.st,k=>{LS.st=k;P.lsSt=k;save();lsStart()})};
+window.__LS=LS;const lsDraw=()=>{roadDraw('ls',LS.n,LS_N,LS.n>=LS_N);$('lsSub').textContent=lsL(LS.st).n+' '+lsL(LS.st).t+' · '+LS.n+'/'+LS_N;stChips($('lsChips'),[7,8,1,4,2,3],LS.st,k=>{LS.st=k;P.lsSt=k;save();lsStart()},lsL)};
 const lsBalloons=(opts)=>{const cols=['#FF5A4E','#1D7FE0','#2BB673','#F5B700','#8E5BD9','#FF8FA3'];const off=Math.floor(Math.random()*6);
  $('lsSky').innerHTML=opts.map((o,i)=>`<button class="balloon" data-o="${o}" style="--bc:${cols[(i+off)%6]};--d:${(i*0.37).toFixed(2)}s">${o}<i></i></button>`).join('')};
 const lsAsk=()=>{speak(lsNm(LS.t)+'!',null,{rate:.7})};
