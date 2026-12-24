@@ -4010,6 +4010,65 @@ body.scr-wordq .wqFloe .lcTag.wqTag{
   transform:scale(1.24)!important;
   transform-origin:center center!important;
 }
+/* 따라 써 봐 탭 개편: 왼쪽 🎨 백지 연습(2행 병합 큰 버튼) + 우측 6개 탭 3×2 */
+body.scr-write #write .wrTabs,
+#write .wrTabs{
+  display:grid!important;
+  grid-template-columns:minmax(78px,.88fr) repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(46px,auto))!important;
+  gap:7px 7px!important;
+  width:100%!important;
+  max-width:680px!important;
+  margin:0 auto!important;
+  padding:2px 0 4px!important;
+  align-items:stretch!important;
+  overflow:visible!important;
+}
+body.scr-write #write .wrTabs #wrT9,
+#write .wrTabs #wrT9{
+  grid-column:1!important;
+  grid-row:1 / span 2!important;
+  width:100%!important;
+  min-width:0!important;
+  height:100%!important;
+  min-height:0!important;
+  align-self:stretch!important;
+  justify-self:stretch!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:4px!important;
+  padding:8px 6px!important;
+  border-radius:18px!important;
+  font-size:clamp(13px,3.2vw,15px)!important;
+  line-height:1.25!important;
+  white-space:normal!important;
+  word-break:keep-all!important;
+  text-align:center!important;
+}
+body.scr-write #write .wrTabs #wrT9::before,
+#write .wrTabs #wrT9::before{
+  content:'🎨'!important;
+  font-size:1.65em!important;
+  line-height:1!important;
+  margin:0!important;
+}
+body.scr-write #write .wrTabs .vb:not(#wrT9),
+#write .wrTabs .vb:not(#wrT9){
+  height:auto!important;
+  min-height:46px!important;
+  padding:8px 6px!important;
+  font-family:'Jua','Noto Sans KR',system-ui,sans-serif!important;
+  font-size:clamp(15.5px,3.8vw,19px)!important;
+  font-weight:400!important;
+  line-height:1.4!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:visible!important;
+  text-shadow:none!important;
+}
 </style>
 </head>
 <body>
