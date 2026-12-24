@@ -4078,6 +4078,37 @@ body.scr-write #write .wrTabs .vb:not(#wrT9),
   overflow:visible!important;
   text-shadow:none!important;
 }
+/* 홈 버튼: 따뜻한 크림·노랑 동글 알약 + 채워진 귀여운 집 */
+#homeBtn,button.homeb{
+  background:linear-gradient(180deg,#FFFBF0 0%,#FFEFC8 100%)!important;
+  border:2px solid #F0C26B!important;
+  border-radius:16px!important;
+  box-shadow:0 3px 0 #DFB054,0 5px 12px rgba(33,50,94,.12)!important;
+  width:46px!important;
+  height:46px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+#homeBtn:active,button.homeb:active{
+  transform:translateY(2px)!important;
+  box-shadow:0 1px 0 #DFB054!important;
+}
+/* 글자 마을 지도: 큰 네모 테두리 박스 제거 → 다른 화면들처럼 화면 끝까지 시원하게 */
+body.scr-vil #vil.map{
+  background:linear-gradient(180deg,#B8E3FF 0%,#DDF3FF 42%,#B4E58B 42%,#A8DC80 100%)!important;
+}
+body.scr-vil #vil.map #vMap{
+  border:none!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  overflow:visible!important;
+}
+/* 낱말 구출: 우측 상단에 둥둥 떠 있던 옛날 결승 깃발 숨김 */
+body.scr-wordq #wordq.choosing .wqFlag{
+  display:none!important;
+}
 /* 메인 화면 6개 메뉴 순서: ① 글자 마을 → ② 소리 찾기 → ③ 글자 공장 → ④ 따라 써 봐 → ⑤ 낱말 구출 → ⑥ 각 기차 */
 #home .worlds #wLetters{order:1!important;}
 #home .worlds #wListen{order:2!important;}
@@ -4153,7 +4184,7 @@ body.scr-train #train.choosing .say{
 </head>
 <body>
 <button class="fsb" id="fsBtn" aria-label="전체 화면"><svg viewBox="0 0 24 24" fill="none" stroke="#21325E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="fsIco" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-<button class="homeb" id="homeBtn" aria-label="홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="#21325E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button>
+<button class="homeb" id="homeBtn" aria-label="홈으로"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 11.5L12 5.5l7 6V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="#FFFDF8" stroke="#21325E" stroke-width="2" stroke-linejoin="round"/><path d="M2.8 12L12 3.8 21.2 12" fill="none" stroke="#F08A3C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9.8" y="13.5" width="4.4" height="7" rx="1.6" fill="#21325E"/></svg></button>
 <section class="screen on" id="sel">
   <div class="top">
     <h1>어떤 영웅이 될래?</h1>
@@ -4582,7 +4613,7 @@ const GOLDN=()=>Object.values(P.gold||{}).reduce((a,x)=>a+x.length,0);
 // 매번 다르게: 모음 4개(옆 2, 아래 2), 보기, 정답 위치, 상황 이야기를 섞음
 const ALLV=['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ'],VS=['ㅏ','ㅑ','ㅓ','ㅕ','ㅣ'],VT=['ㅗ','ㅛ','ㅜ','ㅠ','ㅡ'],PICKC=['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 // 동네: 1 기본 · 2 쌍둥이 · 3 모음 · 4 받침 (집 하나 = 창문 10개)
-const TOWNS=[{n:'가',col:'#E63946',roof:'#E63946',plate:'가'},{n:'까',col:'#7A4FD0',roof:'#8E5BD9',plate:'까'},{n:'개',col:'#1D6FC4',roof:'#1D7FE0',plate:'개'},{n:'각',col:'#1E9E5C',roof:'#2BB673',plate:'각'},{n:'아',col:'#D9822B',roof:'#F08A24',plate:'아'}];
+const TOWNS=[{n:'가',col:'#E63946',roof:'#E63946',plate:'가'},{n:'까',col:'#7A4FD0',roof:'#8E5BD9',plate:'까'},{n:'개',col:'#1D6FC4',roof:'#1D7FE0',plate:'개'},{n:'각',col:'#1E9E5C',roof:'#2BB673',plate:'각'},{n:'ㅏ',col:'#D9822B',roof:'#F08A24',plate:'ㅏ'}];
 const TORD=[4,0,3,1,2],TRK=t=>TORD.indexOf(t);
 const JI={'ㄱ':1,'ㄴ':4,'ㄹ':8,'ㅁ':16,'ㅂ':17,'ㅅ':19,'ㅇ':21},sylJ=(c,v,b)=>String.fromCharCode(syl(c,v).charCodeAt(0)+(b?JI[b]:0)),MC10=['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅎ'];
 const MISSIONS=[
