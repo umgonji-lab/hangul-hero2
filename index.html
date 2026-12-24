@@ -4114,8 +4114,31 @@ body.scr-wordq #homeBtn,body.scr-fac #homeBtn,body.scr-listen #homeBtn,body.scr-
 }
 body.scr-vil #homeBtn svg path,body.scr-words #homeBtn svg path,body.scr-wmake #homeBtn svg path,
 body.scr-wordq #homeBtn svg path,body.scr-fac #homeBtn svg path,body.scr-listen #homeBtn svg path,body.scr-train #homeBtn svg path{
-  stroke:revert!important;
-  stroke-width:revert!important;
+  stroke:none!important;
+  stroke-width:0!important;
+}
+body.scr-vil #homeBtn svg .hWall,body.scr-words #homeBtn svg .hWall,body.scr-wmake #homeBtn svg .hWall,
+body.scr-wordq #homeBtn svg .hWall,body.scr-fac #homeBtn svg .hWall,body.scr-listen #homeBtn svg .hWall,body.scr-train #homeBtn svg .hWall,
+#homeBtn svg .hWall{
+  fill:#FFFFFF!important;
+  stroke:#21325E!important;
+  stroke-width:1.9!important;
+  stroke-linejoin:round!important;
+}
+body.scr-vil #homeBtn svg .hRoof,body.scr-words #homeBtn svg .hRoof,body.scr-wmake #homeBtn svg .hRoof,
+body.scr-wordq #homeBtn svg .hRoof,body.scr-fac #homeBtn svg .hRoof,body.scr-listen #homeBtn svg .hRoof,body.scr-train #homeBtn svg .hRoof,
+#homeBtn svg .hRoof{
+  fill:none!important;
+  stroke:#E86F2C!important;
+  stroke-width:3.2!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+body.scr-vil #homeBtn svg .hDoor,body.scr-words #homeBtn svg .hDoor,body.scr-wmake #homeBtn svg .hDoor,
+body.scr-wordq #homeBtn svg .hDoor,body.scr-fac #homeBtn svg .hDoor,body.scr-listen #homeBtn svg .hDoor,body.scr-train #homeBtn svg .hDoor,
+#homeBtn svg .hDoor{
+  fill:#21325E!important;
+  stroke:none!important;
 }
 #homeBtn:active,button.homeb:active{
   transform:translateY(2px)!important;
@@ -4211,7 +4234,7 @@ body.scr-train #train.choosing .say{
 </head>
 <body>
 <button class="fsb" id="fsBtn" aria-label="전체 화면"><svg viewBox="0 0 24 24" fill="none" stroke="#21325E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="fsIco" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-<button class="homeb" id="homeBtn" aria-label="홈으로"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 11.5L12 5.5l7 6V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="#FFFDF8" stroke="#21325E" stroke-width="2" stroke-linejoin="round"/><path d="M2.8 12L12 3.8 21.2 12" fill="none" stroke="#F08A3C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9.8" y="13.5" width="4.4" height="7" rx="1.6" fill="#21325E"/></svg></button>
+<button class="homeb" id="homeBtn" aria-label="홈으로"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path class="hWall" d="M5 11.5L12 5.5l7 6V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path class="hRoof" d="M2.6 12L12 3.8 21.4 12"/><rect class="hDoor" x="9.7" y="13.5" width="4.6" height="7" rx="1.6"/></svg></button>
 <section class="screen on" id="sel">
   <div class="top">
     <h1>어떤 영웅이 될래?</h1>
