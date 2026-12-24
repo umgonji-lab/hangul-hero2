@@ -3899,7 +3899,9 @@ body.scr-train .lcPlate i{
 }
 /* 소리 찾기 · 각 기차: 게임 중 상단 이동 칩 숨김 (선택 화면으로만 단계 이동) */
 body.scr-listen #listen #lsChips,
-body.scr-train #train #trChips{
+body.scr-listen #listen:not(.choosing) #lsChips,
+body.scr-train #train #trChips,
+body.scr-train #train:not(.choosing) #trChips{
   display:none!important;
 }
 /* 글자 마을 · 단어 숲 · 낱말 구출 · 소리 찾기 · 각 기차: 아주 맨 우측 끝 동일 위치 총합 알약 */
