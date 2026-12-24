@@ -3816,6 +3816,27 @@ body.scr-write #write.blankTab #wrPad{
     width:min(calc(100dvh - 88px), calc(100vw - 340px))!important;
   }
 }
+
+/* ── 목소리 녹음 목록: 등록된 '듣기' 버튼은 앱 공통 노란색으로 또렷하게 ── */
+.vcRow .vcPlay:not([disabled]){
+  background:#FFE9B8!important;
+  border-color:#F0C26B!important;
+  box-shadow:0 3px 0 #DFB054!important;
+  color:#21325E!important;
+  opacity:1!important;
+}
+.vcRow .vcPlay[disabled]{
+  background:#F7F4EE!important;
+  border-color:#DDD5C7!important;
+  box-shadow:none!important;
+  color:#9E9284!important;
+  opacity:.5!important;
+}
+.vcRow .vcRec:not(.empty){
+  background:#FFFDF8!important;
+  border-color:#E2D4C0!important;
+  color:#5E5245!important;
+}
 </style>
 </head>
 <body>
