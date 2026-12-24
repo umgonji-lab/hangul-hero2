@@ -3901,6 +3901,40 @@ body.scr-train .lcPlate i{
 body.scr-listen #listen #lsChips{
   display:none!important;
 }
+/* 글자 마을 · 단어 숲 상단 총합 진행 알약 표시 (어떤 기차를 탈까? 등과 동일 톤) */
+body.scr-vil #vil.map>.top #vilSub,
+body.scr-vil #vil.all>.top #vilSub,
+body.scr-words #words>.top #wdSub{
+  display:inline-flex!important;
+  position:static!important;
+  margin-top:2px!important;
+  padding:4px 14px!important;
+  border-radius:999px!important;
+  background:#FFFDF8!important;
+  border:2px solid #E6D8C5!important;
+  color:#21325E!important;
+  font-size:14.5px!important;
+  font-weight:700!important;
+  box-shadow:0 2px 6px rgba(33,50,94,.08)!important;
+  white-space:nowrap!important;
+}
+body.scr-vil #vil.map>.top,
+body.scr-vil #vil.all>.top,
+body.scr-words #words>.top{
+  flex-wrap:wrap!important;
+}
+body.scr-vil #vil.map>.top .wrTopR,
+body.scr-vil #vil.all>.top .wrTopR,
+body.scr-words #words>.top .wrTopR{
+  display:contents!important;
+}
+body.scr-vil #vil.map>.top #vilSub,
+body.scr-vil #vil.all>.top #vilSub,
+body.scr-words #words>.top #wdSub{
+  order:3!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
 </style>
 </head>
 <body>
