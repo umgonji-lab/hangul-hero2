@@ -2573,14 +2573,14 @@ body.scr-vil #vil.map #vMap{
   background:#EAF6FF!important;box-shadow:0 6px 16px rgba(33,50,94,.08)!important;overflow:hidden!important;
   display:flex!important;
 }
-body.scr-vil #vMap svg{filter:saturate(.9) brightness(1.02);}
-body.scr-vil #vMap svg>rect[fill="#9FD8FF"]{fill:#EAF6FF!important;}
-body.scr-vil #vMap #msky stop:first-child{stop-color:#E8F5FF!important;}
-body.scr-vil #vMap #msky stop:last-child{stop-color:#F4FBFF!important;}
-body.scr-vil #vMap #mg1 stop:first-child{stop-color:#D6F0C2!important;}
-body.scr-vil #vMap #mg1 stop:last-child{stop-color:#C9E9B3!important;}
-body.scr-vil #vMap #mg2 stop:first-child{stop-color:#E3F6D0!important;}
-body.scr-vil #vMap #mg2 stop:last-child{stop-color:#D8F1C3!important;}
+body.scr-vil #vMap svg{filter:saturate(1.08) brightness(1.0);transform:translateY(6%);}
+body.scr-vil #vMap svg>rect[fill="#9FD8FF"]{fill:#B8E3FF!important;}
+body.scr-vil #vMap #msky stop:first-child{stop-color:#B8E3FF!important;}
+body.scr-vil #vMap #msky stop:last-child{stop-color:#E0F4FF!important;}
+body.scr-vil #vMap #mg1 stop:first-child{stop-color:#B4E58B!important;}
+body.scr-vil #vMap #mg1 stop:last-child{stop-color:#9ED776!important;}
+body.scr-vil #vMap #mg2 stop:first-child{stop-color:#C8F0A2!important;}
+body.scr-vil #vMap #mg2 stop:last-child{stop-color:#B2E38A!important;}
 body.scr-vil #vMap [stroke="#21325E"]{stroke:#5A6E92!important;}
 body.scr-vil #vil.map #vilSay{margin-top:2px!important;}
 
@@ -4787,7 +4787,7 @@ const mStar=(cx,cy,r)=>{let p=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math
 const mTree=(x,y,s,k)=>k?`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="3" cy="2" rx="18" ry="4" fill="${MINK}" opacity=".15"/><rect x="-4" y="-14" width="8" height="16" fill="#8A5A34" stroke="${MINK}" stroke-width="3"/><path d="M0 -70 L22 -32 H12 L26 -12 H-26 L-12 -32 H-22z" fill="#3FA75A" stroke="${MINK}" stroke-width="3.5" stroke-linejoin="round"/></g>`:`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="3" cy="2" rx="22" ry="5" fill="${MINK}" opacity=".15"/><rect x="-5" y="-26" width="10" height="28" fill="#8A5A34" stroke="${MINK}" stroke-width="3"/><circle cx="0" cy="-44" r="26" fill="#5CBF6A" stroke="${MINK}" stroke-width="3.5"/><circle cx="-9" cy="-52" r="8" fill="#8EDB8A"/></g>`;
 const MROAD='M70 560 C 160 572, 250 572, 330 520 S 500 450, 620 474 S 860 480, 852 340 C 846 290, 800 270, 730 262 S 580 206, 470 226 S 290 200, 190 228 S 64 238, 56 150';
 // 동네 자리: [집 x, 집 바닥 y, 크기, 이름표 x, 이름표 y, 영웅이 설 길 가까운 점]
-const MSLOT=[[150,522,104,150,370,[250,572]],[520,446,98,520,300,[420,505]],[790,262,88,790,132,[690,262]],[560,196,80,560,64,[610,232]],[250,190,80,250,58,[190,228]]],MPOS=TOWNS.map((_,t)=>MSLOT[TRK(t)]);
+const MSLOT=[[150,522,104,150,370,[88,560]],[520,446,98,520,300,[420,505]],[790,262,88,790,132,[690,262]],[560,196,80,560,64,[610,232]],[250,190,80,250,58,[190,228]]],MPOS=TOWNS.map((_,t)=>MSLOT[TRK(t)]);
 const drawMap=()=>{const cur=TCUR(),h=HEROES[P.hero];vSub();$('vilTitle').textContent='글자 마을';
  let g='';
  [4,3,2,1,0].map(r=>TORD[r]).forEach(t=>{const [x,y,sz,lx,ly]=MPOS[t],T=TOWNS[t],open=TOPEN(t),made=TMADE(t),all=TALL(t),done=open&&made>=all,gold=TGOLD(t);
