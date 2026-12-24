@@ -4165,6 +4165,69 @@ body.scr-wordq #homeBtn svg .hDoor,body.scr-fac #homeBtn svg .hDoor,body.scr-lis
   transform:translateY(2px)!important;
   box-shadow:0 1px 0 #DFB054!important;
 }
+/* 따라 써 봐 지우개 활성 상태 명확히 표시 */
+body.scr-write #write .wrBar>#wrClear.on{
+  background:#FFE5EC!important;
+  border:2px solid #E85D75!important;
+  color:#A61E3C!important;
+  font-weight:700!important;
+  box-shadow:0 3px 0 rgba(232,93,117,.24)!important;
+}
+/* 넓은 화면(태블릿·폴드 펼침·데스크톱): 색깔 2줄(4+3) 슬림 사이드바 + 쓰기 칸 최대화 반응형 */
+@media (min-width:700px) and (min-aspect-ratio:4/5){
+  body.scr-write #write{
+    gap:8px!important;
+    padding:10px clamp(16px,2.5vw,28px) 8px!important;
+    --wr-pad:clamp(240px,min(calc(100vw - 245px),calc(100dvh - 300px)),760px)!important;
+  }
+  body.scr-write #write.blankTab #wrPad{
+    width:clamp(320px,min(calc(100vw - 235px),calc(100dvh - 210px)),960px)!important;
+    max-width:calc(100vw - 235px)!important;
+  }
+  body.scr-write #write .wrTabs .vb:not(#wrT9){
+    height:auto!important;
+    min-height:44px!important;
+    padding:6px 12px!important;
+    line-height:1.35!important;
+    font-size:clamp(16px,2vw,19px)!important;
+    overflow:visible!important;
+  }
+  body.scr-write #write .wrMain{
+    gap:clamp(14px,2vw,24px)!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  body.scr-write #write .wrBar{
+    width:176px!important;
+    flex:0 0 176px!important;
+    flex-direction:column!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:12px!important;
+  }
+  body.scr-write #write .wrBar .pens{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    justify-content:center!important;
+    align-items:center!important;
+    width:176px!important;
+    max-width:176px!important;
+    gap:10px!important;
+    padding:4px 0!important;
+  }
+  body.scr-write #write .vbar .pens .pen{
+    width:35px!important;
+    height:35px!important;
+  }
+  body.scr-write #write .wrBar>button:not(#wrDone):not(.frOnly),
+  body.scr-write #write .wrBar>button.frOnly,
+  body.scr-write #write #wrDone{
+    width:100%!important;
+    max-width:176px!important;
+    justify-content:center!important;
+  }
+}
 /* 글자 마을 지도: 큰 네모 테두리 박스 제거 → 다른 화면들처럼 화면 끝까지 시원하게 */
 body.scr-vil #vil.map{
   background:linear-gradient(180deg,#B8E3FF 0%,#DDF3FF 42%,#B4E58B 42%,#A8DC80 100%)!important;
