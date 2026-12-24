@@ -3901,7 +3901,7 @@ body.scr-train .lcPlate i{
 body.scr-listen #listen #lsChips{
   display:none!important;
 }
-/* 글자 마을 · 단어 숲 · 낱말 구출 · 소리 찾기 · 각 기차: 제목(h1) 정중앙 바로 아래 동일 위치·스타일 총합 알약 */
+/* 글자 마을 · 단어 숲 · 낱말 구출 · 소리 찾기 · 각 기차: 아주 맨 우측 끝 동일 위치 총합 알약 */
 body.scr-vil #vil.map>.top,
 body.scr-vil #vil.all>.top,
 body.scr-words #words>.top,
@@ -3910,7 +3910,24 @@ body.scr-listen #listen.choosing>.top,
 body.scr-train #train.choosing>.top{
   position:relative!important;
   flex-wrap:nowrap!important;
-  margin-bottom:34px!important;
+  margin-bottom:8px!important;
+}
+body.scr-vil #vil.map>.top .wrTopR,
+body.scr-vil #vil.all>.top .wrTopR,
+body.scr-words #words>.top .wrTopR,
+body.scr-wordq #wordq.choosing>.top .wrTopR,
+body.scr-listen #listen.choosing>.top .wrTopR,
+body.scr-train #train.choosing>.top .wrTopR{
+  position:absolute!important;
+  right:0!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:6px!important;
+  width:auto!important;
+  z-index:6!important;
 }
 body.scr-vil #vil.map>.top #vilSub,
 body.scr-vil #vil.all>.top #vilSub,
@@ -3921,26 +3938,35 @@ body.scr-train #train.choosing>.top #trSub{
   display:inline-flex!important;
   align-items:center!important;
   justify-content:center!important;
-  position:absolute!important;
-  left:50%!important;
-  top:calc(100% + 4px)!important;
+  position:static!important;
+  left:auto!important;
+  top:auto!important;
   right:auto!important;
   bottom:auto!important;
-  transform:translateX(-50%)!important;
+  transform:none!important;
+  order:2!important;
   margin:0!important;
-  padding:4px 14px!important;
+  padding:4px 12px!important;
   border-radius:999px!important;
   background:#FFFDF8!important;
   border:2px solid #E6D8C5!important;
   color:#21325E!important;
-  font-size:14px!important;
+  font-size:13.5px!important;
   font-weight:700!important;
   line-height:1.2!important;
   box-shadow:0 2px 6px rgba(33,50,94,.08)!important;
   white-space:nowrap!important;
-  z-index:5!important;
 }
+body.scr-wordq #wordq.choosing>.top .wqBook{order:1!important;}
 body.scr-wordq #wordq:not(.choosing)>.top #wqSub{display:none!important;}
+@media(max-width:480px){
+  body.scr-vil #vil.map>.top .buddy,
+  body.scr-vil #vil.all>.top .buddy,
+  body.scr-words #words>.top .buddy,
+  body.scr-wordq #wordq.choosing>.top .wqBook,
+  body.scr-listen #listen.choosing>.top .buddy,
+  body.scr-train #train.choosing>.top .buddy{display:none!important;}
+}
 </style>
 </head>
 <body>
