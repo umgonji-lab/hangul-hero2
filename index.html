@@ -9775,6 +9775,16 @@ hot?hot.ready(start):start(hot?.data??{});
       step();
     }
 
+    function playSeaSmooth(wordBtns){
+      stopRead();
+      var txt = wordBtns.map(function(wb){ return wb.dataset.w || wb.textContent || ''; }).join(' ');
+      wordBtns.forEach(function(wb){ wb.classList.add('lit'); });
+      say(txt, 0.88);
+      readTimer = setTimeout(function(){
+        wordBtns.forEach(function(wb){ wb.classList.remove('lit'); });
+      }, Math.max(1600, txt.length * 240));
+    }
+
     function renderPage(){
       stopRead();
       if(p >= bk.pages.length){
@@ -9844,13 +9854,13 @@ hot?hot.ready(start):start(hot?.data??{});
           readTimer = setTimeout(function(){ wb.classList.remove('lit'); }, 750);
         };
       });
-      document.getElementById('bkSpk').onclick = function(){ playReadAlong(wordBtns); };
+      document.getElementById('bkSpk').onclick = function(){ if(isSea) playSeaSmooth(wordBtns); else playReadAlong(wordBtns); };
       var pr = document.getElementById('bkPrev'), bl = document.getElementById('bkList2');
       if(pr) pr.onclick = function(){ if(p>0){ p--; renderPage(); } else { stopRead(); startBook(); } };
       if(bl) bl.onclick = function(){ stopRead(); startBook(); };
       document.getElementById('bkNext').onclick = function(){ beep(true); natHitVil('book'); p++; renderPage(); };
       // 페이지 진입·이동 즉시 낱말 따라 읽기 자동 시작
-      readTimer = setTimeout(function(){ playReadAlong(wordBtns); }, 240);
+      readTimer = setTimeout(function(){ if(isSea) playSeaSmooth(wordBtns); else playReadAlong(wordBtns); }, 240);
     }
     renderPage();
   }
