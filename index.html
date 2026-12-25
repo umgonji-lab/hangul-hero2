@@ -5997,6 +5997,16 @@ body.scr-book #book:not(.choosing){
   width:14%!important;
   background:linear-gradient(90deg, rgba(120,90,60,0) 0%, rgba(120,90,60,.14) 85%, rgba(90,65,40,.24) 100%)!important;
 }
+
+/* ── 책꽂이: 주소창·하단바 있는 일반 화면에서도 10권+제목표 100% 안 잘리게 ── */
+@media (max-width:560px){
+  .bkShelfWrap{
+    width:min(100vw, calc(100svh * 900 / 1419))!important;
+    max-height:100svh!important;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%)!important;
+    mask-image:linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%)!important;
+  }
+}
 </style>
 </head>
 <body>
