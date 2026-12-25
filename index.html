@@ -7514,11 +7514,14 @@ hot?hot.ready(start):start(hot?.data??{});
           return;
         }
         box.innerHTML =
-          '<div class="oppAsk"><div class="oppAskLine"><span>왼쪽 하나, 오른쪽 반대말 하나를 눌러 봐!</span></div></div>'+
+          '<div class="oppAsk"><div class="oppAskLine"><button class="spk" id="oppMatchSpk" type="button" aria-label="다시 듣기">'+SPK_SVG+'</button><span>왼쪽 하나, 오른쪽 반대말 하나를 눌러 봐!</span></div></div>'+
           '<div class="oppMatchGrid">'+
           '<div class="oppMatchCol" id="oppL">'+left.map(function(o){return '<button class="oppMatchBtn" type="button" data-a="'+o.a+'"><span class="me">'+o.ae+'</span><span>'+o.a+'</span></button>';}).join('')+'</div>'+
           '<div class="oppMatchCol" id="oppR">'+right.map(function(o){return '<button class="oppMatchBtn" type="button" data-a="'+o.a+'" data-b="'+o.b+'"><span class="me">'+o.be+'</span><span>'+o.b+'</span></button>';}).join('')+'</div>'+
           '</div><div class="oppSay" id="oppSay"></div>';
+        var mspk = document.getElementById('oppMatchSpk');
+        if(mspk) mspk.onclick = function(){ say('왼쪽 하나, 오른쪽 반대말 하나를 눌러 봐!', 0.82); };
+        if(done===0) say('왼쪽 하나, 오른쪽 반대말 하나를 눌러 봐!', 0.82);
         var msg=document.getElementById('oppSay');
         box.querySelectorAll('#oppL .oppMatchBtn').forEach(function(btn){
           btn.onclick=function(){
