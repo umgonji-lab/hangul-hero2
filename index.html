@@ -4313,6 +4313,106 @@ body.lego-on #fac .legoLegend{display:flex!important;}
 .hmCta{width:100%;font-family:inherit;font-size:clamp(17px,4vw,20px);padding:13px 16px;border-radius:999px;border:3px solid #21325E;background:#FFE169;color:#21325E;box-shadow:0 4px 0 #21325E;cursor:pointer;margin-top:4px;}
 .hmCta:active{transform:translateY(2px);box-shadow:0 2px 0 #21325E;}
 
+/* ── 메인 화면 10개 카드: 가로 태블릿/폴드/데스크톱 5×2 한 화면 (스크롤 없음) ── */
+@media (min-width:700px) and (min-aspect-ratio:11/10),
+       (orientation:landscape) and (max-height:540px) and (min-width:640px){
+  #home.on{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)!important;
+    grid-template-rows:auto minmax(0,1fr) auto!important;
+    grid-template-areas:"top battle" "worlds worlds" "parent parent"!important;
+    column-gap:clamp(14px,2.2vw,30px)!important;
+    row-gap:clamp(8px,1.4dvh,16px)!important;
+    width:min(100vw,1280px)!important;
+    max-width:100vw!important;
+    height:100dvh!important;
+    min-height:0!important;
+    padding:clamp(10px,1.8dvh,22px) clamp(14px,2.4vw,30px) clamp(8px,1.2dvh,14px)!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+    align-content:stretch!important;
+    align-items:center!important;
+  }
+  #home .homeTop{
+    grid-area:top!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:clamp(10px,1.6vw,22px)!important;
+    align-self:center!important;
+  }
+  #home .homeLogo{width:clamp(120px,16vw,200px)!important;height:auto!important;}
+  #home .gotPill{height:clamp(54px,8dvh,74px)!important;margin:0!important;}
+  #home .heroBattle{
+    grid-area:battle!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:clamp(6px,1dvh,12px) clamp(10px,1.5vw,18px)!important;
+    transform:scale(0.84)!important;
+    transform-origin:center center!important;
+    align-self:center!important;
+  }
+  #home .worlds{
+    grid-area:worlds!important;
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,minmax(0,1fr))!important;
+    gap:clamp(8px,1.2vw,16px)!important;
+    width:100%!important;
+    height:100%!important;
+    max-height:100%!important;
+    align-self:stretch!important;
+    align-content:stretch!important;
+    box-sizing:border-box!important;
+  }
+  #home .world{
+    aspect-ratio:auto!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    padding:clamp(6px,1.1dvh,12px) clamp(6px,0.9vw,10px)!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:clamp(3px,0.6dvh,6px)!important;
+    box-sizing:border-box!important;
+  }
+  #home .world .wi{
+    flex:1 1 0!important;
+    min-height:0!important;
+    width:100%!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  #home .world .wi img,
+  #home .world .wi .e4IconImg{
+    max-width:100%!important;
+    max-height:100%!important;
+    width:auto!important;
+    height:100%!important;
+    object-fit:contain!important;
+  }
+  #home .world b{
+    font-size:clamp(14px,1.65vw,21px)!important;
+    line-height:1.15!important;
+    white-space:nowrap!important;
+    flex:none!important;
+  }
+  #home .world .bar,
+  #home .world .e4ProgBar{
+    flex:none!important;
+    width:82%!important;
+  }
+  #home .parent{
+    grid-area:parent!important;
+    padding:2px 0 0!important;
+    margin:0!important;
+    align-self:end!important;
+  }
+}
+
 
 
 
