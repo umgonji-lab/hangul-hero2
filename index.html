@@ -6311,6 +6311,9 @@ body.scr-book #book.choosing #bookPick{
   top:clamp(10px, 1.8svh, 16px)!important;
   margin-bottom:clamp(-20px, -2.5svh, -15px)!important;
 }
+
+/* ── 책꽂이로 돌아올 때 읽던 책(#bookMain) 완전 숨김 ── */
+body.scr-book #book.choosing #bookMain{display:none!important;}
 </style>
 </head>
 <body>
@@ -9402,6 +9405,7 @@ hot?hot.ready(start):start(hot?.data??{});
     sc.classList.add('choosing');
     var sub = document.getElementById('bookSub'); if(sub) sub.textContent = '전체 '+books.length+'권';
     showNat('book');
+    var _bm = document.getElementById('bookMain'); if(_bm) _bm.innerHTML = '';
     var pick = document.getElementById('bookPick');
     pick.className = 'bkRealShelf';
     function findBkIdx(key){
