@@ -6593,6 +6593,12 @@ body.scr-book #book:not(.choosing) .natMain{
 <style id="bk-no-deco-emoji">/* 구운 책 배경 위 장식 이모지 제거: 얼굴 가림 방지 */
 .bkReadSpread.bkV2.bkExact .natEmoji,.bkReadSpread.bkV2.bkWhaleExact .natEmoji,.bkReadSpread.bkV2.bkXmasExact .natEmoji{display:none!important;}
 </style>
+<style id="bk-text-wrap-fix">/* 동화책 오른쪽 문장 잘림 방지: 긴 구도 페이지 안에서 줄바꿈 */
+.bkReadSpread.bkV2 .bkV2Right{right:9.5%!important;padding-right:clamp(8px,3%,18px)!important;box-sizing:border-box!important;overflow:hidden!important;}
+.bkReadSpread.bkV2 .bkV2Words{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;}
+.bkReadSpread.bkV2 .bkWord.bkV2Word{flex:0 1 auto!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:break-word!important;text-align:center!important;}
+.bkReadSpread.bkV2 .bkWord.bkV2Word.lit{box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important;}
+</style>
 </head>
 <body>
 <button class="fsb" id="fsBtn" aria-label="전체 화면"><svg viewBox="0 0 24 24" fill="none" stroke="#21325E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="fsIco" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
