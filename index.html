@@ -4697,6 +4697,53 @@ body.scr-opp #opp .tRoad .goal svg{
 .e4Msg{font-size:clamp(19px,4.5vw,24px);min-height:30px;color:#1E9E5C;text-align:center;}
 .e4Msg.bad{color:#E63946;}
 
+/* ── 글자 공장(마음대로) 말로 만들기 STT 버튼 & 결과 알약 ── */
+#fMic{
+  border-color:#F0C26B!important;
+  background:linear-gradient(180deg,#FFFBF0 0%,#FFEFC8 100%)!important;
+  color:#21325E!important;
+  font-size:20px!important;
+  cursor:pointer;
+}
+#fMic.listening{
+  background:linear-gradient(180deg,#FFE2DD 0%,#FFC4B8 100%)!important;
+  border-color:#E86F51!important;
+  animation:fMicPulse 1s ease-in-out infinite;
+}
+@keyframes fMicPulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(232,111,81,.45);}
+  50%{transform:scale(1.06);box-shadow:0 0 0 8px rgba(232,111,81,0);}
+}
+#fMicBar{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  width:100%;
+  margin-top:6px;
+  padding:8px 12px;
+  box-sizing:border-box;
+  border-radius:18px;
+  background:#FFFDF8;
+  border:1.5px solid #E6D8C5;
+  box-shadow:0 4px 12px rgba(33,50,94,.08);
+  font-family:'Jua',sans-serif;
+  color:#21325E;
+}
+#fMicBar.on{display:flex;}
+#fMicBar .fmTxt{font-size:15px;color:#21325E;margin-right:2px;}
+#fMicBar .fmWord{color:#E86F2C;font-size:18px;}
+#fMicBar button{
+  height:34px;padding:0 12px;border-radius:999px;border:1.5px solid #E6D8C5;
+  background:#FFF6EC;color:#21325E;font-family:'Jua',sans-serif;font-size:14px;cursor:pointer;
+}
+#fMicBar button.go{
+  background:linear-gradient(180deg,#FF9B5A 0%,#FF7A3D 100%);
+  border-color:#E0662A;color:#FFFFFF;
+}
+#fMicBar button.cls{padding:0 9px;background:#FFFFFF;color:#7A6E5D;}
+
 /* 낱말 구출 고르는 화면: 하늘 없는 전체 파란 만화 바다 배경 */
 body.scr-wordq #wordq.choosing{
   background-image:url("data:image/webp;base64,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")!important;
@@ -5776,7 +5823,7 @@ const canMake=w=>!!w&&[...w].every(y=>{const n=y.charCodeAt(0)-0xAC00;if(n<0||n>
 const gwBtn=()=>{const b=$('fGoal');if(!b)return;b.classList.toggle('on',!!fGoal);b.querySelector('.fgI').textContent=fGoal?(fGoalPic||'🎯'):'🎯';b.querySelector('.fgW').textContent=fGoal?'바꾸기':'단어 정하기'};
 const gwPic=w=>{const f=[...GW_FAM,...GW_CAR].find(x=>x[0]===w);if(f)return f[1];if(P.name&&w===P.name)return '🦸';const W=WORDS.find(x=>x[0]===w);return W?'🌳':'✏️'};
 const goalSay=()=>{if(!fGoal)return;const k=NOTE.length;if(k>=fGoal.length){speak(fGoal+'! 다 썼어!');return}speak(fGoal+'! '+(k?'이번엔 '+fGoal[k]+'!':'첫 글자는 '+fGoal[0]+'!'),null,{rate:.8})};
-const setGoal=w=>{fGoal=w||'';fGoalPic=w?gwPic(w):'';NOTE='';gMiss=0;gHint=false;fc=fv=fb=null;fCur='';fXc=false;fXv=false;$('fOut').textContent='?';$('fOut').className='fOut';facDraw();drawNote();$('gwBox').classList.remove('on');
+window.__hgSetGoal=w=>{if(!canMake(w))return false;if(fMode!==2)facMode(2);setGoal(w);return true};window.__hgPutNote=w=>{if(!w)return;if(fMode!==2)facMode(2);fGoal='';fGoalPic='';NOTE=w;gMiss=0;gHint=false;drawNote();tone([523,659,784]);speak(w+'! 공책에 썼어!')};window.__hgSpeak=(t,r)=>{try{speak(t,null,{rate:r||.85})}catch(e){}};const setGoal=w=>{fGoal=w||'';fGoalPic=w?gwPic(w):'';NOTE='';gMiss=0;gHint=false;fc=fv=fb=null;fCur='';fXc=false;fXv=false;$('fOut').textContent='?';$('fOut').className='fOut';facDraw();drawNote();$('gwBox').classList.remove('on');
  if(fGoal){tone([523,659,784]);speak(fGoal+'를 써 볼까? 한 글자씩 만들어 봐! 첫 글자는 '+fGoal[0]+'!',null,{rate:.85})}else speak('마음대로 써 보자!')};
 const glowJ=(c,v,b,stage)=>{document.querySelectorAll('#fPad .glow').forEach(e=>e.classList.remove('glow'));const g=(row,attr,x,xs,xb)=>{const el=document.querySelector(`#${row} [data-${attr}="${x}"]`);if(el)el.classList.add('glow');else if(xs.includes(x)){const t=$(xb);t&&t.classList.add('glow')}};
  if(stage==='b'){g('fRowC','c',b,XC,'fXc');return}if(fc!==c)g('fRowC','c',c,XC,'fXc');if(fv!==v)g('fRowV','v',v,XV,'fXv')};
@@ -7693,6 +7740,116 @@ hot?hot.ready(start):start(hot?.data??{});
   document.getElementById('wTwin').addEventListener('click', function(){ beep(true); startTwin(); });
   document.getElementById('wOpp').addEventListener('click',  function(){ beep(true); showOppPicker(); });
   document.getElementById('wBook').addEventListener('click', function(){ beep(true); startBook(); });
+
+  /* ── 글자 공장(마음대로) 말로 만들기 STT (규칙 기반, LLM 없음) ── */
+  var DIGIT_KO = {'0':'영','1':'일','2':'이','3':'삼','4':'사','5':'오','6':'육','7':'칠','8':'팔','9':'구'};
+  function parseSpokenHangul(raw){
+    var s = String(raw||'').trim();
+    if(!s) return '';
+    s = s.replace(/[0-9]/g, function(d){ return DIGIT_KO[d] || ''; });
+    var fillers = ['만들고 싶어','만들고싶어','만들어 줘','만들어줘','만들어 봐','만들어봐','만들자','만들래','써 줘','써줘','써 봐','써봐','보여 줘','보여줘','보고 싶어','보고싶어','읽어 줘','읽어줘','말해 줘','말해줘','하고 싶어','하고싶어','글자','여기','이거','저거','그거','해 줘','해줘','싶어','이랑','하고'];
+    for(var i=0;i<fillers.length;i++) s = s.split(fillers[i]).join(' ');
+    var out = (s.match(/[가-힣]/g) || []).join('');
+    return out.slice(0, 6);
+  }
+  function setupFacMic(){
+    var fNB = document.querySelector('#fac .fNB');
+    var fNote = document.getElementById('fNote');
+    if(!fNB || !fNote || document.getElementById('fMic')) return;
+    var btn = document.createElement('button');
+    btn.id = 'fMic';
+    btn.type = 'button';
+    btn.setAttribute('aria-label','말로 만들기');
+    btn.textContent = '🎤';
+    fNB.insertBefore(btn, fNB.firstChild);
+
+    var bar = document.createElement('div');
+    bar.id = 'fMicBar';
+    bar.setAttribute('role','status');
+    fNote.parentNode.insertBefore(bar, fNote.nextSibling);
+
+    var sayKo = function(t, r){
+      if(window.__hgSpeak) window.__hgSpeak(t, r);
+      else say(t, r || 0.85);
+    };
+    var showMsg = function(msg){
+      bar.innerHTML = '<span class="fmTxt">'+msg+'</span><button type="button" class="cls" aria-label="닫기">✕</button>';
+      bar.classList.add('on');
+      bar.querySelector('.cls').onclick = function(){ bar.classList.remove('on'); };
+    };
+    var showWord = function(word, raw){
+      var safeW = word.replace(/[<>&"]/g,'');
+      var safeR = String(raw||'').replace(/[<>&"]/g,'');
+      bar.innerHTML =
+        '<span class="fmTxt">들은 말: <b class="fmWord">'+safeW+'</b>'+(safeR!==safeW?' <small style="color:#8A7E6E">('+safeR+')</small>':'')+'</span>'+
+        '<button type="button" class="go" id="fmGoalBtn">🎯 따라 만들기</button>'+
+        '<button type="button" id="fmNoteBtn">📒 바로 쓰기</button>'+
+        '<button type="button" class="cls" aria-label="닫기">✕</button>';
+      bar.classList.add('on');
+      document.getElementById('fmGoalBtn').onclick = function(){
+        if(window.__hgSetGoal && window.__hgSetGoal(word)) bar.classList.remove('on');
+        else showMsg('이 글자는 만들 수 없어요. 다른 말을 해 봐!');
+      };
+      document.getElementById('fmNoteBtn').onclick = function(){
+        if(window.__hgPutNote) window.__hgPutNote(word);
+        bar.classList.remove('on');
+      };
+      bar.querySelector('.cls').onclick = function(){ bar.classList.remove('on'); };
+      sayKo(word+'! 따라 만들기나 바로 쓰기를 눌러 봐!', 0.85);
+    };
+
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var rec = null, listening = false;
+    btn.onclick = function(){
+      if(!SR){
+        showMsg('이 브라우저는 말하기 인식이 안 돼요. 크롬으로 열면 쓸 수 있어요!');
+        sayKo('크롬으로 열면 말로 만들 수 있어요!', 0.85);
+        return;
+      }
+      if(listening && rec){ try{ rec.stop(); }catch(e){} return; }
+      try{
+        rec = new SR();
+        rec.lang = 'ko-KR';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        rec.onstart = function(){
+          listening = true;
+          btn.classList.add('listening');
+          showMsg('듣고 있어요! 만들고 싶은 글자를 말해 봐!');
+        };
+        rec.onresult = function(ev){
+          var raw = (ev.results && ev.results[0] && ev.results[0][0]) ? ev.results[0][0].transcript : '';
+          var word = parseSpokenHangul(raw);
+          if(!word){
+            showMsg('한글 말을 못 알아들었어요. 다시 말해 볼래요?');
+            sayKo('다시 한번 말해 줄래?', 0.85);
+            return;
+          }
+          showWord(word, raw);
+        };
+        rec.onerror = function(ev){
+          if(ev.error==='not-allowed' || ev.error==='service-not-allowed'){
+            showMsg('마이크 허용을 눌러 주면 말로 만들 수 있어요!');
+          }else if(ev.error==='no-speech'){
+            showMsg('목소리가 안 들렸어요. 다시 눌러서 말해 봐!');
+          }else{
+            showMsg('지금은 말하기 인식이 잘 안 돼요. 다시 해 볼까요?');
+          }
+        };
+        rec.onend = function(){
+          listening = false;
+          btn.classList.remove('listening');
+        };
+        rec.start();
+      }catch(e){
+        listening = false;
+        btn.classList.remove('listening');
+        showMsg('마이크를 열 수 없어요. 크롬에서 다시 해 봐 주세요!');
+      }
+    };
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupFacMic);
+  else setupFacMic();
 })();
 </script>
 </body>
