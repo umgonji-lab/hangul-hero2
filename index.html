@@ -4383,6 +4383,13 @@ body.scr-opp #opp > .top{
 #opp.choosing .tRoad,
 #opp.choosing .oppMain{display:none!important;}
 #opp:not(.choosing) .oppPick{display:none!important;}
+#opp:not(.choosing) > .top{display:none!important;}
+body.scr-opp #opp:not(.choosing) .tRoad{
+  width:calc(100% - 62px)!important;
+  max-width:none!important;
+  margin:0 0 0 62px!important;
+  align-self:stretch!important;
+}
 #opp .oppPick{
   flex:1;
   width:min(680px,100%);
@@ -4445,32 +4452,40 @@ body.scr-opp #opp > .top .badge{
 }
 /* 기존 화면(.tRoad)과 동일한 영웅 ↔ 악당 진행 바 */
 body.scr-opp #opp .tRoad{
-  --w:clamp(42px,7.8dvh,64px);
-  align-self:stretch!important;
-  width:auto!important;
+  --w:clamp(46px,8.2dvh,66px);
+  display:block!important;
+  position:relative!important;
+  flex:none!important;
+  align-self:center!important;
+  width:min(100%,720px)!important;
   max-width:720px!important;
   margin:0 auto!important;
-  height:calc(var(--w) + 32px)!important;
+  height:calc(var(--w) + 34px)!important;
   padding:4px 4px 8px!important;
+  box-sizing:border-box!important;
   background:transparent!important;
   border:0!important;
   box-shadow:none!important;
-  overflow:visible;
-  position:relative;
+  overflow:visible!important;
 }
 body.scr-opp #opp .tRoad .gauge{
+  position:absolute!important;
   left:10px!important;
   right:10px!important;
   bottom:8px!important;
+  display:flex!important;
+  align-items:center!important;
   border:0!important;
   border-radius:999px!important;
   background:#EFE6D8!important;
   padding:3px!important;
-  gap:3px!important;
+  gap:4px!important;
   box-shadow:inset 0 1px 2px rgba(33,50,94,.07)!important;
 }
 body.scr-opp #opp .tRoad .gauge i{
-  height:11px!important;
+  flex:1 1 0!important;
+  min-width:0!important;
+  height:12px!important;
   border-radius:999px!important;
   background:rgba(255,255,255,.92)!important;
   border:1.5px solid #D9C8AF!important;
@@ -4483,10 +4498,19 @@ body.scr-opp #opp .tRoad .gauge i.on{
 }
 body.scr-opp #opp .tRoad .runner,
 body.scr-opp #opp .tRoad .goal{
-  bottom:24px!important;
+  position:absolute!important;
+  bottom:26px!important;
+  width:var(--w)!important;
+  height:var(--w)!important;
+  pointer-events:none!important;
 }
+body.scr-opp #opp .tRoad .runner{left:0;}
+body.scr-opp #opp .tRoad .goal{right:0!important;}
 body.scr-opp #opp .tRoad .runner svg,
 body.scr-opp #opp .tRoad .goal svg{
+  width:100%!important;
+  height:100%!important;
+  display:block!important;
   filter:drop-shadow(0 3px 4px rgba(33,50,94,.16));
 }
 #opp .oppModeRow{
@@ -7391,14 +7415,24 @@ hot?hot.ready(start):start(hot?.data??{});
   function syncOppActors(){
     var r = document.getElementById('oppRunner');
     var g = document.getElementById('oppGoal');
-    try{
-      if(r && typeof HEROES!=='undefined' && typeof P!=='undefined' && HEROES[P.hero]){
-        r.innerHTML = HEROES[P.hero].svg;
+    if(r){
+      var hSvg = '';
+      try{ if(typeof HEROES!=='undefined' && typeof P!=='undefined' && HEROES[P.hero]) hSvg = HEROES[P.hero].svg; }catch(e){}
+      if(!hSvg){
+        var hs = document.querySelector('#homeHero svg, #misHero svg, #lsRunner svg, #trRunner svg, #wqRunner svg');
+        if(hs) hSvg = hs.outerHTML;
       }
-      if(g && typeof VIL!=='undefined' && typeof VIL.eat==='function'){
-        g.innerHTML = VIL.eat('');
+      if(hSvg) r.innerHTML = hSvg;
+    }
+    if(g){
+      var vSvg = '';
+      try{ if(typeof VIL!=='undefined' && typeof VIL.eat==='function') vSvg = VIL.eat(''); }catch(e){}
+      if(!vSvg){
+        var vs = document.querySelector('#homeVil svg, #misVil svg, #lsGoal svg, #trGoal svg, #wqGoal svg');
+        if(vs) vSvg = vs.outerHTML;
       }
-    }catch(e){}
+      if(vSvg) g.innerHTML = vSvg;
+    }
   }
   function placeOppHero(done, instant){
     var r = document.getElementById('oppRunner');
