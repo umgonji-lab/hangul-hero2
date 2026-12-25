@@ -9574,7 +9574,7 @@ hot?hot.ready(start):start(hot?.data??{});
         ico: '🐳',
         desc: '5장 · 고래 친구 모험',
         pages: [
-          {e:'🦸‍♂️🌊', words:[nm+'이','작은 배를 타고','바다에','왔어요.']},
+          {e:'🦸‍♂️🌊', words:[nm+'이가','작은 배를 타고','바다에','왔어요.']},
           {e:'🐳💦', words:['커다란 고래가','첨벙! 물을 뿜고','안녕! 하고','인사했어요.']},
           {e:'🚤😄', words:[nm+'이와 고래는','파도 위를','쌩쌩','달렸어요.']},
           {e:'⭐🏆', words:['해가 질 때','바닷가에서','고래에게','손을 흔들었어요.']},
@@ -9777,12 +9777,24 @@ hot?hot.ready(start):start(hot?.data??{});
 
     function playSeaSmooth(wordBtns){
       stopRead();
-      var txt = wordBtns.map(function(wb){ return wb.dataset.w || wb.textContent || ''; }).join(' ');
+      var txt = wordBtns.map(function(wb){ return wb.dataset.w || wb.textContent || ''; }).join(' ').replace(/\s+/g,' ').trim();
       wordBtns.forEach(function(wb){ wb.classList.add('lit'); });
-      say(txt, 0.88);
-      readTimer = setTimeout(function(){
-        wordBtns.forEach(function(wb){ wb.classList.remove('lit'); });
-      }, Math.max(1600, txt.length * 240));
+      var clearLit = function(){ wordBtns.forEach(function(wb){ wb.classList.remove('lit'); }); };
+      try{
+        if(window.speechSynthesis && window.SpeechSynthesisUtterance){
+          var u = new SpeechSynthesisUtterance(txt);
+          u.lang = 'ko-KR'; u.rate = 0.92; u.pitch = 1.05;
+          var vs = speechSynthesis.getVoices() || [];
+          var ko = vs.filter(function(v){ return /ko/i.test(v.lang); });
+          if(ko.length) u.voice = ko[0];
+          u.onend = clearLit; u.onerror = clearLit;
+          speechSynthesis.speak(u);
+          readTimer = setTimeout(clearLit, Math.max(2000, txt.length * 320));
+          return;
+        }
+      }catch(e){}
+      say(txt, 0.92);
+      readTimer = setTimeout(clearLit, Math.max(2000, txt.length * 320));
     }
 
     function renderPage(){
@@ -9811,8 +9823,8 @@ hot?hot.ready(start):start(hot?.data??{});
           '</div>'+
           '<button class="bkCornerBtn prev" id="bkPrev" type="button" aria-label="'+(p>0?'이전 장':'책꽂이')+'"'+(p===0?' style="opacity:.45"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4L7 12l8 8"/></svg></button>'+
           '<div class="bkV2Right">'+
-            (isSea ? '<div class="bkSeaTiles"><div class="bkSeaTileRow"></div><div class="bkSeaExplain"></div></div>' : '')+
-            '<div class="bkV2Words">'+(isSea ? pg.words.join(' ').split(/\s+/) : pg.words).map(function(w){return '<button class="bkWord bkV2Word" type="button" data-w="'+w+'">'+w+'</button>';}).join('')+'</div>'+
+            '<div class="bkSeaTiles"><div class="bkSeaTileRow"></div><div class="bkSeaExplain"></div></div>'+
+            '<div class="bkV2Words">'+pg.words.join(' ').split(/\s+/).map(function(w){return '<button class="bkWord bkV2Word" type="button" data-w="'+w+'">'+w+'</button>';}).join('')+'</div>'+
             '<button class="bkReadBigSpk" id="bkSpk" type="button" aria-label="읽어줘">'+
               '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z" fill="#FFFFFF"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg>'+
               '<span>읽어줘</span>'+
@@ -9849,18 +9861,18 @@ hot?hot.ready(start):start(hot?.data??{});
         wb.onclick = function(){
           stopRead();
           wb.classList.add('lit');
-          if(isSea) showSeaTiles(wb.dataset.w);
+          showSeaTiles(wb.dataset.w);
           say(wb.dataset.w, 0.78);
           readTimer = setTimeout(function(){ wb.classList.remove('lit'); }, 750);
         };
       });
-      document.getElementById('bkSpk').onclick = function(){ if(isSea) playSeaSmooth(wordBtns); else playReadAlong(wordBtns); };
+      document.getElementById('bkSpk').onclick = function(){ playSeaSmooth(wordBtns); };
       var pr = document.getElementById('bkPrev'), bl = document.getElementById('bkList2');
       if(pr) pr.onclick = function(){ if(p>0){ p--; renderPage(); } else { stopRead(); startBook(); } };
       if(bl) bl.onclick = function(){ stopRead(); startBook(); };
       document.getElementById('bkNext').onclick = function(){ beep(true); natHitVil('book'); p++; renderPage(); };
       // 페이지 진입·이동 즉시 낱말 따라 읽기 자동 시작
-      readTimer = setTimeout(function(){ if(isSea) playSeaSmooth(wordBtns); else playReadAlong(wordBtns); }, 240);
+      readTimer = setTimeout(function(){ playSeaSmooth(wordBtns); }, 240);
     }
     renderPage();
   }
