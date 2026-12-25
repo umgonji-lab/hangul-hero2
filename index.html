@@ -6289,6 +6289,28 @@ body.scr-book #book.choosing .natMain{
   border-top:2px solid #FCE8CE!important;
   box-shadow:0 10px 18px rgba(120,76,34,.18), inset 0 -3px 6px rgba(120,72,28,.16), inset 0 2px 3px rgba(255,255,255,.35)!important;
 }
+
+/* ── 긴급 수정: 책 읽을 때 책꽂이(#bookPick) 완전 숨김 + 10권 책 높이 균일 정렬 ── */
+body.scr-book #book:not(.choosing) #bookPick,
+body.scr-book #book:not(.choosing) .bkRealShelf{
+  display:none!important;
+}
+body.scr-book #book.choosing #bookPick{
+  display:flex!important;
+}
+.bkRealBook img{
+  aspect-ratio:220/390!important;
+  object-fit:cover!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:clamp(112px, 28svh, 250px)!important;
+}
+.bkOakLabel{
+  margin-top:0!important;
+  position:relative!important;
+  top:clamp(10px, 1.8svh, 16px)!important;
+  margin-bottom:clamp(-20px, -2.5svh, -15px)!important;
+}
 </style>
 </head>
 <body>
