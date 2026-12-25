@@ -5358,7 +5358,8 @@ body.scr-sent #sent .tRoad svg,body.scr-twin #twin .tRoad svg,body.scr-book #boo
   border:1.5px solid #E6D8C5;background:#FFF9EE;color:#21325E;
   box-shadow:0 3px 0 rgba(33,50,94,.07);cursor:pointer;
 }
-.bkWord.lit{background:#FFE169;border-color:#E5B800;}
+.bkWord{transition:transform .16s ease,background .16s ease,border-color .16s ease;}
+.bkWord.lit{background:#FFE169;border-color:#E5B800;transform:scale(1.08);box-shadow:0 4px 10px rgba(229,184,0,.28);}
 
 .natTwinGrid.oddGrid{
   display:grid!important;
@@ -8820,18 +8821,66 @@ hot?hot.ready(start):start(hot?.data??{});
     syncNatActors('book');
     var $m = document.getElementById('bookMain');
     var p = 0;
+    var readSeq = 0;
+    var readTimer = null;
+
+    function stopRead(){
+      readSeq++;
+      if(readTimer){ clearTimeout(readTimer); readTimer = null; }
+      try{ window.speechSynthesis && speechSynthesis.cancel(); }catch(e){}
+      $m.querySelectorAll('.bkWord.lit').forEach(function(el){ el.classList.remove('lit'); });
+    }
+
+    function playReadAlong(wordBtns){
+      stopRead();
+      var mySeq = readSeq;
+      var i = 0;
+      function step(){
+        if(mySeq !== readSeq) return;
+        $m.querySelectorAll('.bkWord.lit').forEach(function(el){ el.classList.remove('lit'); });
+        if(i >= wordBtns.length) return;
+        var wb = wordBtns[i];
+        var txt = wb.dataset.w || wb.textContent || '';
+        wb.classList.add('lit');
+        var advanced = false;
+        function next(){
+          if(advanced || mySeq !== readSeq) return;
+          advanced = true;
+          if(readTimer){ clearTimeout(readTimer); readTimer = null; }
+          i++;
+          readTimer = setTimeout(step, 180);
+        }
+        try{
+          if(window.speechSynthesis){
+            var u = new SpeechSynthesisUtterance(txt);
+            u.lang = 'ko-KR';
+            u.rate = 0.82;
+            u.onend = next;
+            u.onerror = next;
+            speechSynthesis.speak(u);
+            readTimer = setTimeout(next, Math.max(950, txt.length * 360 + 450));
+            return;
+          }
+        }catch(e){}
+        say(txt, 0.82);
+        readTimer = setTimeout(next, Math.max(850, txt.length * 320 + 400));
+      }
+      step();
+    }
+
     function renderPage(){
+      stopRead();
       if(p >= bk.pages.length){
         drawNatGauge('book', bk.pages.length, bk.pages.length, false);
         updCardProg('wBook', 100);
         $m.innerHTML = '<div class="natStage"><div class="natEmoji">🎊</div><div class="e4Stamp">동화책 완독!</div><div class="e4Hint">끝까지 스스로 읽었어요! 정말 멋져요!</div><div class="natNav"><button class="natSubBtn" id="bkList" type="button">다른 책 보기</button><button class="natNextBtn" id="bkRe" type="button">다시 읽기</button></div></div>';
         beep(true);
         say('우와! 동화책을 끝까지 다 읽었어요! 도장 쾅!');
-        document.getElementById('bkList').onclick = startBook;
+        document.getElementById('bkList').onclick = function(){ stopRead(); startBook(); };
         document.getElementById('bkRe').onclick = function(){ p=0; renderPage(); };
         return;
       }
-      var pg = bk.pages[p], full = pg.words.join(' ');
+      var pg = bk.pages[p];
       drawNatGauge('book', p+1, bk.pages.length, p===0);
       $m.innerHTML =
         '<div class="natAskLine"><button class="spk" id="bkSpk" type="button" aria-label="한 문장 읽어 주기">'+SPK_SVG+'</button><span>낱말을 톡 누르면 한 글자씩 읽어 줘요!</span></div>'+
@@ -8843,18 +8892,22 @@ hot?hot.ready(start):start(hot?.data??{});
           (p>0?'<button class="natSubBtn" id="bkPrev" type="button">← 이전</button>':'<button class="natSubBtn" id="bkList2" type="button">← 책 목록</button>')+
           '<button class="natNextBtn" id="bkNext" type="button">'+(p===bk.pages.length-1?'도장 받기! →':'다음 장 →')+'</button>'+
         '</div>';
-      $m.querySelectorAll('.bkWord').forEach(function(wb){
+      var wordBtns = Array.prototype.slice.call($m.querySelectorAll('.bkWord'));
+      wordBtns.forEach(function(wb){
         wb.onclick = function(){
+          stopRead();
           wb.classList.add('lit');
           say(wb.dataset.w, 0.78);
-          setTimeout(function(){ wb.classList.remove('lit'); }, 600);
+          readTimer = setTimeout(function(){ wb.classList.remove('lit'); }, 750);
         };
       });
-      document.getElementById('bkSpk').onclick = function(){ say(full, 0.8); };
+      document.getElementById('bkSpk').onclick = function(){ playReadAlong(wordBtns); };
       var pr = document.getElementById('bkPrev'), bl = document.getElementById('bkList2');
       if(pr) pr.onclick = function(){ p--; renderPage(); };
-      if(bl) bl.onclick = startBook;
+      if(bl) bl.onclick = function(){ stopRead(); startBook(); };
       document.getElementById('bkNext').onclick = function(){ beep(true); natHitVil('book'); p++; renderPage(); };
+      // 페이지 진입·이동 즉시 낱말 따라 읽기 자동 시작
+      readTimer = setTimeout(function(){ playReadAlong(wordBtns); }, 240);
     }
     renderPage();
   }
