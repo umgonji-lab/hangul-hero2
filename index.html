@@ -4259,9 +4259,12 @@ body.scr-wordq #wordq.choosing .wqFlag{
   --lg-v:#E63946; --lg-v-bg:#FDECEE;
   --lg-b:#1E9E5C; --lg-b-bg:#E4F7ED;
 }
-body.lego-on #fac #fRowC .fKey{color:var(--lg-c)!important;border-color:#9EC5EE!important;background:#F4F9FF!important;}
-body.lego-on #fac #fRowV .fKey{color:var(--lg-v)!important;border-color:#F5B3B8!important;background:#FFF5F6!important;}
-body.lego-on #fac #fRowB .fKey{color:var(--lg-b)!important;border-color:#9ED8BA!important;background:#F2FBF6!important;}
+body.lego-on #fac #fRowC button:not(.fXv):not(#fXc):not(#fXb){color:var(--lg-c)!important;border-color:#9EC5EE!important;background:#F4F9FF!important;}
+body.lego-on #fac #fRowV button:not(.fXv):not(#fXc):not(#fXb){color:var(--lg-v)!important;border-color:#F5B3B8!important;background:#FFF5F6!important;}
+body.lego-on #fac #fRowB button:not(.fXv):not(#fXc):not(#fXb){color:var(--lg-b)!important;border-color:#9ED8BA!important;background:#F2FBF6!important;}
+body.lego-on #fac #fRowC button:not(.fXv):not(#fXc):not(#fXb).on{background:var(--lg-c)!important;color:#FFFFFF!important;border-color:#154E8A!important;}
+body.lego-on #fac #fRowV button:not(.fXv):not(#fXc):not(#fXb).on{background:var(--lg-v)!important;color:#FFFFFF!important;border-color:#B1232F!important;}
+body.lego-on #fac #fRowB button:not(.fXv):not(#fXc):not(#fXb).on{background:var(--lg-b)!important;color:#FFFFFF!important;border-color:#136D3F!important;}
 body.lego-on #fac #fOut.legoSplit{display:inline-flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;}
 .legoEq{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;margin-top:4px!important;padding:2px 9px!important;border-radius:999px!important;background:#FFFDF8!important;border:1.5px solid #E6D8C5!important;font-family:'Jua',sans-serif!important;font-size:clamp(12px,2.8vw,15px)!important;line-height:1.15!important;box-shadow:0 2px 5px rgba(33,50,94,.08)!important;}
 .legoEq .lc{color:var(--lg-c)!important;}.legoEq .lv{color:var(--lg-v)!important;}.legoEq .lb{color:var(--lg-b)!important;}.legoEq .lp{color:#9E9281!important;font-size:.82em!important;}
