@@ -4268,13 +4268,13 @@ body.lego-on #fac #fRowV button:not(.fXv):not(#fXc):not(#fXb).on{background:var(
 body.lego-on #fac #fRowB button:not(.fXv):not(#fXc):not(#fXb).on{background:var(--lg-b)!important;color:#FFFFFF!important;border-color:#136D3F!important;}
 body.lego-on #fac #fOut.legoSplit{display:inline-flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;}
 .legoEq{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;margin-top:4px!important;padding:2px 9px!important;border-radius:999px!important;background:#FFFDF8!important;border:1.5px solid #E6D8C5!important;font-family:'Jua',sans-serif!important;font-size:clamp(12px,2.8vw,15px)!important;line-height:1.15!important;box-shadow:0 2px 5px rgba(33,50,94,.08)!important;}
-.legoEq .lc{color:var(--lg-c)!important;}.legoEq .lv{color:var(--lg-v)!important;}.legoEq .lb{color:var(--lg-b)!important;}.legoEq .lp{color:#9E9281!important;font-size:.82em!important;}
-.legoLegend{display:none!important;align-items:center!important;justify-content:center!important;gap:8px!important;margin:2px auto 4px!important;font-size:12px!important;font-family:'Jua',sans-serif!important;}
+.legoEq .lgl-c{color:var(--lg-c)!important;}.legoEq .lgl-v{color:var(--lg-v)!important;}.legoEq .lgl-b{color:var(--lg-b)!important;}.legoEq .lp{color:#9E9281!important;font-size:.82em!important;}
+.legoLegend{display:none!important;align-items:center!important;justify-content:center!important;gap:8px!important;margin:2px auto 6px!important;font-size:12px!important;font-family:'Jua',sans-serif!important;flex-wrap:nowrap!important;}
 body.lego-on #fac .legoLegend{display:flex!important;}
-.legoLegend span{padding:2px 9px!important;border-radius:999px!important;border:1.5px solid currentColor!important;}
-.legoLegend .lc{color:var(--lg-c)!important;background:var(--lg-c-bg)!important;}
-.legoLegend .lv{color:var(--lg-v)!important;background:var(--lg-v-bg)!important;}
-.legoLegend .lb{color:var(--lg-b)!important;background:var(--lg-b-bg)!important;}
+.legoLegend span{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;padding:3px 10px!important;border-radius:999px!important;border:1.5px solid currentColor!important;font-size:12px!important;line-height:1.25!important;white-space:nowrap!important;box-sizing:border-box!important;position:static!important;transform:none!important;}
+.legoLegend .lgl-c{color:var(--lg-c)!important;background:var(--lg-c-bg)!important;}
+.legoLegend .lgl-v{color:var(--lg-v)!important;background:var(--lg-v-bg)!important;}
+.legoLegend .lgl-b{color:var(--lg-b)!important;background:var(--lg-b-bg)!important;}
 
 /* 한글 지도 모달 (#hmModal) */
 #hmModal{position:fixed;inset:0;z-index:9990;display:none;align-items:center;justify-content:center;background:rgba(33,50,94,.46);backdrop-filter:blur(3px);padding:14px;}
@@ -7057,7 +7057,7 @@ hot?hot.ready(start):start(hot?.data??{});
       if(top && !document.getElementById('facLegoLegend')){
         var lg=document.createElement('div');
         lg.id='facLegoLegend'; lg.className='legoLegend';
-        lg.innerHTML='<span class="lc">초성 파랑</span><span class="lv">모음 빨강</span><span class="lb">받침 초록</span>';
+        lg.innerHTML='<span class="lgl-c">초성 파랑</span><span class="lgl-v">모음 빨강</span><span class="lgl-b">받침 초록</span>';
         top.insertAdjacentElement('afterend', lg);
       }
       var fo=document.getElementById('fOut');
@@ -7067,7 +7067,7 @@ hot?hot.ready(start):start(hot?.data??{});
         var sp=txt.length===1 ? splitH(txt) : null;
         if(sp){
           if(!eq){ eq=document.createElement('span'); eq.id='facLegoEq'; eq.className='legoEq'; fo.insertAdjacentElement('afterend', eq); }
-          eq.innerHTML='<b class="lc">'+sp[0]+'</b><i class="lp">+</i><b class="lv">'+sp[1]+'</b>'+(sp[2]?'<i class="lp">+</i><b class="lb">'+sp[2]+'</b>':'');
+          eq.innerHTML='<b class="lgl-c">'+sp[0]+'</b><i class="lp">+</i><b class="lgl-v">'+sp[1]+'</b>'+(sp[2]?'<i class="lp">+</i><b class="lgl-b">'+sp[2]+'</b>':'');
           eq.style.display='inline-flex';
         } else if(eq){ eq.style.display='none'; }
       } else if(eq){ eq.style.display='none'; }
