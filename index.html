@@ -4328,6 +4328,7 @@ body.lego-on #fac .legoLegend{display:flex!important;}
 .e4Ico.s2{background:linear-gradient(180deg,#F3ECFF,#E2D4FF);}
 .e4Ico.s3{background:linear-gradient(180deg,#E6FAF0,#C8F2DE);}
 .e4Ico.s4{background:linear-gradient(180deg,#FFF3DF,#FFE1B3);}
+.e4IconImg{width:100%;height:100%;object-fit:contain;display:block;background:#fff;border-radius:16px;transform:scale(1.06);transform-origin:center center;}
 
 /* ==========================================================================
    반대말 짝꿍 — 100% 네이티브 <section class="screen" id="opp">
@@ -4352,7 +4353,7 @@ body.scr-opp #opp > .top{
   align-items:center;
   justify-content:center;
   min-height:48px;
-  padding:0 96px 0 60px;
+  padding:0 118px 0 54px;
 }
 body.scr-opp #opp > .top h1{
   margin:0;
@@ -4433,12 +4434,13 @@ body.scr-opp #opp > .top .badge{
   color:#21325E;
 }
 #opp .oppAskLine .spk{
-  width:46px;height:46px;border-radius:50%;
+  width:44px!important;height:44px!important;min-width:0!important;min-height:0!important;
+  aspect-ratio:1/1!important;border-radius:50%!important;
   border:2.5px solid #21325E;background:#FFE169;
   box-shadow:0 3px 0 #21325E;
-  display:grid;place-items:center;cursor:pointer;padding:0;flex:none;
+  display:grid;place-items:center;cursor:pointer;padding:0!important;flex:none;
 }
-#opp .oppAskLine .spk svg{width:24px;height:24px;}
+#opp .oppAskLine .spk svg{width:22px!important;height:22px!important;display:block;}
 #opp .oppPairRow{
   display:flex;
   align-items:center;
@@ -4515,9 +4517,11 @@ body.scr-opp #opp > .top .badge{
   border-radius:999px;border:3px solid #21325E;
   background:#FFE169;color:#21325E;box-shadow:0 4px 0 #21325E;cursor:pointer;margin-top:8px;
 }
-@media (max-width:480px){
-  body.scr-opp #opp > .top .buddy{display:none!important;}
+body.scr-opp #opp > .top .buddy{
+  width:30px!important;height:30px!important;min-width:0!important;min-height:0!important;
+  padding:0!important;flex:none!important;display:block!important;
 }
+body.scr-opp #opp > .top .buddy svg{width:30px!important;height:30px!important;display:block;}
 
 /* 나머지 3개 임시 오버레이 (문장 출동 · 쌍둥이 찾기 · 영웅 동화책) */
 #e4Overlay{position:fixed;inset:0;z-index:9980;display:none;flex-direction:column;background:#FFF8EC;color:#21325E;font-family:'Jua','Noto Sans KR',sans-serif;overflow-y:auto;}
@@ -7042,7 +7046,7 @@ hot?hot.ready(start):start(hot?.data??{});
   var CARDS = [
     {id:'wSent', cls:'s1', ico:'🚂', title:'문장 출동', sub:'첫 문장 조립하기'},
     {id:'wTwin', cls:'s2', ico:'🔍', title:'쌍둥이 찾기', sub:'헷갈리는 글자 구분'},
-    {id:'wOpp',  cls:'s3', ico:'↔️', title:'반대말 짝꿍', sub:'글자 뜻까지 쏙쏙'},
+    {id:'wOpp',  cls:'s3', img:'data:image/webp;base64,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', ico:'↔️', title:'반대말 짝꿍', sub:'글자 뜻까지 쏙쏙'},
     {id:'wBook', cls:'s4', ico:'📖', title:'영웅 동화책', sub:'내가 주인공 이야기'},
   ];
   CARDS.forEach(function(c){
@@ -7051,7 +7055,10 @@ hot?hot.ready(start):start(hot?.data??{});
     b.id = c.id;
     b.type = 'button';
     b.setAttribute('aria-label', c.title);
-    b.innerHTML = '<span class="wi"><span class="e4Ico '+c.cls+'">'+c.ico+'</span></span>'+
+    var media = c.img
+      ? '<img class="e4IconImg" src="'+c.img+'" alt="'+c.title+'">'
+      : '<span class="e4Ico '+c.cls+'">'+c.ico+'</span>';
+    b.innerHTML = '<span class="wi">'+media+'</span>'+
       '<b>'+c.title+'</b>'+
       '<small>'+c.sub+'</small>'+
       '<span class="wbar"><i style="width:0%"></i></span>'+
