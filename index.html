@@ -6419,6 +6419,67 @@ body.scr-book #book:not(.choosing) .natMain{
   height:clamp(36px, 5vw, 48px)!important;
   z-index:5!important;
 }
+
+/* ── 띠용 수정 2026-12-25: 동화책 네모 박스 제거 ──
+   목록: 표지 이름표의 박스 배경·테두리·그림자 제거, 글자만 선반에 얹음
+   읽기: 왼쪽 흰 박스/액자 제거, 그림 가장자리를 종이에 녹여 인쇄된 그림처럼 보이게 함
+   바깥: 둥근 컨테이너·그림자·마스크 경계 제거, 배경 크림색 통일 */
+.bkOakLabel{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  color:#6B4226!important;
+  text-shadow:0 1px 0 rgba(255,248,238,.75)!important;
+}
+.bkRealBook img{
+  border-radius:6px 8px 4px 4px!important;
+  filter:drop-shadow(0 5px 7px rgba(105,70,38,.16))!important;
+}
+.bkReadSpread.bkV2,
+.bkReadSpread.bkV2.bkWhaleExact{
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+  background-color:#FFF0E7!important;
+}
+.bkReadSpread.bkV2 .bkV2Left{
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+.bkReadSpread.bkV2 .bkV2Illu{
+  width:112%!important;
+  max-width:none!important;
+  height:auto!important;
+  max-height:92%!important;
+  object-fit:contain!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  margin-left:-6%!important;
+  -webkit-mask-image:radial-gradient(ellipse 92% 88% at 50% 50%, #000 72%, rgba(0,0,0,0) 99%)!important;
+  mask-image:radial-gradient(ellipse 92% 88% at 50% 50%, #000 72%, rgba(0,0,0,0) 99%)!important;
+}
+.bkReadSpread.bkV2 .bkV2Fold{
+  background:linear-gradient(90deg, rgba(120,90,60,0) 0%, rgba(120,90,60,.10) 85%, rgba(90,65,40,.18) 100%)!important;
+}
+/* 오른쪽 문장: .bkV2Text가 아닌 실제 클래스 .bkV2Words에 크기 적용 */
+.bkReadSpread.bkV2 .bkV2Words{
+  font-size:clamp(18px, 3.8vw, 44px)!important;
+  line-height:1.45!important;
+}
+.bkReadSpread.bkV2 .bkWord.bkV2Word{
+  font-size:inherit!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.bkReadSpread.bkV2 .bkWord.bkV2Word.lit{
+  background:linear-gradient(180deg, rgba(255,232,115,.92) 0%, rgba(255,212,72,.92) 100%)!important;
+}
 </style>
 </head>
 <body>
