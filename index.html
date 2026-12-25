@@ -1682,6 +1682,91 @@ img.inkFly{position:fixed;z-index:60;border-radius:18px;background:#fff;border:3
 #trHideB.trHideB{min-width:8.4em!important;justify-content:center;text-align:center;white-space:nowrap;display:inline-flex;align-items:center}
 /* ---- source style block 167/167 ---- */
 @media(max-width:600px),(orientation:portrait){#train .trTrack{flex:0 0 auto!important;min-height:min-content}}@media(max-width:400px){#train .trCar{min-width:clamp(60px,17vw,90px)!important;height:clamp(60px,17vw,90px)!important}}
+
+/* ── 2026-12-25 동화책: 구름 배경 박스·파란 모서리 제거 + 큰 이동 버튼 + 책꽂이 버튼 + 스피커-문장 간격 축소 ── */
+.bkReadSpread.bkV2,
+.bkReadSpread.bkV2.bkWhaleExact{
+  background-size:110% auto!important;
+  background-position:center 50%!important;
+  background-color:#FFF0E7!important;
+  border-radius:0!important;
+  overflow:hidden!important;
+  box-shadow:inset 0 0 44px 30px #FFF0E7!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+/* 바다 책 이미지에 박힌 양쪽 아래 파란 장식을 페이지 크림색으로 덮음 (버튼이 그 자리에 옴) */
+.bkReadSpread.bkV2.bkWhaleExact::before,
+.bkReadSpread.bkV2.bkWhaleExact::after{
+  content:""!important;
+  position:absolute!important;
+  bottom:0!important;
+  width:19%!important;
+  height:27%!important;
+  z-index:2!important;
+  pointer-events:none!important;
+}
+.bkReadSpread.bkV2.bkWhaleExact::before{
+  left:0!important;
+  background:radial-gradient(ellipse 120% 105% at 0% 100%, #FFF4E6 0%, #FFF4E6 52%, rgba(255,244,230,0) 78%)!important;
+}
+.bkReadSpread.bkV2.bkWhaleExact::after{
+  right:0!important;
+  background:radial-gradient(ellipse 120% 105% at 100% 100%, #FFF4E6 0%, #FFF4E6 52%, rgba(255,244,230,0) 78%)!important;
+}
+/* 이전/다음: 책 양쪽 아래 모서리, 크고 굵은 코랄 버튼 */
+.bkReadSpread.bkV2 .bkCornerBtn{
+  position:absolute!important;
+  bottom:clamp(10px, 3%, 24px)!important;
+  width:clamp(64px, 10vw, 84px)!important;
+  height:clamp(64px, 10vw, 84px)!important;
+  min-width:64px!important;
+  min-height:64px!important;
+  padding:0!important;
+  border-radius:50%!important;
+  border:3px solid #FFFFFF!important;
+  background:linear-gradient(180deg,#FF8A5C 0%,#F2663A 100%)!important;
+  color:#FFFFFF!important;
+  display:grid!important;
+  place-items:center!important;
+  box-shadow:0 6px 16px rgba(210,90,45,.38), inset 0 2px 3px rgba(255,255,255,.5)!important;
+  cursor:pointer!important;
+  z-index:6!important;
+}
+.bkReadSpread.bkV2 .bkCornerBtn.prev{left:clamp(10px, 2.5%, 26px)!important;right:auto!important;}
+.bkReadSpread.bkV2 .bkCornerBtn.next{right:clamp(10px, 2.5%, 26px)!important;left:auto!important;}
+.bkReadSpread.bkV2 .bkCornerBtn svg{width:58%!important;height:58%!important;display:block!important;}
+.bkReadSpread.bkV2 .bkCornerBtn:active{transform:scale(.93)!important;}
+/* 책꽂이 버튼: 긴 알약 대신 책 아이콘 + 글자, 단정한 둥근 네모 */
+.bkV2FootNav{margin-top:10px!important;}
+.bkShelfBtn{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  font-family:'Jua','Noto Sans KR',sans-serif!important;
+  font-size:clamp(18px, 2.6vw, 21px)!important;
+  line-height:1!important;
+  padding:12px 22px!important;
+  border-radius:18px!important;
+  border:2px solid #F0C49C!important;
+  background:#FFFDF8!important;
+  color:#21325E!important;
+  box-shadow:0 3px 0 rgba(190,130,80,.28)!important;
+  cursor:pointer!important;
+}
+.bkShelfBtn:active{transform:translateY(2px)!important;box-shadow:0 1px 0 rgba(190,130,80,.28)!important;}
+.bkShelfBtn svg{width:24px!important;height:24px!important;display:block!important;}
+/* 스피커와 문장 더 붙게 + 글자 조금 더 크게 */
+.bkReadSpread.bkV2 .bkV2Right{
+  padding-top:clamp(16px, 5%, 30px)!important;
+}
+.bkReadSpread.bkV2 .bkReadBigSpk{
+  top:clamp(10px, 5%, 20px)!important;
+}
+.bkReadSpread.bkV2 .bkV2Words{
+  font-size:clamp(23px, 4.9vw, 56px)!important;
+  line-height:1.32!important;
+}
 </style>
 <style id="woojin-theme">
 /* ==========================================================================
@@ -9673,19 +9758,19 @@ hot?hot.ready(start):start(hot?.data??{});
           '<div class="bkV2Left">'+
             (pg.img ? '<img class="bkV2Illu" src="'+pg.img+'" alt="">' : '<div class="natEmoji">'+pg.e+'</div>')+
             '<span class="bkV2Fold"></span>'+
-            '<button class="bkCornerBtn prev" id="bkPrev" type="button" aria-label="'+(p>0?'이전 장':'책꽂이')+'"'+(p===0?' style="opacity:.45"':'')+'>‹</button>'+
           '</div>'+
+          '<button class="bkCornerBtn prev" id="bkPrev" type="button" aria-label="'+(p>0?'이전 장':'책꽂이')+'"'+(p===0?' style="opacity:.45"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4L7 12l8 8"/></svg></button>'+
           '<div class="bkV2Right">'+
             '<div class="bkV2Words">'+pg.words.map(function(w){return '<button class="bkWord bkV2Word" type="button" data-w="'+w+'">'+w+'</button>';}).join('')+'</div>'+
             '<button class="bkReadBigSpk" id="bkSpk" type="button" aria-label="읽어줘">'+
               '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z" fill="#FFFFFF"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg>'+
               '<span>읽어줘</span>'+
             '</button>'+
-            '<button class="bkCornerBtn next" id="bkNext" type="button" aria-label="'+(p===bk.pages.length-1?'도장 받기':'다음 장')+'">'+(p===bk.pages.length-1?'🏆':'›')+'</button>'+
           '</div>'+
+          '<button class="bkCornerBtn next" id="bkNext" type="button" aria-label="'+(p===bk.pages.length-1?'도장 받기':'다음 장')+'">'+(p===bk.pages.length-1?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.9-4.7 4.5 1.1 6.4L12 17.3l-5.7 3 1.1-6.4L2.7 9.4l6.5-.9z" fill="#FFFFFF"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>')+'</button>'+
         '</div>'+
         '<div class="natNav bkV2FootNav">'+
-          '<button class="natSubBtn" id="bkList2" type="button">← 책꽂이</button>'+
+          '<button class="bkShelfBtn" id="bkList2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="4.6" height="14" rx="1.4" fill="#F2663A"/><rect x="8.6" y="4" width="4.6" height="15" rx="1.4" fill="#3E7CB1"/><rect x="14.2" y="6" width="4.6" height="13" rx="1.4" fill="#F4B942" transform="rotate(7 16.5 12.5)"/></svg><span>책꽂이</span></button>'+
         '</div>';
       var wordBtns = Array.prototype.slice.call($m.querySelectorAll('.bkWord'));
       wordBtns.forEach(function(wb){
