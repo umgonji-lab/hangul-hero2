@@ -5538,51 +5538,76 @@ body.scr-sent #sent .tRoad svg,body.scr-twin #twin .tRoad svg,body.scr-book #boo
   display:block;
 }
 
-/* ── 진짜 펼친 양장 동화책 외형 (겉표지 + 가운데 책등 그림자 + 종이 두께 + 리본 책갈피) ── */
+/* ── 진짜 펼친 양장 동화책 외형 (메인 아이콘과 같은 하늘색 겉표지 + 둥글게 말린 양쪽 페이지) ── */
 .bkBigBook{
   position:relative!important;
-  background:linear-gradient(180deg,#8E5B3A 0%,#73462B 100%)!important;
-  border:2px solid #5E361E!important;
-  border-radius:18px 18px 22px 22px!important;
-  padding:8px 10px 16px!important;
-  box-shadow:0 16px 32px rgba(80,46,24,.24), inset 0 2px 0 rgba(255,224,190,.35)!important;
+  background:linear-gradient(180deg,#77BCEF 0%,#5BA2DB 100%)!important;
+  border:2.5px solid #4B8EC4!important;
+  border-radius:26px 26px 30px 30px!important;
+  padding:10px 14px 20px!important;
+  box-shadow:0 16px 30px rgba(60,115,165,.22), inset 0 2px 0 rgba(255,255,255,.5)!important;
+  overflow:visible!important;
 }
+/* 오른쪽 위 빨간 망토 책갈피 리본 */
 .bkBigBook::before{
   content:"";
   position:absolute;
-  top:-6px;
-  right:clamp(24px,8vw,64px);
-  width:22px;
-  height:36px;
-  background:linear-gradient(180deg,#F0544F 0%,#D93D38 100%);
-  clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);
-  box-shadow:0 3px 6px rgba(100,20,20,.25);
-  z-index:5;
+  top:-9px;
+  right:clamp(28px,9vw,72px);
+  width:24px;
+  height:38px;
+  background:linear-gradient(180deg,#F56258 0%,#DC443B 100%);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);
+  box-shadow:0 4px 8px rgba(160,30,30,.24);
+  z-index:6;
   pointer-events:none;
 }
+/* 아래쪽 둥근 양쪽 책장 두께 + 가운데 핑크 책등 끈 */
 .bkBigBook::after{
   content:"";
   position:absolute;
-  left:18px;right:18px;bottom:6px;
-  height:8px;
-  border-radius:0 0 12px 12px;
-  background:repeating-linear-gradient(180deg,#F3E6CE 0px,#F3E6CE 2px,#DFCEB2 2px,#DFCEB2 3px);
-  box-shadow:0 2px 4px rgba(0,0,0,.18);
+  left:20px;right:20px;bottom:6px;
+  height:12px;
+  border-radius:0 0 18px 18px;
+  background:
+    radial-gradient(28px 14px at 50% 100%, #E88782 0%, #E88782 55%, transparent 58%),
+    repeating-linear-gradient(180deg,#FAF1DF 0px,#FAF1DF 2.5px,#E4D3B6 2.5px,#E4D3B6 3.5px);
+  box-shadow:0 3px 6px rgba(45,85,125,.18);
   pointer-events:none;
 }
+/* 상단 헤더: 좌/우 종이가 가운데로 동그랗게 굽어 들어가는 실루엣 */
 .bkBigHead{
-  background:linear-gradient(90deg,#FFFBF1 0%,#FFF4DF 49%,#ECDFC8 50%,#FFF4DF 51%,#FFFBF1 100%)!important;
-  border-radius:14px 14px 0 0!important;
-  border-bottom:1.5px dashed #DEC8A8!important;
-  padding:12px 16px 10px!important;
+  position:relative;
+  background:
+    linear-gradient(90deg,
+      #FFFDF6 0%, #FFF9EC 34%, #F8EEDB 47%, #E2D1B6 50%, #F8EEDB 53%, #FFF9EC 66%, #FFFDF6 100%)!important;
+  border-radius:26px 26px 0 0!important;
+  border-bottom:1.5px dashed #E0CEB3!important;
+  padding:14px 18px 12px!important;
   margin-bottom:0!important;
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.9)!important;
+  box-shadow:inset 0 4px 10px rgba(255,255,255,.95)!important;
+  clip-path:polygon(0 6%, 8% 0, 42% 0, 50% 22%, 58% 0, 92% 0, 100% 6%, 100% 100%, 0 100%);
 }
 .bkViewportWrap{
-  background:linear-gradient(90deg,#FFFDF7 0%,#FFF8EB 47.5%,rgba(130,90,50,.18) 50%,#FFF8EB 52.5%,#FFFDF7 100%)!important;
-  padding:10px 6px 8px!important;
-  box-shadow:inset 0 0 16px rgba(140,100,60,.08)!important;
+  position:relative;
+  background:
+    linear-gradient(90deg,
+      #FFFEFA 0%, #FFFBF2 36%, #F6EBD7 47.5%, rgba(168,142,108,.34) 50%, #F6EBD7 52.5%, #FFFBF2 64%, #FFFEFA 100%)!important;
+  padding:12px 8px 10px!important;
+  box-shadow:inset 0 0 18px rgba(145,115,80,.10)!important;
 }
+/* 왼쪽·오른쪽 두툼한 종이 옆면 느낌 */
+.bkViewportWrap::before,
+.bkViewportWrap::after{
+  content:"";
+  position:absolute;
+  top:6px;bottom:6px;
+  width:6px;
+  background:repeating-linear-gradient(90deg,#F5E8D0 0px,#F5E8D0 2px,#DFCCB0 2px,#DFCCB0 3px);
+  pointer-events:none;
+}
+.bkViewportWrap::before{left:-6px;border-radius:8px 0 0 8px;}
+.bkViewportWrap::after{right:-6px;border-radius:0 8px 8px 0;}
 .bkSpreadPage{
   background:transparent!important;
   border:0!important;
@@ -5591,23 +5616,27 @@ body.scr-sent #sent .tRoad svg,body.scr-twin #twin .tRoad svg,body.scr-book #boo
 }
 .bkSpreadGrid{
   position:relative;
-  column-gap:clamp(18px,3.6vw,34px)!important;
+  column-gap:clamp(22px,4.2vw,42px)!important;
   row-gap:clamp(10px,2vw,16px)!important;
 }
 .bkSpreadGrid::before{
   content:"";
   position:absolute;
-  top:2%;bottom:2%;left:50%;
-  width:2px;
+  top:0;bottom:0;left:50%;
+  width:3px;
   transform:translateX(-50%);
-  background:linear-gradient(180deg,transparent,rgba(130,90,50,.22) 15%,rgba(130,90,50,.22) 85%,transparent);
+  border-radius:999px;
+  background:linear-gradient(180deg,transparent,rgba(155,126,90,.28) 14%,rgba(155,126,90,.28) 86%,transparent);
   pointer-events:none;
 }
 .bkFooter{
-  background:linear-gradient(90deg,#FFFBF1 0%,#FFF4DF 49%,#ECDFC8 50%,#FFF4DF 51%,#FFFBF1 100%)!important;
-  border-radius:0 0 14px 14px!important;
+  background:
+    linear-gradient(90deg,
+      #FFFDF6 0%, #FFF9EC 34%, #F8EEDB 47%, #E2D1B6 50%, #F8EEDB 53%, #FFF9EC 66%, #FFFDF6 100%)!important;
+  border-radius:0 0 24px 24px!important;
   margin-top:0!important;
-  padding:6px 0 12px!important;
+  padding:8px 0 14px!important;
+  clip-path:polygon(0 0, 100% 0, 100% 90%, 92% 100%, 58% 100%, 50% 72%, 42% 100%, 8% 100%, 0 90%);
 }
 
 /* 낱말 구출 고르는 화면: 하늘 없는 전체 파란 만화 바다 배경 */
