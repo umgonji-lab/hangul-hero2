@@ -6007,6 +6007,17 @@ body.scr-book #book:not(.choosing){
     mask-image:linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%)!important;
   }
 }
+
+/* ── 동화책 오른쪽 페이지 글씨 더 크게 ── */
+.bkV2Words{gap:clamp(4px, 1vw, 10px) clamp(5px, 1.3vw, 12px)!important;}
+.bkWord.bkV2Word{
+  font-size:clamp(18px, 4.1vw, 44px)!important;
+  line-height:1.28!important;
+  padding:3px 8px!important;
+}
+@media (max-width:520px){
+  .bkWord.bkV2Word{font-size:16.5px!important;padding:2px 4px!important;}
+}
 </style>
 </head>
 <body>
