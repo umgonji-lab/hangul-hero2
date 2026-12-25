@@ -1835,11 +1835,9 @@ button.vb,button.vback,button.arw,button.homeb,.hqGrid button,.fGoal,.wqOpt,.stC
    ========================================================================== */
 #home{
   --u:calc(min(100vw,756px)/756);
-  --u:calc(min(100vw,756px,56.25vh)/756);
-  --u:calc(min(100vw,756px,56.25dvh)/756);
+  --u:calc(min(100vw,756px,56.25svh)/756);
   width:100%!important;
-  max-width:min(756px,56.25vh)!important;
-  max-width:min(756px,56.25dvh)!important;
+  max-width:min(756px,56.25svh)!important;
   margin:0 auto!important;
   padding:calc(var(--u)*54) calc(var(--u)*55) calc(var(--u)*8)!important;
   gap:0!important;
@@ -3303,11 +3301,11 @@ body.scr-fac #fac #fSay,body.scr-words #words .say,body.scr-wmake #wmake .say{
 /* 1-A. 세로 태블릿 · 정사각 폴드 (700px 이상, 세로/정사각) */
 @media (min-width:700px) and (max-aspect-ratio:11/10){
   #home{
-    --u:calc(min((100vw - 12px)/756, (100dvh - 8px)/1122));
+    --u:calc(min((100vw - 12px)/756, (100svh - 8px)/1122));
     width:calc(var(--u)*756)!important;
     max-width:min(100vw, 940px)!important;
-    height:100dvh!important;
-    padding:calc(var(--u)*36) calc(var(--u)*34) calc(var(--u)*8)!important;
+    height:100svh!important;
+    padding:calc(var(--u)*24) calc(var(--u)*28) calc(var(--u)*10)!important;
   }
   #home .homeLogo{width:calc(var(--u)*224);}
   #home .gotPill{height:calc(var(--u)*78);margin-top:calc(var(--u)*10);}
@@ -4324,12 +4322,12 @@ body.lego-on #fac .legoLegend{display:flex!important;}
     grid-template-rows:auto minmax(0,1fr) auto!important;
     grid-template-areas:"top battle" "worlds worlds" "parent parent"!important;
     column-gap:clamp(14px,2.2vw,30px)!important;
-    row-gap:clamp(8px,1.4dvh,16px)!important;
+    row-gap:clamp(8px,1.4svh,16px)!important;
     width:min(100vw,1280px)!important;
     max-width:100vw!important;
-    height:100dvh!important;
+    height:100svh!important;
     min-height:0!important;
-    padding:clamp(10px,1.8dvh,22px) clamp(14px,2.4vw,30px) clamp(8px,1.2dvh,14px)!important;
+    padding:clamp(10px,1.8svh,22px) clamp(14px,2.4vw,30px) clamp(8px,1.2svh,14px)!important;
     box-sizing:border-box!important;
     overflow:hidden!important;
     align-content:stretch!important;
@@ -4406,6 +4404,132 @@ body.lego-on #fac .legoLegend{display:flex!important;}
   #home .world .e4ProgBar{
     flex:none!important;
     width:82%!important;
+  }
+  #home .parent{
+    grid-area:parent!important;
+    padding:2px 0 0!important;
+    margin:0!important;
+    align-self:end!important;
+  }
+}
+
+/* ── 메인 화면 10개 카드: 세로(폰·태블릿·폴드) 한 화면 맞춤 + 스크롤 크기 튐 방지(svh) ── */
+@media (max-aspect-ratio:11/10){
+  #home.on{
+    --u:calc(min(100vw, 760px, 60svh)/756)!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto minmax(0,1fr) auto!important;
+    grid-template-areas:"top" "battle" "worlds" "parent"!important;
+    row-gap:clamp(6px, 1svh, 12px)!important;
+    width:100%!important;
+    max-width:min(100vw, 820px)!important;
+    height:100svh!important;
+    min-height:580px!important;
+    padding:clamp(8px, 1.4svh, 18px) clamp(10px, 3vw, 24px) clamp(8px, 1.2svh, 14px)!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+    align-content:stretch!important;
+    align-items:stretch!important;
+  }
+  #home .homeTop{
+    grid-area:top!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:8px!important;
+    width:100%!important;
+  }
+  #home .homeLogo{width:clamp(108px, 28vw, 180px)!important;height:auto!important;}
+  #home .gotPill{
+    height:clamp(42px, 6svh, 62px)!important;
+    margin:0!important;
+    padding:0 clamp(8px, 2vw, 16px)!important;
+  }
+  #home .heroBattle{
+    grid-area:battle!important;
+    min-height:0!important;
+    height:clamp(108px, 16svh, 168px)!important;
+    margin:0!important;
+    padding:clamp(4px, 0.8svh, 10px) clamp(10px, 3vw, 20px)!important;
+    border-radius:clamp(20px, 4vw, 32px)!important;
+    box-sizing:border-box!important;
+  }
+  #home .heroBattle .homeSink .h svg,
+  #home .heroBattle .homeSink .v svg{
+    width:clamp(74px, 12.5svh, 130px)!important;
+    height:clamp(74px, 12.5svh, 130px)!important;
+  }
+  #home .homeSink .h::after,
+  #home .homeSink .v::after{
+    font-size:clamp(11px, 2.8vw, 14px)!important;
+    padding:3px 8px!important;
+    bottom:0!important;
+    right:-4px!important;
+  }
+  #home .homeSink::before{
+    width:clamp(28px, 4.4svh, 42px)!important;
+    height:clamp(28px, 4.4svh, 42px)!important;
+    font-size:clamp(12px, 2svh, 17px)!important;
+    border-width:3px!important;
+  }
+  #home .worlds{
+    grid-area:worlds!important;
+    display:grid!important;
+    grid-template-columns:repeat(3, minmax(0, 1fr))!important;
+    grid-template-rows:repeat(4, minmax(0, 1fr))!important;
+    gap:clamp(6px, 1.4vw, 12px)!important;
+    width:100%!important;
+    height:100%!important;
+    max-height:100%!important;
+    min-height:0!important;
+    align-self:stretch!important;
+    align-content:stretch!important;
+    box-sizing:border-box!important;
+  }
+  #home .world{
+    aspect-ratio:auto!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    padding:clamp(4px, 0.9svh, 10px) clamp(4px, 1.2vw, 10px)!important;
+    border-radius:clamp(14px, 3.4vw, 22px)!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:clamp(2px, 0.4svh, 5px)!important;
+    box-sizing:border-box!important;
+  }
+  #home .world .wi{
+    flex:1 1 0!important;
+    min-height:0!important;
+    width:100%!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  #home .world .wi img,
+  #home .world .wi .e4IconImg{
+    max-width:100%!important;
+    max-height:100%!important;
+    width:auto!important;
+    height:100%!important;
+    object-fit:contain!important;
+  }
+  #home .world b{
+    font-size:clamp(12px, 3.4vw, 19px)!important;
+    line-height:1.1!important;
+    white-space:nowrap!important;
+    flex:none!important;
+  }
+  #home .world .bar,
+  #home .world .wbar,
+  #home .world .e4ProgBar{
+    flex:none!important;
+    width:80%!important;
+    height:clamp(5px, 0.7svh, 8px)!important;
+    margin-top:0!important;
   }
   #home .parent{
     grid-area:parent!important;
