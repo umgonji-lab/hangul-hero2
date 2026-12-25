@@ -4655,6 +4655,13 @@ body.scr-opp #opp .tRoad .goal svg{
   border-radius:999px;border:2px solid #F0BC49;
   background:#FFE169;color:#21325E;box-shadow:0 4px 0 rgba(180,120,20,.22);cursor:pointer;margin-top:8px;
 }
+#opp .oppNextBtn{
+  display:none;
+  min-width:168px;
+  background:linear-gradient(180deg,#FFEB85 0%,#FFD94A 100%);
+  animation:pop .25s ease-out;
+}
+#opp .oppNextBtn.on{display:inline-block;}
 
 /* 나머지 3개 임시 오버레이 (문장 출동 · 쌍둥이 찾기 · 영웅 동화책) */
 #e4Overlay{position:fixed;inset:0;z-index:9980;display:none;flex-direction:column;background:#FFF8EC;color:#21325E;font-family:'Jua','Noto Sans KR',sans-serif;overflow-y:auto;}
@@ -7566,7 +7573,7 @@ hot?hot.ready(start):start(hot?.data??{});
           '<div class="oppMatchGrid">'+
           '<div class="oppMatchCol" id="oppL">'+left.map(function(o){return '<button class="oppMatchBtn" type="button" data-a="'+o.a+'"><span class="me">'+o.ae+'</span><span>'+o.a+'</span></button>';}).join('')+'</div>'+
           '<div class="oppMatchCol" id="oppR">'+right.map(function(o){return '<button class="oppMatchBtn" type="button" data-a="'+o.a+'" data-b="'+o.b+'"><span class="me">'+o.be+'</span><span>'+o.b+'</span></button>';}).join('')+'</div>'+
-          '</div><div class="oppSay" id="oppSay"></div>';
+          '</div><div class="oppSay" id="oppSay"></div><button class="oppDoneBtn oppNextBtn" id="oppMatchNext" type="button">다음 판 ▶</button>';
         var mspk = document.getElementById('oppMatchSpk');
         if(mspk) mspk.onclick = function(){ say('왼쪽 하나, 오른쪽 반대말 하나를 눌러 봐!', 0.82); };
         if(done===0) say('왼쪽 하나, 오른쪽 반대말 하나를 눌러 봐!', 0.82);
@@ -7588,7 +7595,10 @@ hot?hot.ready(start):start(hot?.data??{});
               selL=null;
               drawOppGauge(done, sub.length, false);
               oppHitVil();
-              if(done>=sub.length) setTimeout(drawMatch, 900);
+              if(done>=sub.length){
+                var mnx = document.getElementById('oppMatchNext');
+                if(mnx){ mnx.classList.add('on'); mnx.onclick = function(){ beep(true); drawMatch(); }; }
+              }
             } else {
               btn.classList.add('bad'); beep(false);
               msg.className='oppSay bad'; msg.textContent='조금 달라요! 다시 찾아 볼까?';
@@ -7625,10 +7635,10 @@ hot?hot.ready(start):start(hot?.data??{});
           '</div>'+
         '</div>'+
         '<div class="oppOpts">'+opts.map(function(o){return '<button class="oppOptBtn" type="button" data-b="'+o.b+'"><span class="oe">'+o.be+'</span><span class="ot">'+o.b+'</span></button>';}).join('')+'</div>'+
-        '<div class="oppSay" id="oppSay"></div><div class="oppTip" id="oppTip"></div>';
+        '<div class="oppSay" id="oppSay"></div><div class="oppTip" id="oppTip"></div><button class="oppDoneBtn oppNextBtn" id="oppNext" type="button">다음으로 ▶</button>';
       say(cur.a+'의 반대말은 무엇일까요?', 0.8);
       document.getElementById('oppSpk').onclick = function(){ say(cur.a+'의 반대말은 무엇일까요?', 0.8); };
-      var msg = document.getElementById('oppSay'), slot = document.getElementById('oppSlot'), tip = document.getElementById('oppTip'), locked = false;
+      var msg = document.getElementById('oppSay'), slot = document.getElementById('oppSlot'), tip = document.getElementById('oppTip'), nxtBtn = document.getElementById('oppNext'), locked = false;
       box.querySelectorAll('.oppOptBtn').forEach(function(btn){
         btn.onclick = function(){
           if(locked) return;
@@ -7643,7 +7653,11 @@ hot?hot.ready(start):start(hot?.data??{});
             msg.className='oppSay'; msg.textContent=cur.a+' ↔ '+cur.b+'! 정답!';
             tip.textContent = cur.tip;
             say('맞았어! '+cur.tip, 0.85);
-            setTimeout(function(){ idx++; render(); }, 1800);
+            if(nxtBtn){
+              nxtBtn.textContent = (idx+1 >= list.length) ? '결과 보기 🎉' : '다음으로 ▶';
+              nxtBtn.classList.add('on');
+              nxtBtn.onclick = function(){ beep(true); idx++; render(); };
+            }
           } else {
             btn.classList.add('no');
             beep(false);
