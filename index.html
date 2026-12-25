@@ -1683,36 +1683,30 @@ img.inkFly{position:fixed;z-index:60;border-radius:18px;background:#fff;border:3
 /* ---- source style block 167/167 ---- */
 @media(max-width:600px),(orientation:portrait){#train .trTrack{flex:0 0 auto!important;min-height:min-content}}@media(max-width:400px){#train .trCar{min-width:clamp(60px,17vw,90px)!important;height:clamp(60px,17vw,90px)!important}}
 
-/* ── 2026-12-25 동화책: 구름 배경 박스·파란 모서리 제거 + 큰 이동 버튼 + 책꽂이 버튼 + 스피커-문장 간격 축소 ── */
-.bkReadSpread.bkV2,
-.bkReadSpread.bkV2.bkWhaleExact{
-  background-size:110% auto!important;
-  background-position:center 50%!important;
-  background-color:#FFF0E7!important;
-  border-radius:0!important;
-  overflow:hidden!important;
-  box-shadow:inset 0 0 44px 30px #FFF0E7!important;
-  -webkit-mask-image:none!important;
-  mask-image:none!important;
-}
-/* 바다 책 이미지에 박힌 양쪽 아래 파란 장식을 페이지 크림색으로 덮음 (버튼이 그 자리에 옴) */
-.bkReadSpread.bkV2.bkWhaleExact::before,
-.bkReadSpread.bkV2.bkWhaleExact::after{
+/* ── 2026-12-25 동화책: 파란 모서리 제거 + 큰 이동 버튼 + 책꽂이 버튼 + 스피커-문장 간격 축소 ──
+   책 배경/테두리는 확대 크롭 전 모습 그대로 둠 */
+/* 책 이미지에 박힌 양쪽 아래 파란 장식을 완전히 덮음 (버튼이 그 자리에 옴).
+   아래쪽은 끝까지 불투명하게 덮고 위쪽으로만 녹여, 모서리에 파란 조각이 남지 않게 함 */
+.bkReadSpread.bkV2::before,
+.bkReadSpread.bkV2::after{
   content:""!important;
   position:absolute!important;
   bottom:0!important;
-  width:19%!important;
-  height:27%!important;
+  width:25%!important;
+  height:38%!important;
   z-index:2!important;
   pointer-events:none!important;
+  background:linear-gradient(to top, #FFF4E6 0%, #FFF4E6 64%, rgba(255,244,230,0) 100%)!important;
 }
-.bkReadSpread.bkV2.bkWhaleExact::before{
+.bkReadSpread.bkV2::before{
   left:0!important;
-  background:radial-gradient(ellipse 120% 105% at 0% 100%, #FFF4E6 0%, #FFF4E6 52%, rgba(255,244,230,0) 78%)!important;
+  -webkit-mask-image:linear-gradient(to right, #000 72%, transparent 100%)!important;
+  mask-image:linear-gradient(to right, #000 72%, transparent 100%)!important;
 }
-.bkReadSpread.bkV2.bkWhaleExact::after{
+.bkReadSpread.bkV2::after{
   right:0!important;
-  background:radial-gradient(ellipse 120% 105% at 100% 100%, #FFF4E6 0%, #FFF4E6 52%, rgba(255,244,230,0) 78%)!important;
+  -webkit-mask-image:linear-gradient(to left, #000 72%, transparent 100%)!important;
+  mask-image:linear-gradient(to left, #000 72%, transparent 100%)!important;
 }
 /* 이전/다음: 책 양쪽 아래 모서리, 크고 굵은 코랄 버튼 */
 .bkReadSpread.bkV2 .bkCornerBtn{
@@ -1733,8 +1727,8 @@ img.inkFly{position:fixed;z-index:60;border-radius:18px;background:#fff;border:3
   cursor:pointer!important;
   z-index:6!important;
 }
-.bkReadSpread.bkV2 .bkCornerBtn.prev{left:clamp(10px, 2.5%, 26px)!important;right:auto!important;}
-.bkReadSpread.bkV2 .bkCornerBtn.next{right:clamp(10px, 2.5%, 26px)!important;left:auto!important;}
+.bkReadSpread.bkV2 .bkCornerBtn.prev{left:clamp(16px, 3.5%, 34px)!important;right:auto!important;}
+.bkReadSpread.bkV2 .bkCornerBtn.next{right:clamp(16px, 3.5%, 34px)!important;left:auto!important;}
 .bkReadSpread.bkV2 .bkCornerBtn svg{width:58%!important;height:58%!important;display:block!important;}
 .bkReadSpread.bkV2 .bkCornerBtn:active{transform:scale(.93)!important;}
 /* 책꽂이 버튼: 긴 알약 대신 책 아이콘 + 글자, 단정한 둥근 네모 */
