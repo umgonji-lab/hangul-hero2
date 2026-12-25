@@ -6542,6 +6542,26 @@ body.scr-book #book:not(.choosing) .natMain{
   background:linear-gradient(180deg, rgba(255,232,115,.92) 0%, rgba(255,212,72,.92) 100%)!important;
 }
 </style>
+
+<style id="bk-ratio-fix">
+/* 동화책 책 이미지 원본 비율 유지: 양끝이 화면에 닿아 찌그러져 보이지 않게 여백 허용 */
+.bkReadSpread.bkV2{
+  width:min(96%, 1100px, calc((100svh - 150px) * 1024 / 673))!important;
+  max-width:96vw!important;
+  height:auto!important;
+  aspect-ratio:1024/673!important;
+  flex:none!important;
+  background-size:contain!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.bkReadSpread.bkV2.bkWhaleExact{
+  width:min(96%, 1100px, calc((100svh - 150px) * 1024 / 652))!important;
+  aspect-ratio:1024/652!important;
+}
+</style>
 </head>
 <body>
 <button class="fsb" id="fsBtn" aria-label="전체 화면"><svg viewBox="0 0 24 24" fill="none" stroke="#21325E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="fsIco" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
