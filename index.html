@@ -5360,6 +5360,23 @@ body.scr-sent #sent .tRoad svg,body.scr-twin #twin .tRoad svg,body.scr-book #boo
 }
 .bkWord.lit{background:#FFE169;border-color:#E5B800;}
 
+.natTwinGrid.oddGrid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:clamp(10px,2.2vw,16px)!important;
+  width:100%!important;
+  max-width:440px!important;
+  margin:0 auto!important;
+}
+.natTwinGrid.oddGrid .natTwinBtn{
+  width:100%!important;
+  min-width:0!important;
+  aspect-ratio:1/1!important;
+  min-height:0!important;
+  font-size:clamp(42px,11vw,64px)!important;
+  border-radius:24px!important;
+}
+
 /* 낱말 구출 고르는 화면: 하늘 없는 전체 파란 만화 바다 배경 */
 body.scr-wordq #wordq.choosing{
   background-image:url("data:image/webp;base64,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")!important;
@@ -8061,7 +8078,7 @@ hot?hot.ready(start):start(hot?.data??{});
     return shuf(weak).concat(rest).slice(0, 8).map(function(g){ return {g:g, isWeak:weak.indexOf(g)!==-1}; });
   }
   function startTwin(){
-    makeNatScreen('twin', '쌍둥이 찾기', '쌍둥이 0/8', false);
+    makeNatScreen('twin', '쌍둥이 찾기', '찾기 0/8', false);
     showNat('twin');
     syncNatActors('twin');
     var $m = document.getElementById('twinMain');
@@ -8071,48 +8088,53 @@ hot?hot.ready(start):start(hot?.data??{});
       if(idx >= pool.length){
         drawNatGauge('twin', pool.length, pool.length, false);
         updCardProg('wTwin', 100);
-        $m.innerHTML = '<div class="natStage"><div class="natEmoji">👂✨</div><div class="e4Stamp">귀 천재!</div><div class="e4Hint">헷갈리는 글자 '+pool.length+'개를 다 찾았어요!</div><div class="natNav"><button class="natNextBtn" id="twinAg" type="button">한 번 더!</button></div></div>';
-        say('우와! 헷갈리는 쌍둥이 글자를 다 찾았어요!');
+        $m.innerHTML = '<div class="natStage"><div class="natEmoji">👀✨</div><div class="e4Stamp">매의 눈 영웅!</div><div class="e4Hint">숨어 있던 다른 글자 '+pool.length+'개를 다 찾았어요!</div><div class="natNav"><button class="natNextBtn" id="twinAg" type="button">한 번 더!</button></div></div>';
+        say('우와! 숨어 있던 다른 글자를 전부 찾아냈어요! 매의 눈이네!');
         document.getElementById('twinAg').onclick = startTwin;
         return;
       }
-      var item = pool[idx], opts = shuf(item.g), ans = opts[Math.floor(Math.random()*opts.length)];
+      var item = pool[idx];
+      var pair = shuf(item.g).slice(0, 2);
+      var base = pair[0], odd = pair[1];
+      var totalTiles = idx < 3 ? 6 : 9;
+      var oddPos = Math.floor(Math.random() * totalTiles);
+      var tiles = [];
+      for(var t=0;t<totalTiles;t++) tiles.push(t===oddPos ? odd : base);
       drawNatGauge('twin', idx, pool.length, idx===0);
+      var guideTxt = '다른 글자 한 개를 찾아 톡 눌러 봐!';
       $m.innerHTML =
-        '<div class="natAskLine"><button class="spk" id="twinSpk" type="button" aria-label="두 번 다시 듣기">'+SPK_SVG+'</button><span>잘 듣고 맞는 글자를 톡 눌러 봐!</span></div>'+
+        '<div class="natAskLine"><button class="spk" id="twinSpk" type="button" aria-label="안내 다시 듣기">'+SPK_SVG+'</button><span>'+guideTxt+'</span></div>'+
         (item.isWeak ? '<span class="natBadge">한글 지도에서 헷갈렸던 글자!</span>' : '')+
-        '<div class="natTwinGrid">'+opts.map(function(ch){return '<button class="natTwinBtn" type="button" data-c="'+ch+'">'+ch+'</button>';}).join('')+'</div>'+
+        '<div class="natTwinGrid oddGrid">'+tiles.map(function(ch, k){
+          return '<button class="natTwinBtn" type="button" data-c="'+ch+'" data-odd="'+(k===oddPos?'1':'0')+'">'+ch+'</button>';
+        }).join('')+'</div>'+
         '<div class="natMsg" id="twinMsg"></div>'+
         '<div class="natNav" id="twinNav"></div>';
-      function playAns(){
-        say(ans+'!', 0.72);
-        setTimeout(function(){ say(ans+'을 찾아 봐!', 0.75); }, 700);
-      }
-      playAns();
-      document.getElementById('twinSpk').onclick = playAns;
+      if(idx === 0) say(guideTxt, 0.85);
+      document.getElementById('twinSpk').onclick = function(){ say(guideTxt, 0.85); };
       var msg = document.getElementById('twinMsg'), nav = document.getElementById('twinNav'), locked = false;
       $m.querySelectorAll('.natTwinBtn').forEach(function(btn){
         btn.onclick = function(){
           if(locked) return;
-          var pick = btn.dataset.c;
-          if(pick === ans){
+          if(btn.dataset.odd === '1'){
             locked = true;
             btn.classList.add('ok');
-            try{ window.__hgTrack && window.__hgTrack(ans, 1, pick); }catch(e){}
+            $m.querySelectorAll('.natTwinBtn').forEach(function(o){ if(o!==btn) o.style.opacity='.42'; });
+            try{ window.__hgTrack && window.__hgTrack(odd, 1, odd); }catch(e){}
             beep(true);
             natHitVil('twin');
             updCardProg('wTwin', Math.round(((idx+1)/pool.length)*100));
             drawNatGauge('twin', idx+1, pool.length, false);
-            msg.className='natMsg'; msg.textContent='정답! '+ans+'! 🎉';
-            say('맞았어! '+ans+'!', 0.85);
+            msg.className='natMsg'; msg.textContent='찾았다! '+base+' 속에 숨은 '+odd+'! 🎉';
+            say('찾았어! '+base+' 속에 숨은 '+odd+'!', 0.85);
             nav.innerHTML = '<button class="natNextBtn" id="twinNext" type="button">'+(idx+1>=pool.length?'결과 보기 🎉':'다음으로 ▶')+'</button>';
             document.getElementById('twinNext').onclick = function(){ idx++; render(); };
           } else {
             btn.classList.add('no');
-            try{ window.__hgTrack && window.__hgTrack(ans, 0, pick); }catch(e){}
+            try{ window.__hgTrack && window.__hgTrack(odd, 0, base); }catch(e){}
             beep(false);
-            msg.className='natMsg bad'; msg.textContent='이건 '+pick+'예요! 다시 들어 볼까?';
-            setTimeout(function(){ btn.classList.remove('no'); }, 600);
+            msg.className='natMsg bad'; msg.textContent='이건 '+base+'예요! 하나만 다른 친구를 찾아 봐요!';
+            setTimeout(function(){ btn.classList.remove('no'); }, 520);
           }
         };
       });
