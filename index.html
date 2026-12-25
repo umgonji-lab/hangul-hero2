@@ -6600,11 +6600,18 @@ body.scr-book #book:not(.choosing) .natMain{
 .bkReadSpread.bkV2 .bkWord.bkV2Word.lit{box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important;}
 </style>
 <style id="bk-sea-word-tiles">/* 동화책 전부: 글자 칸은 책 위 빈 공간에, 책은 책대로 */
-.bkSeaTiles.bkTileDock{min-height:clamp(92px,14vw,108px);width:min(96%,760px);margin:2px auto 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;}
+.bkSeaTiles.bkTileDock{min-height:clamp(118px,17vw,126px);width:min(96%,760px);margin:2px auto 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;}
 .bkSeaTiles .bkSeaTileRow{display:flex;gap:clamp(4px,1vw,8px);justify-content:center;width:100%;min-height:clamp(48px,8vw,58px);}
 .bkSeaTiles .bkSeaTile{flex:1 1 0;min-width:0;max-width:60px;height:clamp(48px,8vw,58px);border-radius:14px;background:rgba(255,255,255,.92);border:3px solid #FF8A65;color:#1D3566;font-family:'Jua','Noto Sans KR',sans-serif;font-size:clamp(22px,3.8vw,32px);line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 3px 8px rgba(180,110,60,.16);}
 .bkSeaTiles .bkSeaTile.on{background:#FF8A65;color:#fff;}
-.bkSeaTiles .bkSeaExplain{min-height:1.25em;font-family:'Jua','Noto Sans KR',sans-serif;font-size:clamp(16px,2.8vw,23px);line-height:1.25;color:#D94F26;text-align:center;white-space:nowrap;}
+.bkSeaTiles .bkSeaExplain{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.2vw,8px);width:100%;min-height:clamp(44px,7vw,52px);font-family:'Jua','Noto Sans KR',sans-serif;white-space:nowrap;}
+.bkSeaTiles .bkChip{min-width:clamp(38px,11vw,52px);height:clamp(44px,7vw,52px);padding:0 8px;border-radius:14px;background:#fff;font-size:clamp(20px,5.5vw,26px);line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(180,110,60,.18);animation:bkChipPop .28s cubic-bezier(.34,1.56,.64,1) both;}
+.bkSeaTiles .bkChip.cho{color:#3B6FE0;}
+.bkSeaTiles .bkChip.jung{color:#E85D3D;}
+.bkSeaTiles .bkChip.jong{color:#2E9E5B;}
+.bkSeaTiles .bkChip.result{background:#FFE066;color:#1D3566;}
+.bkSeaTiles .bkChipOp{font-size:clamp(18px,5vw,24px);font-weight:800;color:#B08968;animation:bkChipPop .28s ease both;}
+@keyframes bkChipPop{from{opacity:0;transform:scale(.6) translateY(6px);}to{opacity:1;transform:scale(1) translateY(0);}}
 .bkReadSpread.bkV2.bkWhaleExact .bkV2Words{font-size:clamp(20px,4.2vw,48px)!important;}
 </style>
 </head>
@@ -9886,7 +9893,14 @@ hot?hot.ready(start):start(hot?.data??{});
             t.classList.add('on');
             var n=c.charCodeAt(0)-0xAC00;
             var parts=[CHO[Math.floor(n/588)],JUNG[Math.floor(n%588/28)],JONG[n%28]].filter(Boolean);
-            ex.textContent=parts.join(' + ')+' = '+c;
+            var kinds=['cho','jung','jong'];
+            ex.innerHTML='';
+            parts.forEach(function(pt,pi){
+              if(pi>0){var op=document.createElement('span');op.className='bkChipOp';op.textContent='+';op.style.animationDelay=(pi*70-35)+'ms';ex.appendChild(op);}
+              var chip=document.createElement('span');chip.className='bkChip '+kinds[pi];chip.textContent=pt;chip.style.animationDelay=(pi*70)+'ms';ex.appendChild(chip);
+            });
+            var eq=document.createElement('span');eq.className='bkChipOp';eq.textContent='=';eq.style.animationDelay=(parts.length*70-35)+'ms';ex.appendChild(eq);
+            var res=document.createElement('span');res.className='bkChip result';res.textContent=c;res.style.animationDelay=(parts.length*70)+'ms';ex.appendChild(res);
             say(parts.join(' 더하기 ')+'는 '+c, 0.65);
           };
           row.appendChild(t);
