@@ -5316,22 +5316,25 @@ body.scr-sent #sent .tRoad svg,body.scr-twin #twin .tRoad svg,body.scr-book #boo
 }
 .natNav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;width:100%;}
 .bkPick{
-  flex:1;width:min(680px,100%);margin:0 auto;
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
-  align-content:center;gap:clamp(14px,3vw,26px);
+  flex:1;width:min(920px,100%);margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  align-content:center;
+  gap:clamp(10px,2vw,18px);
+  padding:6px 0 18px;
 }
 .bkCard{
-  flex:1 1 230px;max-width:290px;min-height:clamp(180px,26svh,230px);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-  padding:22px 18px;border-radius:26px;
+  min-height:clamp(146px,20svh,185px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  padding:16px 12px;border-radius:24px;
   background:#FFFDF8;border:1.5px solid #E6D8C5;
-  box-shadow:0 6px 18px rgba(33,50,94,.07);
+  box-shadow:0 5px 14px rgba(33,50,94,.07);
   font-family:inherit;color:#21325E;cursor:pointer;text-align:center;
 }
 .bkCard:active{transform:translateY(2px);}
-.bkCard .be{font-size:clamp(46px,11vw,64px);line-height:1.1;}
-.bkCard b{font-size:clamp(20px,4.5vw,24px);font-weight:400;}
-.bkCard small{font-size:14px;color:#7C6F5E;}
+.bkCard .be{font-size:clamp(38px,8vw,54px);line-height:1.1;}
+.bkCard b{font-size:clamp(16px,3.6vw,20px);font-weight:400;line-height:1.2;}
+.bkCard small{font-size:13px;color:#7C6F5E;}
 .bkWords{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:6px 0;}
 .bkWord{
   font-family:inherit;font-size:clamp(26px,6vw,36px);
@@ -8380,15 +8383,81 @@ hot?hot.ready(start):start(hot?.data??{});
           {e:'🐰🎶', words:['토끼와','노래를','불러요.']},
           {e:'🌙💤', words:['모두','행복하게','자요.']},
         ]
+      },
+      {
+        title: nm+' 영웅의 공룡 나라',
+        ico: '🦕',
+        desc: '4장 · 크앙! 탐험',
+        pages: [
+          {e:'🌋🦸‍♂️', words:[nm+'이','공룡 나라에','왔어요.']},
+          {e:'🦕🌿', words:['목 긴','공룡이','인사해요.']},
+          {e:'🦖🥚', words:['아기 공룡이','알에서','나와요!']},
+          {e:'🤝😄', words:['우리 모두','친구가','되었어요!']},
+        ]
+      },
+      {
+        title: nm+' 영웅의 우주 로켓',
+        ico: '🚀',
+        desc: '4장 · 반짝 별 여행',
+        pages: [
+          {e:'🚀✨', words:['슈웅!','로켓이','날아요.']},
+          {e:'🌙👋', words:['노란 달에','도착','했어요.']},
+          {e:'⭐🎶', words:['작은 별이','반짝반짝','웃어요.']},
+          {e:'🏠❤️', words:['신나게 놀고','집으로','왔어요!']},
+        ]
+      },
+      {
+        title: '꼬마 소방관 '+nm,
+        ico: '🚒',
+        desc: '4장 · 삐뽀삐뽀 출동!',
+        pages: [
+          {e:'🚨🚒', words:['삐뽀삐뽀!','소방차가','달려요.']},
+          {e:'🔥💦', words:['시원한','물을','뿌려요.']},
+          {e:'🐱🙌', words:['작은 고양이를','안전하게','구했어요!']},
+          {e:'👏🏆', words:[nm+'이는','최고의','소방관이에요!']},
+        ]
+      },
+      {
+        title: nm+' 영웅의 기차 여행',
+        ico: '🚂',
+        desc: '4장 · 칙칙폭폭!',
+        pages: [
+          {e:'🚂🎫', words:['칙칙폭폭!','기차가','출발해요.']},
+          {e:'⛰️🌈', words:['높은 산과','무지개를','지나요.']},
+          {e:'👵💛', words:['할머니가','활짝','웃으세요.']},
+          {e:'🍉😄', words:['맛있는','수박을','먹어요!']},
+        ]
+      },
+      {
+        title: nm+'의 마법 빵집',
+        ico: '🧁',
+        desc: '4장 · 달콤한 파티',
+        pages: [
+          {e:'👩‍🍳🥣', words:['하얀 밀가루를','쓱쓱','섞어요.']},
+          {e:'🍞🔥', words:['오븐에서','고소한 빵이','구워져요.']},
+          {e:'🧁🍓', words:['빨간 딸기를','톡','올려요.']},
+          {e:'🎉😋', words:['가족과','나누어','먹어요!']},
+        ]
+      },
+      {
+        title: nm+'의 보물찾기',
+        ico: '🗺️',
+        desc: '4장 · 두근두근 모험',
+        pages: [
+          {e:'🗺️🔍', words:['보물 지도를','들고','걸어요.']},
+          {e:'🌳🐦', words:['큰 나무 아래','쪽지를','찾았어요.']},
+          {e:'🧰✨', words:['반짝이는','상자를','열어요!']},
+          {e:'🏅😊', words:['황금 스티커가','가득','있어요!']},
+        ]
       }
     ];
   }
   function startBook(){
-    var sc = makeNatScreen('book', '영웅 동화책', '책 고르기', true);
-    sc.classList.add('choosing');
-    var sub = document.getElementById('bookSub'); if(sub) sub.textContent = '책 고르기';
-    showNat('book');
     var books = makeBooks();
+    var sc = makeNatScreen('book', '영웅 동화책', '전체 '+books.length+'권', true);
+    sc.classList.add('choosing');
+    var sub = document.getElementById('bookSub'); if(sub) sub.textContent = '전체 '+books.length+'권';
+    showNat('book');
     var pick = document.getElementById('bookPick');
     pick.innerHTML = books.map(function(bk,i){
       return '<button class="bkCard" type="button" data-i="'+i+'"><span class="be">'+bk.ico+'</span><b>'+bk.title+'</b><small>'+bk.desc+'</small></button>';
