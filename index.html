@@ -4316,6 +4316,81 @@ body.lego-on #fac .legoLegend{display:flex!important;}
 
 
 
+/* ==========================================================================
+   새 놀이 카드 4종: 문장 출동 · 쌍둥이 찾기 · 반대말 짝꿍 · 영웅 동화책
+   ========================================================================== */
+#home .worlds #wSent{order:7!important;}
+#home .worlds #wTwin{order:8!important;}
+#home .worlds #wOpp{order:9!important;}
+#home .worlds #wBook{order:10!important;}
+.e4Ico{width:100%;height:100%;display:grid;place-items:center;border-radius:16px;font-size:clamp(34px,9vw,48px);line-height:1;box-shadow:inset 0 -3px 0 rgba(33,50,94,.08);}
+.e4Ico.s1{background:linear-gradient(180deg,#E8F4FF,#CFE7FF);}
+.e4Ico.s2{background:linear-gradient(180deg,#F3ECFF,#E2D4FF);}
+.e4Ico.s3{background:linear-gradient(180deg,#E6FAF0,#C8F2DE);}
+.e4Ico.s4{background:linear-gradient(180deg,#FFF3DF,#FFE1B3);}
+
+/* 공통 게임 오버레이 */
+#e4Overlay{position:fixed;inset:0;z-index:9980;display:none;flex-direction:column;background:#FFF8EC;color:#21325E;font-family:'Jua','Noto Sans KR',sans-serif;overflow-y:auto;}
+#e4Overlay.on{display:flex;}
+.e4Top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:rgba(255,248,236,.95);backdrop-filter:blur(4px);border-bottom:2px solid #E6D8C5;}
+.e4Top h2{margin:0;font-size:clamp(22px,5vw,28px);font-weight:400;line-height:1.15;}
+.e4Home{font-family:inherit;font-size:16px;padding:7px 14px;border-radius:999px;border:2.5px solid #21325E;background:#FFE9B8;color:#21325E;box-shadow:0 3px 0 #21325E;cursor:pointer;white-space:nowrap;}
+.e4Home:active{transform:translateY(2px);box-shadow:0 1px 0 #21325E;}
+.e4Prog{font-size:15px;color:#7C6F5E;background:#FFFDF8;border:2px solid #E6D8C5;padding:5px 12px;border-radius:999px;white-space:nowrap;}
+.e4Body{flex:1;width:min(760px,100%);margin:0 auto;padding:18px 16px 32px;display:flex;flex-direction:column;align-items:center;gap:16px;}
+.e4Card{width:100%;background:#FFFDF8;border:3px solid #21325E;border-radius:28px;box-shadow:0 6px 0 rgba(33,50,94,.16);padding:20px 18px;text-align:center;}
+.e4Emoji{font-size:clamp(60px,16vw,92px);line-height:1.15;margin:4px 0;}
+.e4Hint{font-size:clamp(18px,4.2vw,23px);color:#21325E;margin:6px 0 0;line-height:1.35;}
+.e4Sub{font-size:15px;color:#7C6F5E;margin:4px 0 0;}
+.e4Speak{font-family:inherit;font-size:17px;padding:9px 18px;border-radius:999px;border:2.5px solid #21325E;background:#FFE169;color:#21325E;box-shadow:0 3px 0 #21325E;cursor:pointer;margin-top:8px;}
+.e4Speak:active{transform:translateY(2px);box-shadow:0 1px 0 #21325E;}
+
+/* 문장 출동 */
+.e4Slots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:66px;align-items:center;margin:10px 0;}
+.e4Slot{min-width:96px;min-height:56px;padding:8px 16px;border-radius:18px;border:3px dashed #C7B9A4;background:#F9F3E9;display:grid;place-items:center;font-size:clamp(22px,5vw,28px);color:#21325E;}
+.e4Slot.fill{border-style:solid;border-color:#1E9E5C;background:#E4F7ED;}
+.e4Chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%;}
+.e4Chip{font-family:inherit;font-size:clamp(22px,5.2vw,30px);padding:13px 22px;border-radius:20px;border:3px solid #21325E;background:#FFFFFF;color:#21325E;box-shadow:0 4px 0 #21325E;cursor:pointer;}
+.e4Chip:active{transform:translateY(2px);box-shadow:0 2px 0 #21325E;}
+.e4Chip.used{opacity:.3;pointer-events:none;box-shadow:none;}
+.e4Chip.wrong{background:#FDECEE;border-color:#E63946;color:#E63946;}
+
+/* 쌍둥이 찾기 */
+.e4TwinGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;width:100%;max-width:520px;}
+.e4TwinBtn{font-family:inherit;font-size:clamp(46px,12vw,68px);padding:20px 10px;border-radius:26px;border:3.5px solid #21325E;background:#FFFFFF;color:#21325E;box-shadow:0 6px 0 #21325E;cursor:pointer;}
+.e4TwinBtn:active{transform:translateY(3px);box-shadow:0 3px 0 #21325E;}
+.e4TwinBtn.ok{background:#E4F7ED;border-color:#1E9E5C;color:#1E9E5C;}
+.e4TwinBtn.no{background:#FDECEE;border-color:#E63946;color:#E63946;}
+.e4Badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:#FDECEE;color:#E63946;border:1.5px solid #E63946;margin-bottom:6px;}
+
+/* 반대말 짝꿍 */
+.e4OppRow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:6px 0;}
+.e4OppBase{background:#FFF4CC;border:3px solid #E5A600;border-radius:24px;padding:14px 24px;text-align:center;min-width:140px;}
+.e4OppBase b{display:block;font-size:clamp(26px,6vw,34px);font-weight:400;}
+.e4OppOpts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;width:100%;}
+.e4OppBtn{font-family:inherit;border:3px solid #21325E;background:#FFFFFF;border-radius:22px;padding:14px 10px;box-shadow:0 4px 0 #21325E;cursor:pointer;color:#21325E;}
+.e4OppBtn .oe{display:block;font-size:clamp(34px,9vw,48px);line-height:1.15;}
+.e4OppBtn .ot{display:block;font-size:clamp(20px,4.8vw,25px);margin-top:4px;}
+.e4OppBtn.ok{background:#E4F7ED;border-color:#1E9E5C;}
+.e4OppBtn.no{background:#FDECEE;border-color:#E63946;}
+
+/* 영웅 동화책 */
+.e4BookPick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;width:100%;}
+.e4BookTile{font-family:inherit;text-align:center;background:#FFFDF8;border:3px solid #21325E;border-radius:24px;padding:18px 14px;box-shadow:0 5px 0 #21325E;cursor:pointer;color:#21325E;}
+.e4BookTile .be{font-size:52px;display:block;}
+.e4BookTile b{display:block;font-size:22px;font-weight:400;margin-top:6px;}
+.e4BookTile small{display:block;font-size:14px;color:#7C6F5E;margin-top:3px;}
+.e4BookPage{width:100%;background:#FFFDF8;border:3px solid #21325E;border-radius:30px;padding:24px 18px;box-shadow:0 6px 0 rgba(33,50,94,.16);text-align:center;}
+.e4BookWords{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 18px;}
+.e4WordBtn{font-family:inherit;font-size:clamp(26px,6vw,36px);padding:8px 14px;border-radius:16px;border:2.5px solid #E6D8C5;background:#FFF9EE;color:#21325E;cursor:pointer;}
+.e4WordBtn:active,.e4WordBtn.lit{background:#FFE169;border-color:#21325E;}
+.e4Nav{display:flex;justify-content:center;gap:12px;width:100%;margin-top:8px;}
+.e4NavBtn{font-family:inherit;font-size:19px;padding:11px 22px;border-radius:999px;border:3px solid #21325E;background:#FFE169;color:#21325E;box-shadow:0 4px 0 #21325E;cursor:pointer;}
+.e4NavBtn.sub{background:#FFFDF8;}
+.e4Stamp{font-size:clamp(28px,7vw,40px);color:#E63946;margin:8px 0;display:inline-block;padding:8px 20px;border:4px dashed #E63946;border-radius:20px;transform:rotate(-4deg);}
+.e4Msg{font-size:clamp(19px,4.5vw,24px);min-height:30px;color:#1E9E5C;text-align:center;}
+.e4Msg.bad{color:#E63946;}
+
 /* 낱말 구출 고르는 화면: 하늘 없는 전체 파란 만화 바다 배경 */
 body.scr-wordq #wordq.choosing{
   background-image:url("data:image/webp;base64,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")!important;
@@ -4777,6 +4852,30 @@ const SC={
  thug:`<svg viewBox="0 0 200 150" role="img" aria-label="준호가 무서워서 엄마한테 안겨요">${ground}<g transform="translate(126 132) scale(1.15)">${kid(0,0,0,'smile',0,'#8E5BD9',1)}</g>${kid(92,132,0,'cry',0,'#E63946')}</svg>`,
  ybored:`<svg viewBox="0 0 200 150" role="img" aria-label="유나가 심심해요">${ground}${kid(132,132,0,'o',0,'#2F78AD',1)}<text x="8" y="40" font-family="Jua" font-size="21" fill="#9C9480">심심해…</text></svg>`,
  ygive:`<svg viewBox="0 0 200 150" role="img" aria-label="친구가 공을 빌려줘요">${ground}${kid(56,132,0,'smile',0,'#2BB673')}${kid(146,132,0,'o',0,'#2F78AD',1)}${ballS(100,100,12)}</svg>`,
+
+  wspill:`<svg viewBox="0 0 200 150" role="img" aria-label="물이 쏟아졌어요">${ground}<rect x="52" y="106" width="96" height="18" rx="9" fill="#7EC8F8"/><ellipse cx="100" cy="118" rx="56" ry="12" fill="#4DA6E8"/><rect x="76" y="72" width="32" height="40" rx="6" transform="rotate(-70 92 92)" fill="#FFFDF8" stroke="#21325E" stroke-width="3.5"/><text x="120" y="56" font-family="Jua" font-size="24" fill="#1D7FE0">철퍼덕!</text></svg>`,
+  wwipe:`<svg viewBox="0 0 200 150" role="img" aria-label="수건으로 닦아요">${ground}${kid(72,130,0,'o',0,'#4DA6E8')}<rect x="116" y="102" width="52" height="22" rx="8" fill="#FFE066" stroke="#21325E" stroke-width="3.5"/><text x="108" y="64" font-family="Jua" font-size="22" fill="#1E9E5C">쓱쓱!</text></svg>`,
+  wclean:`<svg viewBox="0 0 200 150" role="img" aria-label="반짝반짝 깨끗해요">${ground}${kid(100,128,0,'joy',0,'#4DA6E8')}<text x="16" y="44" font-family="Jua" font-size="24" fill="#F08A24">반짝반짝!</text></svg>`,
+  mplay:`<svg viewBox="0 0 200 150" role="img" aria-label="모래놀이를 해요">${ground}<ellipse cx="148" cy="122" rx="38" ry="16" fill="#C9A27E" stroke="#21325E" stroke-width="3"/>${kid(76,128,0,'joy',0,'#F08A24')}</svg>`,
+  mdirt:`<svg viewBox="0 0 200 150" role="img" aria-label="손이 더러워졌어요">${ground}${kid(82,130,0,'o',0,'#F08A24')}<circle cx="138" cy="86" r="14" fill="#8C6239"/><circle cx="156" cy="100" r="10" fill="#6E4B2A"/><text x="112" y="54" font-family="Jua" font-size="22" fill="#6E4B2A">으악!</text></svg>`,
+  mwash:`<svg viewBox="0 0 200 150" role="img" aria-label="비누로 손을 씻어요">${ground}${kid(84,130,0,'smile',0,'#F08A24')}<circle cx="136" cy="84" r="10" fill="#FFFDF8" stroke="#4DA6E8" stroke-width="3"/><circle cx="156" cy="70" r="13" fill="#FFFDF8" stroke="#4DA6E8" stroke-width="3"/><circle cx="148" cy="102" r="8" fill="#FFFDF8" stroke="#4DA6E8" stroke-width="3"/><text x="16" y="44" font-family="Jua" font-size="22" fill="#1D7FE0">보글보글!</text></svg>`,
+  bcandy:`<svg viewBox="0 0 200 150" role="img" aria-label="사탕을 먹어요">${ground}${kid(86,128,0,'joy',0,'#E63946',1)}<circle cx="146" cy="80" r="16" fill="#FF7AA2" stroke="#21325E" stroke-width="3"/><line x1="146" y1="96" x2="146" y2="128" stroke="#21325E" stroke-width="4"/></svg>`,
+  bbad:`<svg viewBox="0 0 200 150" role="img" aria-label="이가 아파요">${ground}${kid(92,130,0,'sad',0,'#E63946',1)}<text x="118" y="56" font-family="Jua" font-size="22" fill="#E63946">치카하자!</text></svg>`,
+  bbrush:`<svg viewBox="0 0 200 150" role="img" aria-label="양치질을 해요">${ground}${kid(92,128,0,'smile',0,'#E63946',1)}<rect x="118" y="88" width="56" height="10" rx="5" fill="#2BB673" stroke="#21325E" stroke-width="3"/><text x="18" y="44" font-family="Jua" font-size="22" fill="#1E9E5C">치카치카!</text></svg>`,
+  ccold:`<svg viewBox="0 0 200 150" role="img" aria-label="바람이 차가워요">${ground}${kid(88,130,0,'o',0,'#1D6FC4')}<path d="M126 60 Q150 48 176 58 M132 82 Q156 72 180 82" fill="none" stroke="#4DA6E8" stroke-width="5" stroke-linecap="round"/><text x="20" y="44" font-family="Jua" font-size="22" fill="#1D6FC4">쌩쌩!</text></svg>`,
+  ccoat:`<svg viewBox="0 0 200 150" role="img" aria-label="외투를 입어요">${ground}${kid(96,128,0,'smile',0,'#1D6FC4')}<text x="18" y="44" font-family="Jua" font-size="22" fill="#F08A24">따뜻해!</text></svg>`,
+  cgo2:`<svg viewBox="0 0 200 150" role="img" aria-label="신나게 놀아요">${ground}${kid(100,126,0,'joy',0,'#1D6FC4')}<text x="24" y="44" font-family="Jua" font-size="24" fill="#1E9E5C">신난다!</text></svg>`,
+  shurt:`<svg viewBox="0 0 200 150" role="img" aria-label="무릎이 아파요">${ground}${kid(88,130,0,'sad',0,'#8E5BD9',1)}<text x="122" y="58" font-family="Jua" font-size="22" fill="#E63946">아야!</text></svg>`,
+  sband:`<svg viewBox="0 0 200 150" role="img" aria-label="밴드를 붙여요">${ground}${kid(86,128,0,'smile',0,'#8E5BD9',1)}<rect x="126" y="88" width="44" height="18" rx="6" transform="rotate(-18 148 97)" fill="#FFD6A5" stroke="#21325E" stroke-width="3"/></svg>`,
+  sbetter:`<svg viewBox="0 0 200 150" role="img" aria-label="다 나았어요">${ground}${kid(100,126,0,'joy',0,'#8E5BD9',1)}<text x="18" y="44" font-family="Jua" font-size="24" fill="#E63946">호~ 나았어!</text></svg>`,
+  fseed:`<svg viewBox="0 0 200 150" role="img" aria-label="씨앗을 심어요">${ground}<rect x="74" y="100" width="52" height="32" rx="6" fill="#C97B4B" stroke="#21325E" stroke-width="3.5"/><circle cx="100" cy="96" r="7" fill="#5A3D2B"/></svg>`,
+  fwater:`<svg viewBox="0 0 200 150" role="img" aria-label="물을 줘요">${ground}<rect x="74" y="100" width="52" height="32" rx="6" fill="#C97B4B" stroke="#21325E" stroke-width="3.5"/><path d="M126 52 L148 40 L158 58 L136 70 Z" fill="#4DA6E8" stroke="#21325E" stroke-width="3"/><circle cx="108" cy="78" r="5" fill="#7EC8F8"/><circle cx="96" cy="86" r="5" fill="#7EC8F8"/></svg>`,
+  fbloom:`<svg viewBox="0 0 200 150" role="img" aria-label="꽃이 활짝 폈어요">${ground}<rect x="74" y="100" width="52" height="32" rx="6" fill="#C97B4B" stroke="#21325E" stroke-width="3.5"/><line x1="100" y1="100" x2="100" y2="56" stroke="#1E9E5C" stroke-width="6"/><circle cx="100" cy="48" r="14" fill="#FFE066" stroke="#21325E" stroke-width="3"/><circle cx="84" cy="48" r="9" fill="#FF7AA2"/><circle cx="116" cy="48" r="9" fill="#FF7AA2"/><circle cx="100" cy="32" r="9" fill="#FF7AA2"/><circle cx="100" cy="64" r="9" fill="#FF7AA2"/></svg>`,
+  ttrash:`<svg viewBox="0 0 200 150" role="img" aria-label="휴지가 떨어져 있어요">${ground}<polygon points="74,114 96,102 114,116 98,128" fill="#FFFDF8" stroke="#21325E" stroke-width="3"/><polygon points="122,116 142,108 154,122 134,128" fill="#FFE8A3" stroke="#21325E" stroke-width="3"/></svg>`,
+  tpick:`<svg viewBox="0 0 200 150" role="img" aria-label="쓰레기를 주워요">${ground}${kid(80,130,0,'smile',0,'#2BB673')}<rect x="128" y="88" width="40" height="44" rx="6" fill="#7EC8F8" stroke="#21325E" stroke-width="3.5"/><text x="116" y="70" font-family="Jua" font-size="20" fill="#1D6FC4">쏙!</text></svg>`,
+  tneat:`<svg viewBox="0 0 200 150" role="img" aria-label="깨끗해졌어요">${ground}${kid(100,126,0,'joy',0,'#2BB673')}<text x="16" y="44" font-family="Jua" font-size="24" fill="#1E9E5C">깨끗하다!</text></svg>`,
+  nyawn:`<svg viewBox="0 0 200 150" role="img" aria-label="하품이 나요">${ground}${kid(92,130,0,'o',0,'#7A4FD0')}<text x="120" y="54" font-family="Jua" font-size="22" fill="#7A4FD0">하암~</text></svg>`,
+  nlight:`<svg viewBox="0 0 200 150" role="img" aria-label="밤이 됐어요"><rect width="200" height="150" fill="#21325E"/><circle cx="148" cy="46" r="22" fill="#FFE066"/><circle cx="158" cy="40" r="18" fill="#21325E"/><text x="20" y="100" font-family="Jua" font-size="24" fill="#FFE066">깜깜한 밤</text></svg>`,
  ythanks:`<svg viewBox="0 0 200 150" role="img" aria-label="유나가 고마워요">${ground}${kid(112,126,0,'joy',0,'#2F78AD',1)}${ballS(164,118,13)}<text x="6" y="36" font-family="Jua" font-size="24" fill="#E63946">고마워!</text></svg>`,
  sleep:`<svg viewBox="0 0 200 150" role="img" aria-label="잠을 자요"><rect x="16" y="92" width="168" height="34" rx="8" fill="#BFE3FF" stroke="#21325E" stroke-width="4"/><rect x="22" y="72" width="54" height="26" rx="9" fill="#fff" stroke="#21325E" stroke-width="4"/><circle cx="56" cy="74" r="23" fill="#FFD8B5" stroke="#21325E" stroke-width="4"/><path d="M42 74 q5 6 10 0M60 74 q5 6 10 0" stroke="#21325E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M78 96 H176" stroke="#1D7FE0" stroke-width="18" stroke-linecap="round"/><text x="98" y="54" font-family="Jua" font-size="28" fill="#8E5BD9">쿨쿨</text></svg>`
 };
@@ -4800,7 +4899,23 @@ const STORIES={
  yuna:{why:{ask:'유나는 왜 고맙다고 했을까?',say:'유나는 장난감이 없어서 심심했어요. 친구가 공을 빌려줬어요. 유나는 친구한테 고마워라고 말했어요. 유나는 왜 고맙다고 했을까?',main:'ythanks',ans:'ygive',ok:'맞아! 친구가 공을 빌려줘서 고마운 거야.',opts:[['ygive','친구가 공을 빌려줬어요',''],['trip','돌에 걸려 넘어졌어요','넘어지면 아프지. 고마운 일은 아니야. 다시 생각해 볼까?'],['sleep','잠을 자요','잠을 자는 건 고마운 일이 아니지. 다시 생각해 볼까?']]},
   order:{ask:'무슨 일이 있었는지 순서대로 눌러 봐!',say:'유나한테 무슨 일이 있었을까? 처음부터 순서대로 눌러 봐!',seq:[['ybored','심심해요'],['ygive','친구가 공을 빌려줘요'],['ythanks','고마워요']],shuf:[2,1,0],end:'맞았어! 심심했는데, 친구가 공을 빌려줘서, 고마웠구나!'}},
  minji:{why:{ask:'민지는 왜 울까?',say:'민지가 아이스크림을 먹다가 땅에 떨어뜨렸어요. 그래서 슬퍼서 울어요. 민지는 왜 울고 있을까?',main:'msad',ans:'mdrop',ok:'맞아! 아이스크림을 떨어뜨려서 슬퍼서 우는 거야.',opts:[['mdrop','아이스크림을 떨어뜨렸어요',''],['walk','길을 걸어가요','길을 걸어가는 건 슬픈 일이 아니지. 다시 생각해 볼까?'],['sleep','잠을 자요','잠을 자면 울지 않지. 다시 생각해 볼까?']]},
-  order:{ask:'무슨 일이 있었는지 순서대로 눌러 봐!',say:'민지한테 무슨 일이 있었을까? 처음부터 순서대로 눌러 봐!',seq:[['mice','아이스크림을 먹어요'],['mdrop','아이스크림을 떨어뜨려요'],['msad','슬퍼서 울어요']],shuf:[1,2,0],end:'맞았어! 아이스크림을 먹다가, 떨어뜨려서, 슬퍼서 울었구나!'}}
+  order:{ask:'무슨 일이 있었는지 순서대로 눌러 봐!',say:'민지한테 무슨 일이 있었을까? 처음부터 순서대로 눌러 봐!',seq:[['mice','아이스크림을 먹어요'],['mdrop','아이스크림을 떨어뜨려요'],['msad','슬퍼서 울어요']],shuf:[1,2,0],end:'맞았어! 아이스크림을 먹다가, 떨어뜨려서, 슬퍼서 울었구나!'}},
+ haru:{why:{ask:'하루는 왜 바닥을 닦을까?',say:'하루가 컵을 들다가 물을 철퍼덕 쏟았어요. 그래서 수건으로 바닥을 쓱쓱 닦아요. 하루는 왜 바닥을 닦을까?',main:'wwipe',ans:'wspill',ok:'맞아! 물을 쏟아서 닦는 거야.',opts:[['wspill','물을 쏟았어요',''],['sleep','잠을 자요','잠을 잘 때는 바닥을 닦지 않지. 다시 생각해 볼까?'],['ice','아이스크림 먹어요','아이스크림을 먹을 때는 수건으로 바닥을 안 닦아. 다시 생각해 볼까?']]},
+  order:{ask:'무슨 일이 있었는지 순서대로 눌러 봐!',say:'하루한테 무슨 일이 있었을까? 처음부터 순서대로 눌러 봐!',seq:[['wspill','물을 쏟았어요'],['wwipe','수건으로 닦아요'],['wclean','반짝반짝 깨끗해요']],shuf:[2,0,1],end:'맞았어! 물을 쏟고, 수건으로 닦아서, 반짝반짝 깨끗해졌구나!'}},
+ sion:{why:{ask:'시온이는 왜 손을 씻을까?',say:'시온이가 모래놀이를 해서 손이 더러워졌어요. 그래서 비누로 보글보글 손을 씻어요. 시온이는 왜 손을 씻을까?',main:'mwash',ans:'mdirt',ok:'맞아! 손이 더러워져서 비누로 씻는 거야.',opts:[['mdirt','손이 더러워졌어요',''],['jgive','선물을 받았어요','선물을 받으면 기쁘지. 손 씻는 이유는 아니야. 다시 생각해 볼까?'],['walk','길을 걸어가요','걸어가는 건 손 씻는 이유가 아니지. 다시 생각해 볼까?']]},
+  order:{ask:'무슨 일이 있었는지 순서대로 눌러 봐!',say:'시온이한테 무슨 일이 있었을까? 처음부터 순서대로 눌러 봐!',seq:[['mplay','모래놀이를 해요'],['mdirt','손이 더러워져요'],['mwash','비누로 손을 씻어요']],shuf:[1,2,0],end:'맞았어! 모래놀이를 해서, 손이 더러워지고, 비누로 씻었구나!'}},
+ hayul:{why:{ask:'하율이는 왜 이를 닦을까?',say:'하율이가 달콤한 사탕을 먹었어요. 그래서 칫솔로 치카치카 이를 닦아요. 하율이는 왜 이를 닦을까?',main:'bbrush',ans:'bcandy',ok:'맞아! 사탕을 먹어서 깨끗이 이를 닦는 거야.',opts:[['bcandy','사탕을 먹었어요',''],['hrain','비가 와요','비가 올 때는 우산을 쓰지. 다시 생각해 볼까?'],['sleep','잠을 자요','잠자는 건 양치질 이유가 아니지. 다시 생각해 볼까?']]},
+  order:{ask:'무슨 일이 있었는지 순서대로 눌러 봐!',say:'하율이한테 무슨 일이 있었을까? 처음부터 순서대로 눌러 봐!',seq:[['bcandy','사탕을 먹어요'],['bbad','치카하자 생각해요'],['bbrush','치카치카 양치해요']],shuf:[2,0,1],end:'맞았어! 사탕을 먹고, 치카하자 생각하고, 깨끗이 닦았구나!'}},
+ taeo:{why:{ask:'태오는 왜 외투를 입을까?',say:'바람이 쌩쌩 불고 날씨가 너무 추워요. 그래서 태오가 따뜻한 외투를 입었어요. 태오는 왜 외투를 입을까?',main:'ccoat',ans:'ccold',ok:'맞아! 바람이 불고 추워서 외투를 입은 거야.',opts:[['ccold','날씨가 추워요',''],['shungry','배가 고파요','배가 고프면 밥을 먹지. 다시 생각해 볼까?'],['jgive','선물을 받았어요','선물은 기쁜 일이지, 추운 거랑은 달라. 다시 생각해 볼까?']]},
+  order:{ask:'무슨 일이 있었는지 순서대로 눌러 봐!',say:'태오한테 무슨 일이 있었을까? 처음부터 순서대로 눌러 봐!',seq:[['ccold','바람이 쌩쌩 불어요'],['ccoat','따뜻한 외투를 입어요'],['cgo2','신나게 놀아요']],shuf:[2,1,0],end:'맞았어! 바람이 추워서, 외투를 입고, 신나게 놀았구나!'}},
+ sua:{why:{ask:'수아는 왜 밴드를 붙였을까?',say:'수아가 놀다가 무릎을 긁혀서 아파요. 그래서 밴드를 호 불고 붙여 줬어요. 수아는 왜 밴드를 붙였을까?',main:'sband',ans:'shurt',ok:'맞아! 아야 하고 아파서 밴드를 붙인 거야.',opts:[['shurt','무릎이 아파요',''],['ice','아이스크림 먹어요','아이스크림이랑 밴드는 안 어울리지. 다시 생각해 볼까?'],['sleep','잠을 자요','잠자는 건 아픈 거랑 달라. 다시 생각해 볼까?']]},
+  order:{ask:'무슨 일이 있었는지 순서대로 눌러 봐!',say:'수아한테 무슨 일이 있었을까? 처음부터 순서대로 눌러 봐!',seq:[['shurt','무릎이 아파요'],['sband','밴드를 붙여요'],['sbetter','호~ 다 나았어요']],shuf:[1,2,0],end:'맞았어! 아파서, 밴드를 붙였더니, 다 나았구나!'}},
+ bomin:{why:{ask:'보민이 화분에는 왜 꽃이 폈을까?',say:'보민이가 화분에 씨앗을 심고 매일 물을 줬어요. 그랬더니 예쁜 꽃이 활짝 폈어요. 왜 꽃이 폈을까?',main:'fbloom',ans:'fwater',ok:'맞아! 물을 열심히 줘서 꽃이 활짝 폈어.',opts:[['fwater','물을 열심히 줬어요',''],['tthunder','천둥이 쳤어요','천둥은 무서운 소리지. 다시 생각해 볼까?'],['trip','돌에 걸려 넘어졌어요','넘어지면 아프지. 꽃이 피는 이유가 아니야. 다시 생각해 볼까?']]},
+  order:{ask:'무슨 일이 있었는지 순서대로 눌러 봐!',say:'보민이 화분에 무슨 일이 있었을까? 처음부터 순서대로 눌러 봐!',seq:[['fseed','씨앗을 심어요'],['fwater','물을 줘요'],['fbloom','꽃이 활짝 폈어요']],shuf:[2,0,1],end:'맞았어! 씨앗을 심고, 물을 줘서, 꽃이 활짝 폈구나!'}},
+ geonwoo:{why:{ask:'건우는 왜 쓰레기를 주웠을까?',say:'바닥에 휴지가 떨어져 있었어요. 그래서 건우가 주워서 휴지통에 쏙 넣었어요. 건우는 왜 주웠을까?',main:'tpick',ans:'ttrash',ok:'맞아! 바닥에 휴지가 떨어져 있어서 주웠어.',opts:[['ttrash','휴지가 떨어져 있어요',''],['bcandy','사탕을 먹었어요','사탕 먹는 건 쓰레기 줍기랑 다르지. 다시 생각해 볼까?'],['hrain','비가 와요','비가 올 때는 우산을 써야 해. 다시 생각해 볼까?']]},
+  order:{ask:'무슨 일이 있었는지 순서대로 눌러 봐!',say:'건우한테 무슨 일이 있었을까? 처음부터 순서대로 눌러 봐!',seq:[['ttrash','휴지가 떨어져 있어요'],['tpick','주워서 휴지통에 쏙!'],['tneat','깨끗해졌어요']],shuf:[1,2,0],end:'맞았어! 떨어진 휴지를, 휴지통에 쏙 넣어서, 깨끗해졌구나!'}},
+ riho:{why:{ask:'리호는 왜 이불을 덮고 잘까?',say:'깜깜한 밤이 되어서 리호가 하암 하품이 났어요. 그래서 불을 끄고 자러 갔어요. 리호는 왜 잘까?',main:'sleep',ans:'nlight',ok:'맞아! 깜깜한 밤이 되고 졸려서 자는 거야.',opts:[['nlight','깜깜한 밤이 됐어요',''],['mplay','모래놀이를 해요','모래놀이는 낮에 신나게 하지. 다시 생각해 볼까?'],['ice','아이스크림 먹어요','잘 시간엔 이를 닦고 자야 해. 다시 생각해 볼까?']]},
+  order:{ask:'무슨 일이 있었는지 순서대로 눌러 봐!',say:'리호한테 무슨 일이 있었을까? 처음부터 순서대로 눌러 봐!',seq:[['nlight','깜깜한 밤이 됐어요'],['nyawn','하암~ 하품이 나요'],['sleep','이불 덮고 코~ 자요']],shuf:[2,1,0],end:'맞았어! 밤이 되어서, 하품이 나고, 코~ 잤구나!'}}
 };
 // 글자별 미션: 한 판 = 자음 하나
 const GOLDOF=c=>(P.gold&&P.gold[c])||[];
@@ -4827,7 +4942,7 @@ const nm=x=>NAME[x]||x,bat=w=>{const k=w.charCodeAt(w.length-1)-0xAC00;return k>
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shufNot=n=>{let o;do{o=shuffle([...Array(n).keys()])}while(o.every((x,i)=>x===i));return o};
-const SNAME={chulsoo:'철수',minji:'민지',doyun:'도윤이',jiwoo:'지우',hajun:'하준이',seoa:'서아',junho:'준호',yuna:'유나'};
+const SNAME={chulsoo:'철수',minji:'민지',doyun:'도윤이',jiwoo:'지우',hajun:'하준이',seoa:'서아',junho:'준호',yuna:'유나',haru:'하루',sion:'시온이',hayul:'하율이',taeo:'태오',sua:'수아',bomin:'보민이',geonwoo:'건우',riho:'리호'};
 const storyFor=k=>{const st=STORIES[k];return st;/* 아이 이름은 이야기에 넣지 않음(헷갈려 해서 친구 이름 유지) */const n=P.name+(((P.name.charCodeAt(P.name.length-1)-0xAC00)%28>0&&/[가-힣]$/.test(P.name))?'이':'');return JSON.parse(JSON.stringify(st).split(SNAME[k]).join(n))};
 const pickStory=()=>{const k=rnd(Object.keys(STORIES).filter(x=>x!==P.lastStory));P.lastStory=k;return k};
 const build2=m=>{const T=tgtOf(m),made=P.made[m.c]||[],W=m.wins,ti=Math.max(0,W.indexOf(T));
@@ -6716,6 +6831,373 @@ hot?hot.ready(start):start(hot?.data??{});
     var d=document.querySelector('#home details.parent'); if(d) d.open=false;
     demoMode=false; renderModal();
   });
+})();
+
+
+/* ==========================================================================
+   새 놀이 카드 4종: 문장 출동 · 쌍둥이 찾기 · 반대말 짝꿍 · 영웅 동화책
+   ========================================================================== */
+(function(){
+  var home = document.getElementById('home');
+  if(!home) return;
+  var worlds = home.querySelector('.worlds');
+  if(!worlds || document.getElementById('wSent')) return;
+
+  function say(txt, rate){
+    try{ if(typeof speak==='function'){ speak(txt, null, {rate:rate||0.82}); return; } }catch(e){}
+    try{
+      if(window.speechSynthesis){
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang='ko-KR'; u.rate=rate||0.82;
+        speechSynthesis.speak(u);
+      }
+    }catch(e){}
+  }
+  function beep(ok){
+    try{ if(typeof tone==='function'){ tone(ok?[523,659,784]:[240,200]); return; } }catch(e){}
+  }
+  function childName(){
+    try{ return (typeof P!=='undefined' && P && P.name) ? P.name : '우진'; }catch(e){ return '우진'; }
+  }
+  function shuf(a){
+    a = a.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t=a[i]; a[i]=a[j]; a[j]=t;
+    }
+    return a;
+  }
+
+  /* 1) 홈 화면에 4개 카드 추가 */
+  var CARDS = [
+    {id:'wSent', cls:'s1', ico:'🚂', title:'문장 출동', sub:'첫 문장 조립하기'},
+    {id:'wTwin', cls:'s2', ico:'🔍', title:'쌍둥이 찾기', sub:'헷갈리는 글자 구분'},
+    {id:'wOpp',  cls:'s3', ico:'↔️', title:'반대말 짝꿍', sub:'글자 뜻까지 쏙쏙'},
+    {id:'wBook', cls:'s4', ico:'📖', title:'영웅 동화책', sub:'내가 주인공 이야기'},
+  ];
+  CARDS.forEach(function(c){
+    var b = document.createElement('button');
+    b.className = 'world';
+    b.id = c.id;
+    b.type = 'button';
+    b.setAttribute('aria-label', c.title);
+    b.innerHTML = '<span class="wi"><span class="e4Ico '+c.cls+'">'+c.ico+'</span></span>'+
+      '<b>'+c.title+'</b>'+
+      '<small>'+c.sub+'</small>'+
+      '<span class="wbar"><i style="width:0%"></i></span>'+
+      '<span class="wn"></span>';
+    worlds.appendChild(b);
+  });
+
+  /* 공통 오버레이 */
+  var ov = document.createElement('div');
+  ov.id = 'e4Overlay';
+  ov.innerHTML = '<div class="e4Top">'+
+    '<button class="e4Home" id="e4Close" type="button">🏠 홈</button>'+
+    '<h2 id="e4Title"></h2>'+
+    '<span class="e4Prog" id="e4Prog"></span>'+
+    '</div><div class="e4Body" id="e4Body"></div>';
+  document.body.appendChild(ov);
+  var $t = document.getElementById('e4Title');
+  var $p = document.getElementById('e4Prog');
+  var $b = document.getElementById('e4Body');
+  function openOv(title, prog){
+    $t.textContent = title;
+    $p.textContent = prog || '';
+    ov.classList.add('on');
+    ov.scrollTop = 0;
+  }
+  document.getElementById('e4Close').addEventListener('click', function(){
+    ov.classList.remove('on');
+    try{ window.speechSynthesis && speechSynthesis.cancel(); }catch(e){}
+  });
+
+  /* ======================================================================
+     ① 문장 출동 (2~3어절 첫 문장 만들기)
+     ====================================================================== */
+  var SENTS = [
+    {e:'🐻💤', parts:['아기 곰이','자요'], full:'아기 곰이 자요.'},
+    {e:'🧒🥛', parts:['우유를','마셔요'], full:'우유를 마셔요.'},
+    {e:'🐶🏃', parts:['강아지가','달려요'], full:'강아지가 달려요.'},
+    {e:'🐱🐟', parts:['고양이가','생선을','먹어요'], full:'고양이가 생선을 먹어요.'},
+    {e:'👧🍎', parts:['사과가','맛있어요'], full:'사과가 맛있어요.'},
+    {e:'🚌🏫', parts:['버스가','달려요'], full:'버스가 달려요.'},
+    {e:'🌧️☂️', parts:['비가','내려요'], full:'비가 내려요.'},
+    {e:'👦🦷', parts:['깨끗이','이를','닦아요'], full:'깨끗이 이를 닦아요.'},
+    {e:'🌸🦋', parts:['나비가','날아요'], full:'나비가 날아요.'},
+    {e:'👨‍👩‍👦❤️', parts:['엄마가','우리를','안아요'], full:'엄마가 우리를 안아요.'},
+  ];
+  function startSent(){
+    var idx = 0, list = shuf(SENTS);
+    function render(){
+      if(idx >= list.length){
+        openOv('🚂 문장 출동', '완료!');
+        $b.innerHTML = '<div class="e4Card"><div class="e4Emoji">🎉</div><div class="e4Stamp">문장 영웅!</div><div class="e4Hint">문장 '+list.length+'개를 다 만들었어요!</div><div class="e4Nav"><button class="e4NavBtn" id="e4Ag" type="button">한 번 더!</button></div></div>';
+        say('우와! 문장을 전부 완성했어요! 최고야!');
+        document.getElementById('e4Ag').onclick = startSent;
+        return;
+      }
+      var cur = list[idx], step = 0, chips = shuf(cur.parts);
+      openOv('🚂 문장 출동', (idx+1)+' / '+list.length);
+      $b.innerHTML = '<div class="e4Card">'+
+        '<div class="e4Emoji">'+cur.e+'</div>'+
+        '<div class="e4Hint">순서대로 블록을 눌러 문장을 만들어 봐!</div>'+
+        '<button class="e4Speak" id="e4Say" type="button">🔊 다시 듣기</button>'+
+        '<div class="e4Slots" id="e4Slots">'+cur.parts.map(function(){return '<span class="e4Slot">?</span>';}).join('')+'</div>'+
+        '</div>'+
+        '<div class="e4Chips" id="e4Chips">'+chips.map(function(w){return '<button class="e4Chip" type="button" data-w="'+w+'">'+w+'</button>';}).join('')+'</div>'+
+        '<div class="e4Msg" id="e4Msg"></div>';
+      say(cur.full, 0.78);
+      document.getElementById('e4Say').onclick = function(){ say(cur.full, 0.78); };
+      var slots = $b.querySelectorAll('.e4Slot');
+      var msg = document.getElementById('e4Msg');
+      $b.querySelectorAll('.e4Chip').forEach(function(btn){
+        btn.onclick = function(){
+          var w = btn.dataset.w;
+          if(w === cur.parts[step]){
+            slots[step].textContent = w;
+            slots[step].classList.add('fill');
+            btn.classList.add('used');
+            beep(true);
+            say(w, 0.85);
+            step++;
+            msg.className='e4Msg'; msg.textContent='좋아!';
+            if(step >= cur.parts.length){
+              msg.textContent = cur.full + ' 완성! 🎉';
+              setTimeout(function(){ say(cur.full, 0.82); }, 450);
+              setTimeout(function(){ idx++; render(); }, 1850);
+            }
+          } else {
+            beep(false);
+            btn.classList.add('wrong');
+            msg.className='e4Msg bad'; msg.textContent='조금 달라요! 다시 들어 볼까?';
+            setTimeout(function(){ btn.classList.remove('wrong'); }, 500);
+          }
+        };
+      });
+    }
+    render();
+  }
+
+  /* ======================================================================
+     ② 쌍둥이 찾기 (헷갈리는 소리·글자 구분 + 한글 지도 빨간 글자 우선)
+     ====================================================================== */
+  var TWINS = [
+    ['가','까','카'], ['다','따','타'], ['바','빠','파'], ['사','싸'], ['자','짜','차'],
+    ['개','게'], ['내','네'], ['새','세'], ['오','우'], ['어','여'],
+    ['달','닭'], ['말','맑'], ['돌','독'], ['공','곰'], ['손','송'],
+  ];
+  function pickTwinPool(){
+    var weak = [];
+    try{
+      var st = JSON.parse(localStorage.getItem('hgStat')||'{}')||{};
+      TWINS.forEach(function(g){
+        var bad = g.some(function(ch){
+          var r = st[ch];
+          return r && r.miss>=2 && r.miss>=r.ok;
+        });
+        if(bad) weak.push(g);
+      });
+    }catch(e){}
+    var rest = shuf(TWINS.filter(function(g){ return weak.indexOf(g)===-1; }));
+    return shuf(weak).concat(rest).slice(0, 8).map(function(g){ return {g:g, isWeak:weak.indexOf(g)!==-1}; });
+  }
+  function startTwin(){
+    var idx = 0, pool = pickTwinPool();
+    function render(){
+      if(idx >= pool.length){
+        openOv('🔍 쌍둥이 찾기', '완료!');
+        $b.innerHTML = '<div class="e4Card"><div class="e4Emoji">👂✨</div><div class="e4Stamp">귀 천재!</div><div class="e4Hint">헷갈리는 글자 '+pool.length+'개를 다 찾았어요!</div><div class="e4Nav"><button class="e4NavBtn" id="e4Ag" type="button">한 번 더!</button></div></div>';
+        say('우와! 헷갈리는 쌍둥이 글자를 다 찾았어요!');
+        document.getElementById('e4Ag').onclick = startTwin;
+        return;
+      }
+      var item = pool[idx], opts = shuf(item.g), ans = opts[Math.floor(Math.random()*opts.length)];
+      openOv('🔍 쌍둥이 찾기', (idx+1)+' / '+pool.length);
+      $b.innerHTML = '<div class="e4Card">'+
+        (item.isWeak ? '<span class="e4Badge">한글 지도에서 헷갈렸던 글자!</span>' : '')+
+        '<div class="e4Emoji">👂</div>'+
+        '<div class="e4Hint">잘 듣고 맞는 글자를 톡 눌러 봐!</div>'+
+        '<button class="e4Speak" id="e4Say" type="button">🔊 두 번 다시 듣기</button>'+
+        '</div>'+
+        '<div class="e4TwinGrid">'+opts.map(function(ch){return '<button class="e4TwinBtn" type="button" data-c="'+ch+'">'+ch+'</button>';}).join('')+'</div>'+
+        '<div class="e4Msg" id="e4Msg"></div>';
+      function playAns(){
+        say(ans+'!', 0.72);
+        setTimeout(function(){ say(ans+'을 찾아 봐!', 0.75); }, 700);
+      }
+      playAns();
+      document.getElementById('e4Say').onclick = playAns;
+      var msg = document.getElementById('e4Msg'), locked = false;
+      $b.querySelectorAll('.e4TwinBtn').forEach(function(btn){
+        btn.onclick = function(){
+          if(locked) return;
+          var pick = btn.dataset.c;
+          if(pick === ans){
+            locked = true;
+            btn.classList.add('ok');
+            try{ window.__hgTrack && window.__hgTrack(ans, 1, pick); }catch(e){}
+            beep(true);
+            msg.className='e4Msg'; msg.textContent='정답! '+ans+'! 🎉';
+            say('맞았어! '+ans+'!', 0.85);
+            setTimeout(function(){ idx++; render(); }, 1200);
+          } else {
+            btn.classList.add('no');
+            try{ window.__hgTrack && window.__hgTrack(ans, 0, pick); }catch(e){}
+            beep(false);
+            msg.className='e4Msg bad'; msg.textContent='이건 '+pick+'예요! 다시 들어 볼까?';
+            setTimeout(function(){ btn.classList.remove('no'); }, 600);
+          }
+        };
+      });
+    }
+    render();
+  }
+
+  /* ======================================================================
+     ③ 반대말 짝꿍
+     ====================================================================== */
+  var OPPS = [
+    {a:'크다', ae:'🐘', b:'작다', be:'🐭'},
+    {a:'뜨겁다', ae:'🔥', b:'차갑다', be:'🧊'},
+    {a:'낮', ae:'☀️', b:'밤', be:'🌙'},
+    {a:'웃다', ae:'😄', b:'울다', be:'😢'},
+    {a:'빠르다', ae:'🐆', b:'느리다', be:'🐢'},
+    {a:'높다', ae:'🏔️', b:'낮다', be:'🌱'},
+    {a:'길다', ae:'🐍', b:'짧다', be:'🐛'},
+    {a:'많다', ae:'🍎🍎🍎', b:'적다', be:'🍎'},
+  ];
+  function startOpp(){
+    var idx = 0, list = shuf(OPPS);
+    function render(){
+      if(idx >= list.length){
+        openOv('↔️ 반대말 짝꿍', '완료!');
+        $b.innerHTML = '<div class="e4Card"><div class="e4Emoji">🤝🎉</div><div class="e4Stamp">어휘 박사!</div><div class="e4Hint">반대말 짝꿍 '+list.length+'개를 다 찾았어요!</div><div class="e4Nav"><button class="e4NavBtn" id="e4Ag" type="button">한 번 더!</button></div></div>';
+        say('우와! 반대말을 전부 찾았어요!');
+        document.getElementById('e4Ag').onclick = startOpp;
+        return;
+      }
+      var cur = list[idx];
+      var others = shuf(OPPS.filter(function(o){ return o.b !== cur.b; })).slice(0,2);
+      var opts = shuf([cur].concat(others));
+      openOv('↔️ 반대말 짝꿍', (idx+1)+' / '+list.length);
+      $b.innerHTML = '<div class="e4Card">'+
+        '<div class="e4Hint">이것의 반대말은 무엇일까요?</div>'+
+        '<div class="e4OppRow"><div class="e4OppBase"><span style="font-size:48px">'+cur.ae+'</span><b>'+cur.a+'</b></div><span style="font-size:34px">↔️</span><div class="e4OppBase" style="background:#F7F3EA;border-color:#C7B9A4"><span style="font-size:40px">❓</span><b>무엇?</b></div></div>'+
+        '<button class="e4Speak" id="e4Say" type="button">🔊 다시 듣기</button>'+
+        '</div>'+
+        '<div class="e4OppOpts">'+opts.map(function(o){return '<button class="e4OppBtn" type="button" data-b="'+o.b+'"><span class="oe">'+o.be+'</span><span class="ot">'+o.b+'</span></button>';}).join('')+'</div>'+
+        '<div class="e4Msg" id="e4Msg"></div>';
+      say(cur.a+'의 반대말은 무엇일까요?', 0.8);
+      document.getElementById('e4Say').onclick = function(){ say(cur.a+'의 반대말은 무엇일까요?', 0.8); };
+      var msg = document.getElementById('e4Msg'), locked = false;
+      $b.querySelectorAll('.e4OppBtn').forEach(function(btn){
+        btn.onclick = function(){
+          if(locked) return;
+          if(btn.dataset.b === cur.b){
+            locked = true;
+            btn.classList.add('ok');
+            beep(true);
+            msg.className='e4Msg'; msg.textContent=cur.a+' ↔ '+cur.b+'! 정답!';
+            say('맞았어! '+cur.a+'의 반대말은 '+cur.b+'!', 0.85);
+            setTimeout(function(){ idx++; render(); }, 1400);
+          } else {
+            btn.classList.add('no');
+            beep(false);
+            msg.className='e4Msg bad'; msg.textContent='아니에요! 다시 골라 볼까?';
+            setTimeout(function(){ btn.classList.remove('no'); }, 550);
+          }
+        };
+      });
+    }
+    render();
+  }
+
+  /* ======================================================================
+     ④ 영웅 동화책 (내 아이 이름이 주인공!)
+     ====================================================================== */
+  function makeBooks(){
+    var nm = childName();
+    return [
+      {
+        title: nm+' 영웅의 바다 모험',
+        ico: '🐳',
+        desc: '4장 · 쉬운 첫 문장',
+        pages: [
+          {e:'🦸‍♂️🌊', words:[nm+'이','바다에','왔어요.']},
+          {e:'🐳💦', words:['큰','고래를','만났어요.']},
+          {e:'🚤😄', words:['같이','신나게','달려요.']},
+          {e:'⭐🏆', words:['멋진','영웅이','되었어요!']},
+        ]
+      },
+      {
+        title: nm+' 영웅과 숲속 친구들',
+        ico: '🐻',
+        desc: '4장 · 따뜻한 이야기',
+        pages: [
+          {e:'🌳🦸‍♂️', words:[nm+'이','숲속을','걸어요.']},
+          {e:'🐻🍎', words:['아기 곰이','사과를','줘요.']},
+          {e:'🐰🎶', words:['토끼와','노래를','불러요.']},
+          {e:'🌙💤', words:['모두','행복하게','자요.']},
+        ]
+      }
+    ];
+  }
+  function startBook(){
+    var books = makeBooks();
+    openOv('📖 영웅 동화책', '책 고르기');
+    $b.innerHTML = '<div class="e4Card"><div class="e4Hint">읽고 싶은 동화책을 골라 봐!</div><div class="e4Sub">낱말을 톡 누르면 한 글자씩 읽어 줘요.</div></div>'+
+      '<div class="e4BookPick">'+books.map(function(bk,i){
+        return '<button class="e4BookTile" type="button" data-i="'+i+'"><span class="be">'+bk.ico+'</span><b>'+bk.title+'</b><small>'+bk.desc+'</small></button>';
+      }).join('')+'</div>';
+    $b.querySelectorAll('.e4BookTile').forEach(function(btn){
+      btn.onclick = function(){ readBook(books[Number(btn.dataset.i)]); };
+    });
+  }
+  function readBook(bk){
+    var p = 0;
+    function renderPage(){
+      if(p >= bk.pages.length){
+        openOv('📖 '+bk.title, '완독!');
+        $b.innerHTML = '<div class="e4BookPage"><div class="e4Emoji">🎊</div><div class="e4Stamp">동화책 완독!</div><div class="e4Hint">끝까지 스스로 읽었어요! 정말 멋져요!</div><div class="e4Nav"><button class="e4NavBtn sub" id="e4List" type="button">다른 책 보기</button><button class="e4NavBtn" id="e4Re" type="button">다시 읽기</button></div></div>';
+        beep(true);
+        say('우와! 동화책을 끝까지 다 읽었어요! 도장 쾅!');
+        document.getElementById('e4List').onclick = startBook;
+        document.getElementById('e4Re').onclick = function(){ p=0; renderPage(); };
+        return;
+      }
+      var pg = bk.pages[p];
+      var full = pg.words.join(' ');
+      openOv('📖 '+bk.title, (p+1)+' / '+bk.pages.length+'장');
+      $b.innerHTML = '<div class="e4BookPage">'+
+        '<div class="e4Emoji">'+pg.e+'</div>'+
+        '<div class="e4BookWords">'+pg.words.map(function(w){return '<button class="e4WordBtn" type="button" data-w="'+w+'">'+w+'</button>';}).join('')+'</div>'+
+        '<button class="e4Speak" id="e4ReadAll" type="button">🔊 한 문장 읽어 주기</button>'+
+        '<div class="e4Nav">'+
+        (p>0?'<button class="e4NavBtn sub" id="e4Prev" type="button">← 이전</button>':'')+
+        '<button class="e4NavBtn" id="e4Next" type="button">'+(p===bk.pages.length-1?'도장 받기! →':'다음 장 →')+'</button>'+
+        '</div></div>';
+      $b.querySelectorAll('.e4WordBtn').forEach(function(wb){
+        wb.onclick = function(){
+          wb.classList.add('lit');
+          say(wb.dataset.w, 0.78);
+          setTimeout(function(){ wb.classList.remove('lit'); }, 600);
+        };
+      });
+      document.getElementById('e4ReadAll').onclick = function(){ say(full, 0.8); };
+      var pr = document.getElementById('e4Prev');
+      if(pr) pr.onclick = function(){ p--; renderPage(); };
+      document.getElementById('e4Next').onclick = function(){ beep(true); p++; renderPage(); };
+    }
+    renderPage();
+  }
+
+  /* 카드 연결 */
+  document.getElementById('wSent').addEventListener('click', function(){ beep(true); startSent(); });
+  document.getElementById('wTwin').addEventListener('click', function(){ beep(true); startTwin(); });
+  document.getElementById('wOpp').addEventListener('click',  function(){ beep(true); startOpp(); });
+  document.getElementById('wBook').addEventListener('click', function(){ beep(true); startBook(); });
 })();
 </script>
 </body>
