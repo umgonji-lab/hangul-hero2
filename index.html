@@ -6466,10 +6466,15 @@ body.scr-book #book:not(.choosing) .natMain{
 .bkReadSpread.bkV2 .bkV2Fold{
   background:linear-gradient(90deg, rgba(120,90,60,0) 0%, rgba(120,90,60,.10) 85%, rgba(90,65,40,.18) 100%)!important;
 }
-/* 오른쪽 문장: .bkV2Text가 아닌 실제 클래스 .bkV2Words에 크기 적용 */
+/* 오른쪽 문장: .bkV2Text가 아닌 실제 클래스 .bkV2Words에 크기 적용
+   2026-12-25 글자 약 18% 확대 + 줄간격·여백 조정으로 페이지 넘침 방지 */
+.bkReadSpread.bkV2 .bkV2Right{
+  padding:clamp(30px, 9%, 48px) clamp(4px, 2%, 14px) clamp(6px, 3%, 14px)!important;
+}
 .bkReadSpread.bkV2 .bkV2Words{
-  font-size:clamp(18px, 3.8vw, 44px)!important;
-  line-height:1.45!important;
+  font-size:clamp(21px, 4.5vw, 52px)!important;
+  line-height:1.36!important;
+  gap:clamp(3px, .8vw, 9px) clamp(4px, 1vw, 11px)!important;
 }
 .bkReadSpread.bkV2 .bkWord.bkV2Word{
   font-size:inherit!important;
