@@ -5316,25 +5316,41 @@ body.scr-sent #sent .tRoad svg,body.scr-twin #twin .tRoad svg,body.scr-book #boo
 }
 .natNav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;width:100%;}
 .bkPick{
-  flex:1;width:min(920px,100%);margin:0 auto;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-  align-content:center;
-  gap:clamp(10px,2vw,18px);
-  padding:6px 0 18px;
+  flex:1;
+  width:100%!important;
+  max-width:920px!important;
+  margin:0 auto!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-content:start!important;
+  gap:clamp(8px,2vw,16px)!important;
+  padding:8px 0 24px!important;
+  box-sizing:border-box!important;
+}
+@media (min-width:680px){
+  .bkPick{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    align-content:center!important;
+  }
 }
 .bkCard{
-  min-height:clamp(146px,20svh,185px);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  padding:16px 12px;border-radius:24px;
-  background:#FFFDF8;border:1.5px solid #E6D8C5;
-  box-shadow:0 5px 14px rgba(33,50,94,.07);
-  font-family:inherit;color:#21325E;cursor:pointer;text-align:center;
+  width:100%!important;
+  min-width:0!important;
+  min-height:clamp(124px,16svh,168px)!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+  padding:14px 8px!important;border-radius:22px!important;
+  background:#FFFDF8!important;border:1.5px solid #E6D8C5!important;
+  box-shadow:0 5px 14px rgba(33,50,94,.07)!important;
+  font-family:inherit!important;color:#21325E!important;cursor:pointer!important;text-align:center!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  white-space:normal!important;
+  word-break:keep-all!important;
 }
 .bkCard:active{transform:translateY(2px);}
-.bkCard .be{font-size:clamp(38px,8vw,54px);line-height:1.1;}
-.bkCard b{font-size:clamp(16px,3.6vw,20px);font-weight:400;line-height:1.2;}
-.bkCard small{font-size:13px;color:#7C6F5E;}
+.bkCard .be{font-size:clamp(34px,7.5vw,48px)!important;line-height:1.1!important;}
+.bkCard b{font-size:clamp(15px,3.6vw,19px)!important;font-weight:400!important;line-height:1.25!important;max-width:100%!important;}
+.bkCard small{font-size:clamp(11.5px,2.8vw,13px)!important;color:#7C6F5E!important;line-height:1.2!important;max-width:100%!important;}
 .bkWords{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:6px 0;}
 .bkWord{
   font-family:inherit;font-size:clamp(26px,6vw,36px);
