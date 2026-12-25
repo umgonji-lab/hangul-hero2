@@ -9784,8 +9784,11 @@ hot?hot.ready(start):start(hot?.data??{});
       var txt = words.join(' ').replace(/\s+/g,' ').trim();
       var offsets = [], pos = 0;
       words.forEach(function(w){ offsets.push(pos); pos += w.length + 1; });
+      var litIdx = -1;
       function setLit(idx){
         if(mySeq !== readSeq) return;
+        if(idx >= 0 && idx < litIdx) return; // 늦게 온 boundary가 표시를 뒤로 되돌리지 않게
+        litIdx = idx;
         wordBtns.forEach(function(wb,i){ wb.classList.toggle('lit', i === idx); });
       }
       function clearTimers(){ readTimers.forEach(function(t){ clearTimeout(t); }); readTimers = []; }
@@ -9798,10 +9801,10 @@ hot?hot.ready(start):start(hot?.data??{});
         readTimer = setTimeout(function(){ if(mySeq === readSeq) setLit(-1); }, 700);
       }
       // boundary 이벤트가 없는 브라우저용: 글자 수 비례 타이머로 순차 표시
-      var t = 180;
+      var t = 140;
       words.forEach(function(w,i){
         var syl = (w.match(/[\uAC00-\uD7A3]/g) || []).length || w.length;
-        var dur = Math.max(455, syl * 325) + (/[.!?]$/.test(w) ? 310 : 0);
+        var dur = Math.max(360, syl * 260) + (/[.!?]$/.test(w) ? 250 : 0);
         readTimers.push(setTimeout(function(){ setLit(i); }, t));
         t += dur;
       });
