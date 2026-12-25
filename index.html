@@ -4704,22 +4704,68 @@ body.scr-opp #opp .tRoad .goal svg{
 .e4Msg{font-size:clamp(19px,4.5vw,24px);min-height:30px;color:#1E9E5C;text-align:center;}
 .e4Msg.bad{color:#E63946;}
 
-/* ── 글자 공장(마음대로) 말로 만들기 STT 버튼 & 결과 알약 ── */
+/* ── 글자 공장(마음대로) 말로 만들기 STT 전용 버튼 & 듣는 중 파형 & 결과 알약 ── */
+#fMicWrap{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  margin:4px auto 2px;
+}
 #fMic{
-  border-color:#F0C26B!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  width:auto!important;
+  min-width:136px!important;
+  height:42px!important;
+  min-height:42px!important;
+  padding:0 16px!important;
+  border-radius:999px!important;
+  border:2px solid #F0C26B!important;
   background:linear-gradient(180deg,#FFFBF0 0%,#FFEFC8 100%)!important;
+  box-shadow:0 3px 0 rgba(180,120,20,.20)!important;
   color:#21325E!important;
-  font-size:20px!important;
-  cursor:pointer;
+  font-family:'Jua',sans-serif!important;
+  font-size:16px!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  cursor:pointer!important;
+  flex:none!important;
+}
+#fMic .fmIco{font-size:18px;line-height:1;}
+#fMic .fmWave{
+  display:none;
+  align-items:flex-end;
+  gap:2.5px;
+  height:16px;
+}
+#fMic .fmWave i{
+  display:block;
+  width:3px;
+  height:5px;
+  border-radius:999px;
+  background:#E84F3A;
+  animation:fmBar .65s ease-in-out infinite alternate;
+}
+#fMic .fmWave i:nth-child(2){animation-delay:.18s;}
+#fMic .fmWave i:nth-child(3){animation-delay:.36s;}
+@keyframes fmBar{
+  0%{height:4px;opacity:.65;}
+  100%{height:16px;opacity:1;}
 }
 #fMic.listening{
   background:linear-gradient(180deg,#FFE2DD 0%,#FFC4B8 100%)!important;
-  border-color:#E86F51!important;
-  animation:fMicPulse 1s ease-in-out infinite;
+  border-color:#E84F3A!important;
+  color:#8E1E12!important;
+  animation:fMicPulse 1s ease-in-out infinite!important;
 }
+#fMic.listening .fmWave{display:inline-flex;}
 @keyframes fMicPulse{
-  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(232,111,81,.45);}
-  50%{transform:scale(1.06);box-shadow:0 0 0 8px rgba(232,111,81,0);}
+  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(232,79,58,.45);}
+  50%{transform:scale(1.04);box-shadow:0 0 0 10px rgba(232,79,58,0);}
 }
 #fMicBar{
   display:none;
@@ -4727,29 +4773,78 @@ body.scr-opp #opp .tRoad .goal svg{
   justify-content:center;
   flex-wrap:wrap;
   gap:8px;
-  width:100%;
-  margin-top:6px;
-  padding:8px 12px;
+  width:min(96%,640px);
+  margin:6px auto 2px;
+  padding:10px 14px;
   box-sizing:border-box;
-  border-radius:18px;
+  border-radius:20px;
   background:#FFFDF8;
-  border:1.5px solid #E6D8C5;
-  box-shadow:0 4px 12px rgba(33,50,94,.08);
+  border:2px solid #E6D8C5;
+  box-shadow:0 5px 14px rgba(33,50,94,.09);
   font-family:'Jua',sans-serif;
   color:#21325E;
 }
 #fMicBar.on{display:flex;}
-#fMicBar .fmTxt{font-size:15px;color:#21325E;margin-right:2px;}
-#fMicBar .fmWord{color:#E86F2C;font-size:18px;}
+#fMicBar.listening{
+  background:#FFF4F1;
+  border-color:#F3A89C;
+}
+#fMicBar .fmTxt{
+  font-size:16px!important;
+  line-height:1.35!important;
+  color:#21325E!important;
+  text-align:center;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+#fMicBar .fmWord{color:#E86F2C;font-size:20px;font-weight:400;}
+#fMicBar .fmActs{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
 #fMicBar button{
-  height:34px;padding:0 12px;border-radius:999px;border:1.5px solid #E6D8C5;
-  background:#FFF6EC;color:#21325E;font-family:'Jua',sans-serif;font-size:14px;cursor:pointer;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  min-width:118px!important;
+  height:44px!important;
+  min-height:44px!important;
+  padding:0 16px!important;
+  border-radius:999px!important;
+  border:2px solid #E6D8C5!important;
+  background:#FFF6EC!important;
+  color:#21325E!important;
+  font-family:'Jua',sans-serif!important;
+  font-size:16px!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  box-shadow:0 3px 0 rgba(33,50,94,.10)!important;
+  cursor:pointer!important;
+  flex:none!important;
 }
 #fMicBar button.go{
-  background:linear-gradient(180deg,#FF9B5A 0%,#FF7A3D 100%);
-  border-color:#E0662A;color:#FFFFFF;
+  background:linear-gradient(180deg,#FF9B5A 0%,#FF7A3D 100%)!important;
+  border-color:#E0662A!important;
+  color:#FFFFFF!important;
 }
-#fMicBar button.cls{padding:0 9px;background:#FFFFFF;color:#7A6E5D;}
+#fMicBar button.cls{
+  width:40px!important;
+  min-width:40px!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0!important;
+  border-radius:50%!important;
+  background:#FFFFFF!important;
+  color:#7A6E5D!important;
+  font-size:17px!important;
+}
+#fac:not(.free) #fMicWrap,
+#fac:not(.free) #fMicBar{display:none!important;}
 
 /* 낱말 구출 고르는 화면: 하늘 없는 전체 파란 만화 바다 배경 */
 body.scr-wordq #wordq.choosing{
@@ -7767,21 +7862,30 @@ hot?hot.ready(start):start(hot?.data??{});
     return out.slice(0, 6);
   }
   function setupFacMic(){
-    var fNB = document.querySelector('#fac .fNB');
     var fNote = document.getElementById('fNote');
-    if(!fNB || !fNote || document.getElementById('fMic')) return;
+    if(!fNote || document.getElementById('fMic')) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'fMicWrap';
     var btn = document.createElement('button');
     btn.id = 'fMic';
     btn.type = 'button';
     btn.setAttribute('aria-label','말로 만들기');
-    btn.textContent = '🎤';
-    fNB.insertBefore(btn, fNB.firstChild);
+    btn.innerHTML = '<span class="fmIco">🎤</span><span class="fmWave"><i></i><i></i><i></i></span><span class="fmLbl">말로 만들기</span>';
+    wrap.appendChild(btn);
+    fNote.parentNode.insertBefore(wrap, fNote);
 
     var bar = document.createElement('div');
     bar.id = 'fMicBar';
     bar.setAttribute('role','status');
-    fNote.parentNode.insertBefore(bar, fNote.nextSibling);
+    fNote.parentNode.insertBefore(bar, fNote);
 
+    var setListeningUI = function(on){
+      btn.classList.toggle('listening', !!on);
+      bar.classList.toggle('listening', !!on);
+      var ico = btn.querySelector('.fmIco'), lbl = btn.querySelector('.fmLbl');
+      if(ico) ico.textContent = on ? '⏹' : '🎤';
+      if(lbl) lbl.textContent = on ? '그만 듣기' : '말로 만들기';
+    };
     var sayKo = function(t, r){
       if(window.__hgSpeak) window.__hgSpeak(t, r);
       else say(t, r || 0.85);
@@ -7789,16 +7893,19 @@ hot?hot.ready(start):start(hot?.data??{});
     var showMsg = function(msg){
       bar.innerHTML = '<span class="fmTxt">'+msg+'</span><button type="button" class="cls" aria-label="닫기">✕</button>';
       bar.classList.add('on');
-      bar.querySelector('.cls').onclick = function(){ bar.classList.remove('on'); };
+      bar.querySelector('.cls').onclick = function(){ bar.classList.remove('on'); bar.classList.remove('listening'); };
     };
     var showWord = function(word, raw){
       var safeW = word.replace(/[<>&"]/g,'');
       var safeR = String(raw||'').replace(/[<>&"]/g,'');
+      bar.classList.remove('listening');
       bar.innerHTML =
         '<span class="fmTxt">들은 말: <b class="fmWord">'+safeW+'</b>'+(safeR!==safeW?' <small style="color:#8A7E6E">('+safeR+')</small>':'')+'</span>'+
-        '<button type="button" class="go" id="fmGoalBtn">🎯 따라 만들기</button>'+
-        '<button type="button" id="fmNoteBtn">📒 바로 쓰기</button>'+
-        '<button type="button" class="cls" aria-label="닫기">✕</button>';
+        '<div class="fmActs">'+
+          '<button type="button" class="go" id="fmGoalBtn">🎯 따라 만들기</button>'+
+          '<button type="button" id="fmNoteBtn">📒 바로 쓰기</button>'+
+          '<button type="button" class="cls" aria-label="닫기">✕</button>'+
+        '</div>';
       bar.classList.add('on');
       document.getElementById('fmGoalBtn').onclick = function(){
         if(window.__hgSetGoal && window.__hgSetGoal(word)) bar.classList.remove('on');
@@ -7822,14 +7929,15 @@ hot?hot.ready(start):start(hot?.data??{});
       }
       if(listening && rec){ try{ rec.stop(); }catch(e){} return; }
       try{
+        beep(true);
         rec = new SR();
         rec.lang = 'ko-KR';
         rec.interimResults = false;
         rec.maxAlternatives = 1;
         rec.onstart = function(){
           listening = true;
-          btn.classList.add('listening');
-          showMsg('듣고 있어요! 만들고 싶은 글자를 말해 봐!');
+          setListeningUI(true);
+          showMsg('👂 듣고 있어요! 만들고 싶은 글자를 말해 봐!');
         };
         rec.onresult = function(ev){
           var raw = (ev.results && ev.results[0] && ev.results[0][0]) ? ev.results[0][0].transcript : '';
@@ -7852,12 +7960,12 @@ hot?hot.ready(start):start(hot?.data??{});
         };
         rec.onend = function(){
           listening = false;
-          btn.classList.remove('listening');
+          setListeningUI(false);
         };
         rec.start();
       }catch(e){
         listening = false;
-        btn.classList.remove('listening');
+        setListeningUI(false);
         showMsg('마이크를 열 수 없어요. 크롬에서 다시 해 봐 주세요!');
       }
     };
