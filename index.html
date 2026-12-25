@@ -5999,9 +5999,9 @@ const trNext=()=>{if(TR.i>=TR.list.length){trDone();return}const [w,pic]=TR.list
 const trStart=()=>{const o=trS(TR.st);TR.play=trSelLv(TR.st);TR.lv0=o.lv;TR.lvUp=0;trHideSet();TR.list=shuffle(TRW[TR.st]).sort((a,b)=>(o.c[a[0]]||0)-(o.c[b[0]]||0)).slice(0,TR.st===6?TRW[6].length:TR_N);TR.i=0;TR.n=0;trNext()};
 const chooSfx=()=>{try{const t=actx();[0,.22,.44,.66].forEach(d=>noise(t+d,.12,.25,1800));sweep(t+.9,'square',880,880,.25,.08);sweep(t+1.15,'square',1175,1175,.35,.08)}catch(e){}};
 const trDone=()=>{TR.busy=true;P.tr=P.tr||{};P.tr[TR.st]=(P.tr[TR.st]||0)+1;save();
- $('trYard').innerHTML=`<div class="lsEnd"><b>각 기차가 역에 다 도착했어!</b></div>`;
+ $('trYard').innerHTML=`<div class="lsEnd"><b>받침 기차가 역에 다 도착했어!</b></div>`;
  const pg=trProg(TR.st),chk=[STG[TR.st].n+' '+STG[TR.st].t+' 기차 '+TR.n+'대'];if(TR.lvUp)chk.push(TR.lvUp>3?'🌟 금별 완성!':TR_LV[TR.lvUp]+' 단계 열림!');else if(TR.play<Math.min(3,pg.lv))chk.push(TR_LV[TR.play]+' 복습');else if(pg.lv<=3)chk.push(TR_LV[pg.lv]+' '+pg.have+'/'+pg.tot);
- setTimeout(()=>cardReady((TR.lvUp?(TR.lvUp>3?'금별을 받았어요! ':TR_REW[TR.lvUp-1]+' 별을 받았어요! '):'')+'각 기차 '+TR.n+'대가 역에 다 도착했어요!',chk,()=>cardBeam(TR.w,'각 기차가 역에 다 도착했어!',()=>{show('train');trGo(TR.st)},()=>{show('train');trChoose();speak('어떤 기차를 탈까?')},'다른 기차'),()=>trGo(TR.st),()=>{trChoose();speak('어떤 기차를 탈까?')},'다른 기차'),2600)};
+ setTimeout(()=>cardReady((TR.lvUp?(TR.lvUp>3?'금별을 받았어요! ':TR_REW[TR.lvUp-1]+' 별을 받았어요! '):'')+'받침 기차 '+TR.n+'대가 역에 다 도착했어요!',chk,()=>cardBeam(TR.w,'받침 기차가 역에 다 도착했어!',()=>{show('train');trGo(TR.st)},()=>{show('train');trChoose();speak('어떤 기차를 탈까?')},'다른 기차'),()=>trGo(TR.st),()=>{trChoose();speak('어떤 기차를 탈까?')},'다른 기차'),2600)};
 $('trYard').addEventListener('click',e=>{const b=e.target.closest('.trPick');if(!b||TR.busy)return;if(TR.wrong){TR.wrong=false;TR.tok=(TR.tok||0)+1;try{speechSynthesis.cancel()}catch(x){}try{vcAud&&vcAud.pause()}catch(x){}TR.got=[];document.querySelectorAll('#trYard .trPick.used').forEach(x=>x.classList.remove('used'))}const j=b.dataset.j,idx=TR.got.length,want=TR.comps[idx];
  TR.got.push(j);trTrain();tone([523,784]);const ok=j===want;
  if(ok&&TR.got.length<TR.comps.length){b.classList.add('used');trSay(()=>speak('하나 더 붙여 봐!'));return}
@@ -6069,11 +6069,11 @@ $('trYard').addEventListener('click',e=>{const b=e.target.closest('.trSta');if(!
 $('trYard').addEventListener('click',e=>{const b=e.target.closest('.rtCta');if(!b||b.classList.contains('off'))return;e.stopImmediatePropagation();if($('trYard').classList.contains('picked'))return;tone([523,659,784]);trDepart(+b.dataset.k,+b.dataset.l)},true);
 $('trYard').addEventListener('click',e=>{const b=e.target.closest('.lcLamp');if(!b)return;e.stopImmediatePropagation();if($('trYard').classList.contains('picked'))return;const k=+b.dataset.k,l=+b.dataset.l;if(b.classList.contains('lk')){boing();const t=b.closest('.lcT');t.classList.remove('nope');void t.offsetWidth;t.classList.add('nope');speak(stOpen(k)?'앞 불을 다 켜면 열려!':stLockMsg(k));return}P.trSel=P.trSel||{};P.trSel[k]=l;save();tone([659,784]);lcPick(k,l);speak(RT_NM[l]+'! '+TR_DESC[l])},true);
 $('trYard').addEventListener('click',e=>{const b=e.target.closest('.lcGo');if(!b)return;e.stopImmediatePropagation();if($('trYard').classList.contains('picked'))return;tone([523,659,784]);trDepart(+b.dataset.k,+b.dataset.l)},true);
-window.__TR=TR;const openTrain=()=>{$('trYard').classList.remove('noanim');drawBuddies();show('train');trChoose();speak('각 기차! 기차 불을 눌러서 고르고, 출발을 눌러 봐!')};
+window.__TR=TR;const openTrain=()=>{$('trYard').classList.remove('noanim');drawBuddies();show('train');trChoose();speak('받침 기차! 기차 불을 눌러서 고르고, 출발을 눌러 봐!')};
 
 // 홈 카드
 $('wListen').addEventListener('click',()=>{tone([523,659]);openListen()});
-$('wTrain').addEventListener('click',()=>{if(!stOpen(4)){boing();speak('각 기차는 각 마을이 열리면 탈 수 있어!');return}tone([523,659]);openTrain()});
+$('wTrain').addEventListener('click',()=>{if(!stOpen(4)){boing();speak('받침 기차는 받침 마을이 열리면 탈 수 있어!');return}tone([523,659]);openTrain()});
 $('allOpenT').addEventListener('click',()=>{P.allOpen=!P.allOpen;save();allOpenLbl();try{drawMap&&drawMap()}catch(e){}tone([523,659]);speak(P.allOpen?'모든 단계를 열었어요.':'단계를 마을 순서대로 열어요.')});
 const allOpenLbl=()=>{$('allOpenT').textContent=P.allOpen?'🔓 모든 단계 열림 (끄기)':'🔒 모든 단계 열기 (부모님용)';const t=$('wTrain');t&&t.classList.toggle('locked',!stOpen(4));try{homeExtra()}catch(e){}};
 allOpenLbl();setInterval(()=>{if($('home').classList.contains('on'))allOpenLbl()},1500);
