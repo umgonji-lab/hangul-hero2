@@ -9763,16 +9763,16 @@ hot?hot.ready(start):start(hot?.data??{});
           if(window.speechSynthesis){
             var u = new SpeechSynthesisUtterance(txt);
             u.lang = 'ko-KR';
-            u.rate = 0.82;
+            u.rate = 0.59;
             u.onend = next;
             u.onerror = next;
             speechSynthesis.speak(u);
-            readTimer = setTimeout(next, Math.max(950, txt.length * 360 + 450));
+            readTimer = setTimeout(next, Math.max(1330, txt.length * 504 + 630));
             return;
           }
         }catch(e){}
-        say(txt, 0.82);
-        readTimer = setTimeout(next, Math.max(850, txt.length * 320 + 400));
+        say(txt, 0.59);
+        readTimer = setTimeout(next, Math.max(1190, txt.length * 448 + 560));
       }
       step();
     }
@@ -9801,7 +9801,7 @@ hot?hot.ready(start):start(hot?.data??{});
       var t = 180;
       words.forEach(function(w,i){
         var syl = (w.match(/[\uAC00-\uD7A3]/g) || []).length || w.length;
-        var dur = Math.max(380, syl * 270) + (/[.!?]$/.test(w) ? 260 : 0);
+        var dur = Math.max(530, syl * 380) + (/[.!?]$/.test(w) ? 360 : 0);
         readTimers.push(setTimeout(function(){ setLit(i); }, t));
         t += dur;
       });
@@ -9809,7 +9809,7 @@ hot?hot.ready(start):start(hot?.data??{});
       try{
         if(window.speechSynthesis && window.SpeechSynthesisUtterance){
           var u = new SpeechSynthesisUtterance(txt);
-          u.lang = 'ko-KR'; u.rate = 0.92; u.pitch = 1.05;
+          u.lang = 'ko-KR'; u.rate = 0.66; u.pitch = 1.05;
           var vs = speechSynthesis.getVoices() || [];
           var ko = vs.filter(function(v){ return /ko/i.test(v.lang); });
           if(ko.length) u.voice = ko[0];
@@ -9826,7 +9826,7 @@ hot?hot.ready(start):start(hot?.data??{});
           return;
         }
       }catch(e){}
-      say(txt, 0.92);
+      say(txt, 0.66);
     }
 
     function renderPage(){
@@ -9836,7 +9836,7 @@ hot?hot.ready(start):start(hot?.data??{});
         updCardProg('wBook', 100);
         $m.innerHTML = '<div class="natStage"><div class="natEmoji">🎊</div><div class="e4Stamp">동화책 완독!</div><div class="e4Hint">끝까지 스스로 읽었어요! 정말 멋져요!</div><div class="natNav"><button class="natSubBtn" id="bkList" type="button">다른 책 보기</button><button class="natNextBtn" id="bkRe" type="button">다시 읽기</button></div></div>';
         beep(true);
-        say('우와! 동화책을 끝까지 다 읽었어요! 도장 쾅!');
+        say('우와! 동화책을 끝까지 다 읽었어요! 도장 쾅!', 0.59);
         document.getElementById('bkList').onclick = function(){ stopRead(); startBook(); };
         document.getElementById('bkRe').onclick = function(){ p=0; renderPage(); };
         return;
@@ -9884,7 +9884,7 @@ hot?hot.ready(start):start(hot?.data??{});
             var n=c.charCodeAt(0)-0xAC00;
             var parts=[CHO[Math.floor(n/588)],JUNG[Math.floor(n%588/28)],JONG[n%28]].filter(Boolean);
             ex.textContent=parts.join(' + ')+' = '+c;
-            say(parts.join(' 더하기 ')+'는 '+c, 0.78);
+            say(parts.join(' 더하기 ')+'는 '+c, 0.56);
           };
           row.appendChild(t);
         });
@@ -9894,7 +9894,7 @@ hot?hot.ready(start):start(hot?.data??{});
           stopRead();
           wb.classList.add('lit');
           showSeaTiles(wb.dataset.w);
-          say(wb.dataset.w, 0.78);
+          say(wb.dataset.w, 0.56);
         };
       });
       document.getElementById('bkSpk').onclick = function(){ playSeaSmooth(wordBtns); };
