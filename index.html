@@ -4251,6 +4251,65 @@ body.scr-wordq #wordq.choosing .wqFlag{
 #home .worlds #wWords{order:5!important;}
 #home .worlds #wTrain{order:6!important;}
 
+/* ==========================================================================
+   색 레고 글씨 (초성 파랑 · 모음 빨강 · 받침 초록) + 우진이 한글 지도 (부모님 리포트)
+   ========================================================================== */
+:root{
+  --lg-c:#1D6FC4; --lg-c-bg:#E8F2FC;
+  --lg-v:#E63946; --lg-v-bg:#FDECEE;
+  --lg-b:#1E9E5C; --lg-b-bg:#E4F7ED;
+}
+body.lego-on #fac #fRowC .fKey{color:var(--lg-c)!important;border-color:#9EC5EE!important;background:#F4F9FF!important;}
+body.lego-on #fac #fRowV .fKey{color:var(--lg-v)!important;border-color:#F5B3B8!important;background:#FFF5F6!important;}
+body.lego-on #fac #fRowB .fKey{color:var(--lg-b)!important;border-color:#9ED8BA!important;background:#F2FBF6!important;}
+body.lego-on #fac #fOut.legoSplit{display:inline-flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;}
+.legoEq{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;margin-top:4px!important;padding:2px 9px!important;border-radius:999px!important;background:#FFFDF8!important;border:1.5px solid #E6D8C5!important;font-family:'Jua',sans-serif!important;font-size:clamp(12px,2.8vw,15px)!important;line-height:1.15!important;box-shadow:0 2px 5px rgba(33,50,94,.08)!important;}
+.legoEq .lc{color:var(--lg-c)!important;}.legoEq .lv{color:var(--lg-v)!important;}.legoEq .lb{color:var(--lg-b)!important;}.legoEq .lp{color:#9E9281!important;font-size:.82em!important;}
+.legoLegend{display:none!important;align-items:center!important;justify-content:center!important;gap:8px!important;margin:2px auto 4px!important;font-size:12px!important;font-family:'Jua',sans-serif!important;}
+body.lego-on #fac .legoLegend{display:flex!important;}
+.legoLegend span{padding:2px 9px!important;border-radius:999px!important;border:1.5px solid currentColor!important;}
+.legoLegend .lc{color:var(--lg-c)!important;background:var(--lg-c-bg)!important;}
+.legoLegend .lv{color:var(--lg-v)!important;background:var(--lg-v-bg)!important;}
+.legoLegend .lb{color:var(--lg-b)!important;background:var(--lg-b-bg)!important;}
+
+/* 한글 지도 모달 (#hmModal) */
+#hmModal{position:fixed;inset:0;z-index:9990;display:none;align-items:center;justify-content:center;background:rgba(33,50,94,.46);backdrop-filter:blur(3px);padding:14px;}
+#hmModal.on{display:flex;}
+.hmCard{width:min(680px,96vw);max-height:min(88dvh,820px);overflow-y:auto;background:#FFF8EC;border:3px solid #21325E;border-radius:28px;box-shadow:0 12px 0 rgba(33,50,94,.22),0 24px 48px rgba(33,50,94,.28);padding:18px 18px 22px;color:#21325E;font-family:'Jua','Noto Sans KR',sans-serif;}
+.hmHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+.hmHead h2{margin:0;font-size:clamp(21px,4.8vw,27px);font-weight:400;line-height:1.2;}
+.hmActs{display:flex;align-items:center;gap:6px;}
+.hmDemoBtn,.hmClose{font-family:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:2px solid #E6D8C5;background:#FFFDF8;color:#21325E;cursor:pointer;box-shadow:0 2px 0 rgba(33,50,94,.12);}
+.hmDemoBtn.on{background:#FFF3C4;border-color:#F0B83C;color:#7A4E00;}
+.hmClose{width:38px;height:38px;padding:0;font-size:18px;display:grid;place-items:center;}
+.hmSub{font-size:14px;color:#7C6F5E;margin:0 0 12px;}
+.hmStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px;}
+.hmStat{border-radius:18px;padding:10px 8px;text-align:center;border:2.5px solid currentColor;box-shadow:0 3px 0 rgba(33,50,94,.08);}
+.hmStat b{display:block;font-size:clamp(20px,4.5vw,26px);font-weight:400;color:#21325E;margin-top:2px;}
+.hmStat span{font-size:14px;}
+.hmStat.g{background:#E4F7ED;color:#1E9E5C;}
+.hmStat.y{background:#FFF4CC;color:#C48800;}
+.hmStat.r{background:#FDECEE;color:#E63946;}
+.hmBox{background:#FFFDF8;border:2px solid #E6D8C5;border-radius:20px;padding:12px;margin-bottom:12px;}
+.hmBoxT{display:flex;align-items:center;justify-content:space-between;font-size:16px;margin:0 0 8px;gap:8px;flex-wrap:wrap;}
+.hmLeg{font-size:12.5px;color:#7C6F5E;display:flex;gap:8px;align-items:center;}
+.hmLeg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:middle;}
+.hmLeg .dg{background:#1E9E5C;}.hmLeg .dy{background:#E5A600;}.hmLeg .dr{background:#E63946;}.hmLeg .dn{background:#DDD5C7;}
+.hmGrp{font-size:13px;color:#7C6F5E;margin:8px 0 5px;}
+.hmGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;}
+.hmCell{border-radius:12px;border:2px solid #E6D8C5;background:#F7F3EA;min-height:42px;display:grid;place-items:center;font-size:clamp(18px,4vw,22px);color:#7C6F5E;box-shadow:0 2px 0 rgba(33,50,94,.06);}
+.hmCell.g{background:#E4F7ED;border-color:#1E9E5C;color:#21325E;}
+.hmCell.y{background:#FFF4CC;border-color:#E5A600;color:#21325E;}
+.hmCell.r{background:#FDECEE;border-color:#E63946;color:#21325E;}
+.hmPairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;}
+.hmPair{background:#FDECEE;border:2px solid #E63946;border-radius:16px;padding:10px 12px;}
+.hmPair b{display:block;font-size:20px;font-weight:400;color:#E63946;}
+.hmPair small{font-size:13px;color:#21325E;}
+.hmEmpty{font-size:14px;color:#7C6F5E;text-align:center;padding:14px 8px;line-height:1.45;}
+.hmCta{width:100%;font-family:inherit;font-size:clamp(17px,4vw,20px);padding:13px 16px;border-radius:999px;border:3px solid #21325E;background:#FFE169;color:#21325E;box-shadow:0 4px 0 #21325E;cursor:pointer;margin-top:4px;}
+.hmCta:active{transform:translateY(2px);box-shadow:0 2px 0 #21325E;}
+
+
 
 
 
@@ -4415,6 +4474,8 @@ body.scr-train #train.choosing .say{
       <button class="link" id="appDl" type="button">📥 앱 파일 받기 (GitHub용 index.html)</button>
       <input type="file" accept=".json,application/json" id="bkFile" hidden>
       <button class="link" id="allOpenT" type="button"></button>
+      <button class="link" id="hmOpen" type="button">🗺️ 한글 지도 보기 (아는·헷갈리는 글자)</button>
+      <button class="link" id="legoToggle" type="button">🧩 색 레고 글씨: 켜짐</button>
       <button class="link" id="vpOpen" type="button">🔊 목소리 고르기 (말투·빠르기)</button>
       <input type="file" accept="image/*" id="faceFile" hidden>
       <input type="file" accept="image/*" capture="user" id="faceCam" hidden>
@@ -5848,9 +5909,9 @@ const lsDone=()=>{LS.busy=true;P.ls=P.ls||{};P.ls[LS.st]=(P.ls[LS.st]||0)+1;save
  const lchk=[lsL(LS.st).n+' '+lsL(LS.st).t+' 소리 찾기 '+LS_N];if(LS.rndUp){lchk.push('🏅 '+lsL(LS.st).t+' 풍선을 '+LS.rndUp+'번 다 채웠어요!');LS.rndUp=0}
  setTimeout(()=>cardReady('소리 풍선 '+LS_N+'개를 다 터뜨렸어요! 에너지가 가득 찼어요',lchk,()=>cardBeam(LS.t,'풍선 '+LS_N+'개를 다 터뜨렸어!',()=>{show('listen');lsGo(LS.st)},()=>{show('listen');lsChoose();speak('어떤 풍선을 터뜨릴까?')}),()=>lsGo(LS.st),()=>{lsChoose();speak('어떤 풍선을 터뜨릴까?')},'다른 풍선'),900)};
 $('lsSky').addEventListener('click',e=>{const b=e.target.closest('.balloon');if(!b||LS.busy||b.classList.contains('pop'))return;
- if(b.dataset.o===LS.t){LS.busy=true;{const sr=$('lsSky').getBoundingClientRect(),br=b.getBoundingClientRect();b.style.setProperty('--up',Math.min(0,sr.top+6-br.top)+'px')}b.classList.add('pop');yay();LS.n++;P.lsDone=P.lsDone||{};const fl=P.lsDone[LS.st]=P.lsDone[LS.st]||[];if(!fl.includes(LS.t)){fl.push(LS.t);const tt=lsTot(LS.st);if(tt.length&&fl.filter(x=>tt.includes(x)).length>=tt.length){P.lsRnd=P.lsRnd||{};P.lsRnd[LS.st]=(P.lsRnd[LS.st]||0)+1;P.lsDone[LS.st]=[];LS.rndUp=P.lsRnd[LS.st]}save()}lsDraw();heroCheer(b,900,0,null,true);vilDizzy('ls');
+ if(b.dataset.o===LS.t){try{window.__hgTrack&&window.__hgTrack(LS.t,1,b.dataset.o)}catch(e){}LS.busy=true;{const sr=$('lsSky').getBoundingClientRect(),br=b.getBoundingClientRect();b.style.setProperty('--up',Math.min(0,sr.top+6-br.top)+'px')}b.classList.add('pop');yay();LS.n++;P.lsDone=P.lsDone||{};const fl=P.lsDone[LS.st]=P.lsDone[LS.st]||[];if(!fl.includes(LS.t)){fl.push(LS.t);const tt=lsTot(LS.st);if(tt.length&&fl.filter(x=>tt.includes(x)).length>=tt.length){P.lsRnd=P.lsRnd||{};P.lsRnd[LS.st]=(P.lsRnd[LS.st]||0)+1;P.lsDone[LS.st]=[];LS.rndUp=P.lsRnd[LS.st]}save()}lsDraw();heroCheer(b,900,0,null,true);vilDizzy('ls');
   const lsHitK=LS.n%3===0,lsT0=Date.now();document.querySelectorAll('#lsSky .balloon').forEach(x=>x!==b&&x.classList.add('fadeOut'));const lsAft=()=>setTimeout(lsNext,Math.max(350,1700-(Date.now()-lsT0)));const pk=vPick('pop');if(pk)playClip(pk,()=>speak(lsNm(LS.t)+'!',lsAft));else speak(rnd(PRAISE)+' '+lsNm(LS.t)+'!',lsAft);return}
- LS.miss++;$('lsHint').classList.add('on');if(LS.miss>=2)$('lsHint').classList.add('glow');boing();b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');const lsRe=()=>{if(LS.busy)return;const keep=LS.t,cur=[...document.querySelectorAll('#lsSky .balloon')].map(x=>x.dataset.o);const fresh=shuffle(lsPool.filter(x=>!cur.includes(x)));const others=fresh.length>=3?fresh.slice(0,3):shuffle(lsPool).slice(0,3);
+ try{window.__hgTrack&&window.__hgTrack(LS.t,0,b.dataset.o)}catch(e){}LS.miss++;$('lsHint').classList.add('on');if(LS.miss>=2)$('lsHint').classList.add('glow');boing();b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');const lsRe=()=>{if(LS.busy)return;const keep=LS.t,cur=[...document.querySelectorAll('#lsSky .balloon')].map(x=>x.dataset.o);const fresh=shuffle(lsPool.filter(x=>!cur.includes(x)));const others=fresh.length>=3?fresh.slice(0,3):shuffle(lsPool).slice(0,3);
   lsBalloons(shuffle([keep,...others]));if(LS.miss>=2)$('lsHint')?.classList.add('glow')};
  if(LS.miss===1){LS.busy=true;const ty=LS.t;vilFly('ls',b,'히히!',()=>{LS.busy=false;if(LS.t!==ty)return;{const ck=vPick('cheerUp');if(ck)playClip(ck,()=>speak('다시 들어 봐! '+lsNm(LS.t)+'!',null,{rate:.8}));else speak('다시 들어 봐! '+lsNm(LS.t)+'!',null,{rate:.8})}lsRe()},{html:'이건 <b class="vfW">'+b.dataset.o+'</b>'+J(lsNm(b.dataset.o),'이었어','였어').slice(lsNm(b.dataset.o).length)+'!',say:'이건, '+J(lsNm(b.dataset.o),'이었어!','였어!')})}
  else{speak(lsNm(b.dataset.o)+'? 아니야! 다시 들어 봐! '+lsNm(LS.t)+'!',null,{rate:.8});setTimeout(lsRe,900)}});
@@ -6476,6 +6537,182 @@ hot?hot.ready(start):start(hot?.data??{});
       }, true);
     }
   }catch(e){}
+})();
+
+/* ==========================================================================
+   색 레고 글씨 + 우진이 한글 지도 (부모님 리포트)
+   ========================================================================== */
+(function(){
+  var CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  var JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+  var JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  function splitH(ch){
+    if(!ch) return null;
+    var c=ch.charCodeAt(0)-0xAC00;
+    if(c<0||c>11171) return null;
+    var b=c%28, v=((c-b)/28)%21, i=Math.floor(((c-b)/28)/21);
+    return [CHO[i], JUNG[v], JONG[b]];
+  }
+
+  /* 1) 색 레고 토글 (기본 켜짐) */
+  var legoOn = true;
+  try{ var sv=localStorage.getItem('hgLegoOn'); if(sv==='0') legoOn=false; }catch(e){}
+  function applyLego(){
+    document.body.classList.toggle('lego-on', legoOn);
+    var btn=document.getElementById('legoToggle');
+    if(btn) btn.textContent = legoOn ? '🧩 색 레고 글씨: 켜짐' : '🧩 색 레고 글씨: 꺼짐';
+  }
+  applyLego();
+  var lbtn=document.getElementById('legoToggle');
+  if(lbtn) lbtn.addEventListener('click', function(){
+    legoOn = !legoOn;
+    try{ localStorage.setItem('hgLegoOn', legoOn?'1':'0'); }catch(e){}
+    applyLego();
+  });
+
+  /* 글자 공장 안 레고 범례 + 결과 분해 배지 */
+  function ensureFacLego(){
+    try{
+      var fac=document.getElementById('fac');
+      if(!fac) return;
+      var top=fac.querySelector('.top');
+      if(top && !document.getElementById('facLegoLegend')){
+        var lg=document.createElement('div');
+        lg.id='facLegoLegend'; lg.className='legoLegend';
+        lg.innerHTML='<span class="lc">초성 파랑</span><span class="lv">모음 빨강</span><span class="lb">받침 초록</span>';
+        top.insertAdjacentElement('afterend', lg);
+      }
+      var fo=document.getElementById('fOut');
+      var eq=document.getElementById('facLegoEq');
+      if(fo && legoOn){
+        var txt=(fo.textContent||'').trim();
+        var sp=txt.length===1 ? splitH(txt) : null;
+        if(sp){
+          if(!eq){ eq=document.createElement('span'); eq.id='facLegoEq'; eq.className='legoEq'; fo.insertAdjacentElement('afterend', eq); }
+          eq.innerHTML='<b class="lc">'+sp[0]+'</b><i class="lp">+</i><b class="lv">'+sp[1]+'</b>'+(sp[2]?'<i class="lp">+</i><b class="lb">'+sp[2]+'</b>':'');
+          eq.style.display='inline-flex';
+        } else if(eq){ eq.style.display='none'; }
+      } else if(eq){ eq.style.display='none'; }
+    }catch(e){}
+  }
+  setInterval(ensureFacLego, 450);
+
+  /* 2) 자동 정오답 기록 (hgStat) */
+  function loadStat(){
+    try{ return JSON.parse(localStorage.getItem('hgStat')||'{}')||{}; }catch(e){ return {}; }
+  }
+  function saveStat(st){
+    try{ localStorage.setItem('hgStat', JSON.stringify(st)); }catch(e){}
+  }
+  window.__hgTrack=function(target, ok, picked){
+    try{
+      if(!target) return;
+      var sp=splitH(target);
+      var keys=sp ? [sp[0], sp[1], sp[2]].filter(Boolean) : [target];
+      var st=loadStat();
+      keys.forEach(function(k){
+        var r=st[k]=st[k]||{ok:0,miss:0,p:{}};
+        if(ok) r.ok++;
+        else { r.miss++; if(picked && picked!==target) r.p[picked]=(r.p[picked]||0)+1; }
+      });
+      if(!ok && picked && picked!==target){
+        var pk=target+'↔'+picked;
+        st.__pairs=st.__pairs||{};
+        st.__pairs[pk]=(st.__pairs[pk]||0)+1;
+      }
+      saveStat(st);
+    }catch(e){}
+  };
+
+  /* 3) 한글 지도 모달 */
+  var DEMO = {
+    'ㄱ':{ok:6,miss:0},'ㄴ':{ok:5,miss:0},'ㄷ':{ok:3,miss:1},'ㄹ':{ok:1,miss:3},'ㅁ':{ok:4,miss:0},
+    'ㅂ':{ok:2,miss:1},'ㅅ':{ok:5,miss:0},'ㅇ':{ok:6,miss:0},'ㅈ':{ok:2,miss:1},'ㅊ':{ok:1,miss:3},
+    'ㅋ':{ok:4,miss:0},'ㅌ':{ok:2,miss:1},'ㅍ':{ok:4,miss:0},'ㅎ':{ok:4,miss:0},
+    'ㅏ':{ok:6,miss:0},'ㅑ':{ok:4,miss:0},'ㅓ':{ok:2,miss:1},'ㅕ':{ok:1,miss:3},'ㅗ':{ok:5,miss:0},
+    'ㅛ':{ok:4,miss:0},'ㅜ':{ok:5,miss:0},'ㅠ':{ok:2,miss:1},'ㅡ':{ok:4,miss:0},'ㅣ':{ok:6,miss:0},
+    'ㅐ':{ok:1,miss:4},'ㅔ':{ok:1,miss:3},'ㄲ':{ok:2,miss:1},'ㄸ':{ok:1,miss:2},'ㅃ':{ok:2,miss:0},
+    '__pairs':{'ㅐ↔ㅔ':4,'달↔닭':3,'ㄹ↔ㄴ':2}
+  };
+  var demoMode=false;
+  var BASE_C=['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  var BASE_V=['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ'];
+  var MORE=['ㄲ','ㄸ','ㅃ','ㅆ','ㅉ','ㅐ','ㅔ','ㅘ','ㅝ','ㅚ','ㅟ','ㅢ'];
+  var BAT=['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅇ'];
+
+  function statusOf(r){
+    if(!r || (!r.ok && !r.miss)) return '';
+    if(r.miss>=2 && r.miss>=r.ok) return 'r';
+    if(r.ok>=3 && r.miss===0) return 'g';
+    return 'y';
+  }
+  function buildModal(){
+    var m=document.getElementById('hmModal');
+    if(m) return m;
+    m=document.createElement('div'); m.id='hmModal';
+    m.innerHTML='<div class="hmCard" role="dialog" aria-label="우리 아이 한글 지도">'+
+      '<div class="hmHead"><h2 id="hmTitle">🗺️ 우리 아이 한글 지도</h2><div class="hmActs"><button class="hmDemoBtn" id="hmDemo" type="button">예시 미리 보기</button><button class="hmClose" id="hmClose" type="button" aria-label="닫기">✕</button></div></div>'+
+      '<p class="hmSub" id="hmSub">게임을 하면 잘 아는 글자와 헷갈리는 글자가 자동으로 정리돼요.</p>'+
+      '<div class="hmStats" id="hmStats"></div>'+
+      '<div class="hmBox"><div class="hmBoxT"><span>한눈에 보는 한글 신호등</span><span class="hmLeg"><span><i class="dg"></i>알아요</span><span><i class="dy"></i>연습</span><span><i class="dr"></i>헷갈림</span><span><i class="dn"></i>아직 전</span></span></div><div id="hmGrids"></div></div>'+
+      '<div class="hmBox"><div class="hmBoxT"><span>자꾸 헷갈리는 짝</span></div><div id="hmPairs"></div></div>'+
+      '<button class="hmCta" id="hmPractice" type="button">소리 찾기로 연습하러 가기 →</button>'+
+      '</div>';
+    document.body.appendChild(m);
+    m.addEventListener('click', function(e){ if(e.target===m) m.classList.remove('on'); });
+    document.getElementById('hmClose').addEventListener('click', function(){ m.classList.remove('on'); });
+    document.getElementById('hmDemo').addEventListener('click', function(){ demoMode=!demoMode; renderModal(); });
+    document.getElementById('hmPractice').addEventListener('click', function(){
+      m.classList.remove('on');
+      var wl=document.getElementById('wListen'); if(wl) wl.click();
+    });
+    return m;
+  }
+  function renderModal(){
+    var m=buildModal();
+    var real=loadStat();
+    var hasReal=Object.keys(real).some(function(k){return k!=='__pairs';});
+    var st=demoMode ? DEMO : real;
+    var db=document.getElementById('hmDemo');
+    if(db){ db.classList.toggle('on', demoMode); db.textContent=demoMode?'내 기록 보기':'예시 미리 보기'; }
+    var sub=document.getElementById('hmSub');
+    if(sub) sub.textContent = demoMode
+      ? '※ 예시 데이터를 미리 보여 드리고 있어요. 실제로 플레이하면 자동으로 바뀌어요.'
+      : (hasReal ? '최근 플레이 기록으로 자동 정리한 신호등이에요.' : '아직 기록이 없어요! 게임을 하거나 위 [예시 미리 보기]를 눌러 보세요.');
+    var cg=0,cy=0,cr=0;
+    function gridHtml(label, arr){
+      var h='<div class="hmGrp">'+label+'</div><div class="hmGrid">';
+      arr.forEach(function(ch){
+        var cls=statusOf(st[ch]);
+        if(cls==='g') cg++; else if(cls==='y') cy++; else if(cls==='r') cr++;
+        h+='<div class="hmCell '+cls+'">'+ch+'</div>';
+      });
+      return h+'</div>';
+    }
+    var gh=gridHtml('기본 자음 (14)', BASE_C)+gridHtml('기본 모음 (10)', BASE_V)+gridHtml('쌍자음 · 겹모음', MORE)+gridHtml('대표 받침 (7)', BAT);
+    document.getElementById('hmGrids').innerHTML=gh;
+    document.getElementById('hmStats').innerHTML=
+      '<div class="hmStat g"><span>잘 알아요</span><b>'+cg+'개</b></div>'+
+      '<div class="hmStat y"><span>연습 중</span><b>'+cy+'개</b></div>'+
+      '<div class="hmStat r"><span>헷갈려요</span><b>'+cr+'개</b></div>';
+    var pairs=st.__pairs||{};
+    var plist=Object.keys(pairs).sort(function(a,b){return pairs[b]-pairs[a];}).slice(0,4);
+    var pEl=document.getElementById('hmPairs');
+    if(plist.length){
+      pEl.innerHTML='<div class="hmPairs">'+plist.map(function(k){
+        var pp=k.split('↔');
+        return '<div class="hmPair"><b>'+pp[0]+' vs '+(pp[1]||'')+'</b><small>'+pairs[k]+'번 헷갈렸어요</small></div>';
+      }).join('')+'</div>';
+    } else {
+      pEl.innerHTML='<div class="hmEmpty">아직 헷갈린 짝이 없어요!</div>';
+    }
+    m.classList.add('on');
+  }
+  var obtn=document.getElementById('hmOpen');
+  if(obtn) obtn.addEventListener('click', function(){
+    var d=document.querySelector('#home details.parent'); if(d) d.open=false;
+    demoMode=false; renderModal();
+  });
 })();
 </script>
 </body>
