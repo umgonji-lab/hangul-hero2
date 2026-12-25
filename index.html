@@ -6406,10 +6406,10 @@ window.__vSay=vSay;
 // ===== 공통: 겹받침 이름, 단계 열림, 단계 칩 =====
 Object.entries(COMP).forEach(([k,[a,b]])=>{NAME[k]=NAME[a]+' '+NAME[b]});
 const STG={1:{n:'②',t:'자음',c:'#E63946'},4:{n:'③',t:'각',c:'#1D7FE0'},2:{n:'④',t:'까',c:'#F08A24'},3:{n:'⑤',t:'개',c:'#2BB673'},6:{n:'⑥',t:'닭',c:'#8E5BD9'}};
-STG[7]={n:'①',t:'모음',c:'#F5A524'};STG[8]={n:'②',t:'자음',c:'#FF7A59'};
-const LSL={7:['①','ㅏ'],8:['②','ㄱ'],1:['③','가'],4:['④','각'],2:['⑤','까'],3:['⑥','개']},lsL=k=>({n:(LSL[k]||[STG[k].n])[0],t:(LSL[k]||[0,STG[k].t])[1],c:STG[k].c});
-const LS_V=[...'ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ'],LS_C=[...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'];
-const stOpen=k=>{if(k===7||k===8)return true;if(P.allOpen)return true;if(k===1)return true;if(k<=4)return TOPEN(k-1);if(k===6)return TOPEN(3)&&TMADE(3)>=TALL(3);return false};
+STG[7]={n:'①',t:'모음',c:'#F5A524'};STG[9]={n:'②',t:'ㅑ모음',c:'#F27D42'};STG[8]={n:'③',t:'자음',c:'#FF7A59'};
+const LSL={7:['①','ㅏ'],9:['②','ㅑ'],8:['③','ㄱ'],1:['④','가'],4:['⑤','각'],2:['⑥','까'],3:['⑦','개']},lsL=k=>({n:(LSL[k]||[STG[k].n])[0],t:(LSL[k]||[0,STG[k].t])[1],c:STG[k].c});
+const LS_V=[...'ㅏㅓㅗㅜㅡㅣ'],LS_V2=[...'ㅑㅕㅛㅠ'],LS_C=[...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'];
+const stOpen=k=>{if(k===7||k===8||k===9)return true;if(P.allOpen)return true;if(k===1)return true;if(k<=4)return TOPEN(k-1);if(k===6)return TOPEN(3)&&TMADE(3)>=TALL(3);return false};
 const stLockMsg=k=>k===6?'각 창문을 다 밝히면 열려!':(['','','까','개','각'][k]||'')+' 마을이 열리면 같이 열려!';
 const stChips=(el,ks,cur,pick,fn)=>{el.innerHTML=ks.map(k=>{const o=stOpen(k),g=fn?fn(k):STG[k];return `<button class="stChip${k===cur?' on':''}${o?'':' lock'}" data-k="${k}" style="--sc:${g.c}"><i>${g.n}</i>${(g.t==='각'||g.t==='닭')?`<span class="batChar" data-ch="${g.t}">${g.t}</span>`:g.t}${o?'':' 🔒'}</button>`}).join('');
  el.onclick=e=>{const b=e.target.closest('.stChip');if(!b)return;const k=+b.dataset.k;if(!stOpen(k)){boing();speak(stLockMsg(k));return}tone([523,659]);pick(k)}};
@@ -6457,7 +6457,7 @@ const lsPoolFor=(st,c,v,b)=>{const B=['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ',
  return [...BTS.filter(x=>x!==b).map(x=>sylB(c,v,x)),syl(c,v)]};
 const lsMade=st=>{try{return uniq(TH(st-1).flatMap(m=>P.made[m.c]||[])).filter(lsNat)}catch(e){return []}};
 const lsNm=x=>LS.st>=7?nm(x):x;
-const lsGenJ=st=>{const A=st===7?LS_V:LS_C,LK=st===7?LOOKV:LOOKC;let t;for(let i=0;i<20;i++){t=rnd(A);if(t!==LS.last)break}LS.last=t;const look=LK[t];const rest=shuffle(A.filter(x=>x!==t&&x!==look));return {t,pool:look&&A.includes(look)?[look,...rest]:rest}};
+const lsGenJ=st=>{const A=st===7?LS_V:(st===9?LS_V2:LS_C),LK=(st===7||st===9)?LOOKV:LOOKC;let t;for(let i=0;i<20;i++){t=rnd(A);if(t!==LS.last)break}LS.last=t;const look=LK[t];const rest=shuffle(A.filter(x=>x!==t&&x!==look));return {t,pool:look&&A.includes(look)?[look,...rest]:rest}};
 const lsGen=st=>{if(st>=7)return lsGenJ(st);const B=['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'],V1=['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ'];
  let made=P.allOpen?[]:lsMade(st);if(!P.allOpen&&st===1&&made.length<8)made=uniq([...made,...['ㄱ','ㄴ','ㄷ'].flatMap(c=>['ㅏ','ㅗ','ㅜ','ㅣ'].map(v=>syl(c,v)))]);if(!P.allOpen&&st>1&&made.length<4)made=[];let t;
  for(let tries=0;tries<20;tries++){
@@ -6471,7 +6471,7 @@ const lsGen=st=>{if(st>=7)return lsGenJ(st);const B=['ㄱ','ㄴ','ㄷ','ㄹ','�
  if(made.length>=4)pool=[...made.filter(x=>x!==t&&x[0]!==t),...pool];
  pool=uniq(pool.filter(x=>x!==t&&lsNat(x)));return {t,pool:made.length>=4?[...shuffle(pool.slice(0,made.length-1)).slice(0,2),...shuffle(pool.slice(made.length-1))]:shuffle(pool)}};
 let lsPool=[];
-window.__LS=LS;const lsDraw=()=>{roadDraw('ls',LS.n,LS_N,LS.n>=LS_N);$('lsSub').textContent=lsL(LS.st).n+' '+lsL(LS.st).t+' · '+LS.n+'/'+LS_N;stChips($('lsChips'),[7,8,1,4,2,3],LS.st,k=>{LS.st=k;P.lsSt=k;save();lsStart()},lsL)};
+window.__LS=LS;const lsDraw=()=>{roadDraw('ls',LS.n,LS_N,LS.n>=LS_N);$('lsSub').textContent=lsL(LS.st).n+' '+lsL(LS.st).t+' · '+LS.n+'/'+LS_N;stChips($('lsChips'),[7,9,8,1,4,2,3],LS.st,k=>{LS.st=k;P.lsSt=k;save();lsStart()},lsL)};
 const lsBalloons=(opts)=>{const cols=['#FF5A4E','#1D7FE0','#2BB673','#F5B700','#8E5BD9','#FF8FA3'];const off=Math.floor(Math.random()*6);
  $('lsSky').innerHTML=opts.map((o,i)=>`<button class="balloon" data-o="${o}" style="--bc:${cols[(i+off)%6]};--d:${(i*0.37).toFixed(2)}s">${o}<i></i></button>`).join('')};
 let lsSeq=0;const lsAsk=(ask)=>{const t=LS.t;if(!t)return;const sq=++lsSeq;const w=lsNm(t);speak(w+'!',()=>setTimeout(()=>{if(sq===lsSeq&&LS.t===t&&!LS.busy)speak(ask?J(w,'을','를')+' 찾아 봐!':w+'!',null,{rate:.7})},420),{rate:.7})};
@@ -6489,12 +6489,12 @@ $('lsSky').addEventListener('click',e=>{const b=e.target.closest('.balloon');if(
  if(LS.miss===1){LS.busy=true;const ty=LS.t;vilFly('ls',b,'히히!',()=>{LS.busy=false;if(LS.t!==ty)return;{const ck=vPick('cheerUp');if(ck)playClip(ck,()=>speak('다시 들어 봐! '+lsNm(LS.t)+'!',null,{rate:.8}));else speak('다시 들어 봐! '+lsNm(LS.t)+'!',null,{rate:.8})}lsRe()},{html:'이건 <b class="vfW">'+b.dataset.o+'</b>'+J(lsNm(b.dataset.o),'이었어','였어').slice(lsNm(b.dataset.o).length)+'!',say:'이건, '+J(lsNm(b.dataset.o),'이었어!','였어!')})}
  else{speak(lsNm(b.dataset.o)+'? 아니야! 다시 들어 봐! '+lsNm(LS.t)+'!',null,{rate:.8});setTimeout(lsRe,900)}});
 $('lsSpk').addEventListener('click',()=>{tone([659]);lsAsk()});
-const lsHintOf=t=>{if(LS.st===7)return {txt:nm(t)+' 소리!',say:nm(t)+'! 입을 크게 벌리고 '+nm(t)+' 해 봐!'};if(LS.st===8){const sy=syl(t,'ㅏ');return {txt:t+' + ㅏ = '+sy,say:nm(t)+' 더하기 아는 '+sy+'! '+J(nm(t),'을','를')+' 찾아 봐!'}}
+const lsHintOf=t=>{if(LS.st===7||LS.st===9)return {txt:nm(t)+' 소리!',say:nm(t)+'! 입을 크게 벌리고 '+nm(t)+' 해 봐!'};if(LS.st===8){const sy=syl(t,'ㅏ');return {txt:t+' + ㅏ = '+sy,say:nm(t)+' 더하기 아는 '+sy+'! '+J(nm(t),'을','를')+' 찾아 봐!'}}
  const [c,v,b]=trSplit(t);if(b){const base=syl(c,v);return {txt:'',say:nm(c)+' 더하기 '+J(nm(v),'은','는')+' '+base+'! '+base+' 더하기 '+J(nm(b),'이','가')+' '+J(t,'이야!','야!')}}return {txt:c+' + '+v,say:nm(c)+' 더하기 '+J(nm(v),'이','가')+' '+J(t,'이야!','야!')}};
 $('lsHint').addEventListener('click',e=>{e.stopPropagation();$('lsHint').classList.remove('glow');if(!LS.t)return;const h=lsHintOf(LS.t);tone([784,988]);const hb=$('lsHint');hb.classList.remove('talk');void hb.offsetWidth;hb.classList.add('talk');speak(h.say,()=>{},{rate:.8})});
-const lsTot=k=>{if(k===7)return LS_V;if(k===8)return LS_C;try{return uniq(TH(k-1).flatMap(m=>m.wins||[])).filter(lsNat)}catch(e){return []}};
-const lsChoose=()=>{cardIntroStop('ls');LS.busy=true;LS.n=0;$('listen').classList.add('choosing');const ic={7:'ㅏ',8:'ㄱ',1:'가',2:'까',3:'개',4:'각'};
- $('lsSky').innerHTML=[7,8,1,4,2,3].map((k,gi)=>{const o=stOpen(k),tot=lsTot(k),dn=((P.lsDone||{})[k]||[]).filter(x=>tot.includes(x)).length,T=Math.max(tot.length,1);
+const lsTot=k=>{if(k===7)return LS_V;if(k===9)return LS_V2;if(k===8)return LS_C;try{return uniq(TH(k-1).flatMap(m=>m.wins||[])).filter(lsNat)}catch(e){return []}};
+const lsChoose=()=>{cardIntroStop('ls');LS.busy=true;LS.n=0;$('listen').classList.add('choosing');const ic={7:'ㅏ',9:'ㅑ',8:'ㄱ',1:'가',2:'까',3:'개',4:'각'};
+ $('lsSky').innerHTML=[7,9,8,1,4,2,3].map((k,gi)=>{const o=stOpen(k),tot=lsTot(k),dn=((P.lsDone||{})[k]||[]).filter(x=>tot.includes(x)).length,T=Math.max(tot.length,1);
   const pc=Math.round(dn/T*100),full=tot.length&&dn>=tot.length;
   return `<button class="trChoice lsChoice${o?'':' lock'}${full?' full':''}" data-k="${k}" style="--sc:${o?STG[k].c:'#B8B8C8'};--d:${gi*.4}s"><span class="lbBall"><span class="lbFill" style="height:${pc}%"></span><span class="lbShine"></span><span class="lbTxt">${ic[k]==='각'?'<span class="batChar" data-ch="각">각</span>':ic[k]}</span>${o?'':'<span class="lbLock">🔒</span>'}${full?'<span class="lbStar">⭐</span>':''}</span>${(P.lsRnd||{})[k]?`<span class="lbMedal">${P.lsRnd[k]>3?`🏅<b>×${P.lsRnd[k]}</b>`:'🏅'.repeat(P.lsRnd[k])}</span>`:''}<span class="lbKnot"></span><span class="lbStr"></span><span class="lbTag"><b><i>${lsL(k).n}</i></b><span class="tcN">${(P.lsRnd||{})[k]?`<em class="lbLap">${P.lsRnd[k]+1}바퀴</em>`:''}${dn}/${tot.length}</span></span></button>`}).join('');
  {let lf=0,lt=0;[7,8,1,4,2,3].forEach(k=>{const tot=lsTot(k);lt+=tot.length;lf+=(P.lsRnd||{})[k]?tot.length:((P.lsDone||{})[k]||[]).filter(x=>tot.includes(x)).length});$('lsSub').textContent='소리 '+lf+'/'+lt}};
