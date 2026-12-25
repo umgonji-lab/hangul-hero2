@@ -9901,7 +9901,17 @@ hot?hot.ready(start):start(hot?.data??{});
             });
             var eq=document.createElement('span');eq.className='bkChipOp';eq.textContent='=';eq.style.animationDelay=(parts.length*70-35)+'ms';ex.appendChild(eq);
             var res=document.createElement('span');res.className='bkChip result';res.textContent=c;res.style.animationDelay=(parts.length*70)+'ms';ex.appendChild(res);
-            say(parts.join(' 더하기 ')+'는 '+c, 0.65);
+            var CHO_N=['기역','쌍기역','니은','디귿','쌍디귿','리을','미음','비읍','쌍비읍','시옷','쌍시옷','이응','지읒','쌍지읒','치읓','키읔','티읕','피읖','히읗'];
+            var JUNG_N=['아','애','야','얘','어','에','여','예','오','와','왜','외','요','우','워','웨','위','유','으','의','이'];
+            var JONG_N=['','기역','쌍기역','기역시옷','니은','니은지읒','니은히읗','디귿','리을','리을기역','리을미음','리을비읍','리을시옷','리을티읕','리을피읖','리을히읗','미음','비읍','비읍시옷','시옷','쌍시옷','이응','지읒','치읓','키읔','티읕','피읖','히읗'];
+            var names=[CHO_N[Math.floor(n/588)],JUNG_N[Math.floor(n%588/28)]];
+            if(JONG[n%28]) names.push(JONG_N[n%28]);
+            function hasBat(w){var ch=w.charCodeAt(w.length-1)-0xAC00;return ch>=0&&ch<11172&&(ch%28)!==0;}
+            var joined=names.map(function(nm,ni){
+              if(ni===names.length-1) return nm+(hasBat(nm)?'이':'가');
+              return nm+(hasBat(nm)?'이랑':'랑');
+            }).join(' ');
+            say(c+'! '+joined+' 만나면 '+c+'!', 0.65);
           };
           row.appendChild(t);
         });
