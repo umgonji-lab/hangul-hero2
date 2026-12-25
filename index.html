@@ -6113,6 +6113,31 @@ body.scr-book #book:not(.choosing) .natMain{
   box-shadow:0 1px 2px rgba(90,56,28,.12), inset 0 1px 0 rgba(255,255,255,.55)!important;
   backdrop-filter:blur(2px)!important;
 }
+
+/* ── 책꽂이 최종 보정: 실제 픽셀 배경색(#FBEEDE->#FDECDE) 완전 통일(양옆 경계 0%) + 위 줄 이름표 선반 정중앙 ── */
+body.scr-book:has(#book.choosing),
+body.scr-book #book.choosing{
+  background:linear-gradient(180deg, #FBEEDE 0%, #FEEEDF 45%, #FDECDE 100%)!important;
+}
+.bkShelfWrap{
+  background-color:transparent!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+@media (max-width:560px){
+  .bkShelfWrap{
+    width:min(100vw, calc(100svh * 900 / 1419))!important;
+    max-height:100svh!important;
+    -webkit-mask-image:none!important;
+    mask-image:none!important;
+  }
+}
+/* 위 줄 5권(첫 5개 .bkSpot) 이름표만 선반 앞면 정중앙으로 내림 */
+.bkShelfWrap .bkSpot:nth-of-type(-n+5) .bkSpotPill{
+  bottom:-17.5%!important;
+}
 </style>
 </head>
 <body>
