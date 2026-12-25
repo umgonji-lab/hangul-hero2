@@ -4332,13 +4332,13 @@ body.lego-on #fac .legoLegend{display:flex!important;}
 
 /* ==========================================================================
    반대말 짝꿍 — 100% 네이티브 <section class="screen" id="opp">
-   (#listen · #train과 동일한 .top / #homeBtn / .wrTopR / .road / .spk 규격)
+   (#listen · #train과 동일한 부드러운 베이지 테두리(#E6D8C5) · 영웅/악당 게이지)
    ========================================================================== */
 #opp.screen{
   display:none;
   flex-direction:column;
   align-items:stretch;
-  gap:clamp(8px,1.6dvh,14px);
+  gap:clamp(8px,1.5dvh,14px);
   padding:clamp(10px,2dvh,16px) clamp(12px,3.2vw,24px) clamp(16px,3dvh,26px);
   min-height:100dvh;
   background:linear-gradient(180deg,#E6FAF0 0%,#FFF8EC 55%,#FFF1DC 100%);
@@ -4352,9 +4352,70 @@ body.scr-opp #opp > .top{
   display:flex;
   align-items:center;
   justify-content:center;
-  min-height:48px;
-  padding:0 118px 0 54px;
+  min-height:46px;
+  padding:0 96px 0 96px;
 }
+#opp .vback{
+  position:absolute;
+  left:64px;
+  top:50%;
+  transform:translateY(-50%);
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-family:inherit;
+  font-size:13.5px;
+  padding:6px 11px 6px 7px;
+  border-radius:999px;
+  border:1.5px solid #E6D8C5;
+  background:#FFFDF8;
+  color:#21325E;
+  box-shadow:0 2px 6px rgba(33,50,94,.06);
+  cursor:pointer;
+}
+@media (max-width:460px){
+  #opp .vback span{display:none;}
+  #opp .vback{padding:6px;width:36px;height:36px;justify-content:center;left:60px;}
+  body.scr-opp #opp > .top{padding:0 88px 0 88px;}
+}
+#opp .vback svg{width:16px;height:16px;}
+#opp.choosing #oppBack,
+#opp.choosing .tRoad,
+#opp.choosing .oppMain{display:none!important;}
+#opp:not(.choosing) .oppPick{display:none!important;}
+#opp .oppPick{
+  flex:1;
+  width:min(680px,100%);
+  margin:0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  align-content:center;
+  gap:clamp(14px,3.2vw,28px);
+}
+#opp .oppChoice{
+  font-family:inherit;
+  flex:1 1 200px;
+  max-width:270px;
+  min-height:clamp(170px,24dvh,220px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:22px 18px;
+  background:#FFFDF8;
+  border:1.5px solid #E6D8C5;
+  border-radius:28px;
+  box-shadow:0 8px 22px rgba(33,50,94,.08);
+  color:#21325E;
+  cursor:pointer;
+}
+#opp .oppChoice:active{transform:translateY(2px);box-shadow:0 3px 10px rgba(33,50,94,.08);}
+#opp .oppChoice .ocI{font-size:clamp(50px,10dvh,70px);line-height:1.1;}
+#opp .oppChoice b{font-size:clamp(22px,4.8vw,27px);font-weight:400;}
+#opp .oppChoice small{font-size:14.5px;color:#7C6F5E;}
 body.scr-opp #opp > .top h1{
   margin:0;
   font-size:clamp(22px,5vw,28px);
@@ -4374,13 +4435,59 @@ body.scr-opp #opp > .top .wrTopR{
 }
 body.scr-opp #opp > .top .badge{
   background:#FFFDF8;
-  border:2.5px solid #E6D8C5;
+  border:1.5px solid #E6D8C5;
   color:#7C6F5E;
-  padding:4px 10px;
+  padding:4px 11px;
   border-radius:999px;
   font-size:clamp(12px,2.8vw,14px);
   white-space:nowrap;
-  box-shadow:0 2px 0 rgba(33,50,94,.08);
+  box-shadow:0 2px 6px rgba(33,50,94,.06);
+}
+/* 기존 화면(.tRoad)과 동일한 영웅 ↔ 악당 진행 바 */
+body.scr-opp #opp .tRoad{
+  --w:clamp(42px,7.8dvh,64px);
+  align-self:stretch!important;
+  width:auto!important;
+  max-width:720px!important;
+  margin:0 auto!important;
+  height:calc(var(--w) + 32px)!important;
+  padding:4px 4px 8px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  overflow:visible;
+  position:relative;
+}
+body.scr-opp #opp .tRoad .gauge{
+  left:10px!important;
+  right:10px!important;
+  bottom:8px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:#EFE6D8!important;
+  padding:3px!important;
+  gap:3px!important;
+  box-shadow:inset 0 1px 2px rgba(33,50,94,.07)!important;
+}
+body.scr-opp #opp .tRoad .gauge i{
+  height:11px!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.92)!important;
+  border:1.5px solid #D9C8AF!important;
+  box-sizing:border-box!important;
+}
+body.scr-opp #opp .tRoad .gauge i.on{
+  background:linear-gradient(180deg,#FF9B5A 0%,#FF7A3D 100%)!important;
+  border-color:#E0662A!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35)!important;
+}
+body.scr-opp #opp .tRoad .runner,
+body.scr-opp #opp .tRoad .goal{
+  bottom:24px!important;
+}
+body.scr-opp #opp .tRoad .runner svg,
+body.scr-opp #opp .tRoad .goal svg{
+  filter:drop-shadow(0 3px 4px rgba(33,50,94,.16));
 }
 #opp .oppModeRow{
   display:flex;
@@ -4389,18 +4496,20 @@ body.scr-opp #opp > .top .badge{
 }
 #opp .oppTab{
   font-family:inherit;
-  font-size:clamp(15px,3.6vw,18px);
+  font-size:clamp(15px,3.6vw,17px);
   padding:7px 18px;
   border-radius:999px;
-  border:2.5px solid #21325E;
+  border:1.5px solid #E6D8C5;
   background:#FFFDF8;
-  color:#21325E;
-  box-shadow:0 3px 0 rgba(33,50,94,.18);
+  color:#7C6F5E;
+  box-shadow:0 3px 0 rgba(33,50,94,.07);
   cursor:pointer;
 }
 #opp .oppTab.on{
   background:#FFE169;
-  box-shadow:0 3px 0 #21325E;
+  border-color:#F0BC49;
+  color:#21325E;
+  box-shadow:0 3px 0 rgba(180,120,20,.2);
 }
 #opp .oppMain{
   flex:1;
@@ -4414,30 +4523,34 @@ body.scr-opp #opp > .top .badge{
 }
 #opp .oppAsk{
   width:100%;
-  background:#FFFDF8;
-  border:3px solid #21325E;
-  border-radius:26px;
-  box-shadow:0 5px 0 rgba(33,50,94,.14);
-  padding:clamp(14px,2.6dvh,22px) clamp(12px,3vw,20px);
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  padding:2px 0;
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:10px;
+  gap:clamp(14px,2.8dvh,22px);
   text-align:center;
 }
 #opp .oppAskLine{
-  display:flex;
+  display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:10px;
-  font-size:clamp(19px,4.5vw,24px);
+  font-size:clamp(18px,4.2vw,21px);
   color:#21325E;
+  background:#FFFDF8;
+  border:1.5px solid #E6D8C5;
+  border-radius:999px;
+  padding:5px 18px 5px 6px;
+  box-shadow:0 4px 12px rgba(33,50,94,.06);
 }
 #opp .oppAskLine .spk{
   width:44px!important;height:44px!important;min-width:0!important;min-height:0!important;
   aspect-ratio:1/1!important;border-radius:50%!important;
-  border:2.5px solid #21325E;background:#FFE169;
-  box-shadow:0 3px 0 #21325E;
+  border:2px solid #F0C26B!important;background:#FFE9B8!important;
+  box-shadow:0 3px 0 #DFB054!important;
   display:grid;place-items:center;cursor:pointer;padding:0!important;flex:none;
 }
 #opp .oppAskLine .spk svg{width:22px!important;height:22px!important;display:block;}
@@ -4451,18 +4564,18 @@ body.scr-opp #opp > .top .badge{
 #opp .oppTile{
   flex:1;
   max-width:210px;
-  background:#FFF5D1;
-  border:3px solid #21325E;
+  background:#FFF6DF;
+  border:1.5px solid #F0C26B;
   border-radius:22px;
   padding:clamp(10px,2dvh,16px) 10px;
   text-align:center;
-  box-shadow:0 4px 0 #21325E;
+  box-shadow:0 4px 12px rgba(180,120,20,.10);
 }
-#opp .oppTile .oe{display:block;font-size:clamp(38px,10vw,56px);line-height:1.12;}
-#opp .oppTile b{display:block;font-size:clamp(24px,5.6vw,32px);font-weight:400;margin-top:2px;}
-#opp .oppTile.blank{background:#F5EFE4;border-style:dashed;border-color:#B5A48C;box-shadow:none;color:#7C6F5E;}
-#opp .oppTile.filled{background:#E4F7ED;border-style:solid;border-color:#1E9E5C;box-shadow:0 4px 0 #1E9E5C;color:#21325E;}
-#opp .oppArrow{font-size:clamp(24px,6vw,34px);color:#1E9E5C;flex:none;}
+#opp .oppTile .oe{display:block;font-size:clamp(38px,10vw,54px);line-height:1.12;}
+#opp .oppTile b{display:block;font-size:clamp(24px,5.6vw,30px);font-weight:400;margin-top:4px;color:#21325E;}
+#opp .oppTile.blank{background:#F8F2E8;border:2px dashed #D3C4B0;box-shadow:none;color:#8A7B6A;}
+#opp .oppTile.filled{background:#E6F7EE;border:2px solid #5CC48C;box-shadow:0 4px 10px rgba(30,158,92,.14);color:#21325E;}
+#opp .oppArrow{font-size:clamp(22px,5.5vw,30px);color:#5CC48C;flex:none;}
 #opp .oppOpts{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -4471,19 +4584,19 @@ body.scr-opp #opp > .top .badge{
 }
 #opp .oppOptBtn{
   font-family:inherit;
-  border:3px solid #21325E;
-  background:#FFFFFF;
+  border:1.5px solid #E6D8C5;
+  background:#FFFDF8;
   border-radius:22px;
   padding:clamp(12px,2.2dvh,18px) 6px;
-  box-shadow:0 5px 0 #21325E;
+  box-shadow:0 5px 0 rgba(33,50,94,.08), 0 8px 16px rgba(33,50,94,.05);
   cursor:pointer;
   color:#21325E;
 }
-#opp .oppOptBtn:active{transform:translateY(2px);box-shadow:0 3px 0 #21325E;}
-#opp .oppOptBtn .oe{display:block;font-size:clamp(32px,8.2vw,48px);line-height:1.15;}
-#opp .oppOptBtn .ot{display:block;font-size:clamp(19px,4.5vw,25px);margin-top:4px;}
-#opp .oppOptBtn.ok{background:#E4F7ED;border-color:#1E9E5C;box-shadow:0 5px 0 #1E9E5C;}
-#opp .oppOptBtn.no{background:#FDECEE;border-color:#E63946;box-shadow:0 5px 0 #E63946;}
+#opp .oppOptBtn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(33,50,94,.08);}
+#opp .oppOptBtn .oe{display:block;font-size:clamp(32px,8.2vw,46px);line-height:1.15;}
+#opp .oppOptBtn .ot{display:block;font-size:clamp(18px,4.4vw,24px);margin-top:4px;}
+#opp .oppOptBtn.ok{background:#E6F7EE;border-color:#5CC48C;box-shadow:0 4px 0 rgba(30,158,92,.25);}
+#opp .oppOptBtn.no{background:#FDECEE;border-color:#E58A93;box-shadow:0 4px 0 rgba(230,57,70,.2);}
 #opp .oppMatchGrid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -4494,34 +4607,29 @@ body.scr-opp #opp > .top .badge{
 #opp .oppMatchCol{display:flex;flex-direction:column;gap:10px;}
 #opp .oppMatchBtn{
   font-family:inherit;
-  border:3px solid #21325E;
-  background:#FFFFFF;
+  border:1.5px solid #E6D8C5;
+  background:#FFFDF8;
   border-radius:20px;
   padding:12px 10px;
   display:flex;align-items:center;justify-content:center;gap:8px;
-  font-size:clamp(20px,4.8vw,25px);
+  font-size:clamp(19px,4.6vw,24px);
   color:#21325E;
-  box-shadow:0 4px 0 #21325E;
+  box-shadow:0 4px 0 rgba(33,50,94,.08);
   cursor:pointer;
   min-height:60px;
 }
 #opp .oppMatchBtn .me{font-size:clamp(26px,6.5vw,34px);line-height:1;}
-#opp .oppMatchBtn.sel{background:#FFF3C4;border-color:#E5A600;box-shadow:0 4px 0 #C48800;}
-#opp .oppMatchBtn.done{background:#E4F7ED;border-color:#1E9E5C;color:#1E9E5C;opacity:.75;pointer-events:none;box-shadow:none;}
-#opp .oppMatchBtn.bad{background:#FDECEE;border-color:#E63946;}
+#opp .oppMatchBtn.sel{background:#FFF3C4;border-color:#F0BC49;box-shadow:0 4px 0 rgba(180,120,20,.22);}
+#opp .oppMatchBtn.done{background:#E6F7EE;border-color:#5CC48C;color:#1E9E5C;opacity:.8;pointer-events:none;box-shadow:none;}
+#opp .oppMatchBtn.bad{background:#FDECEE;border-color:#E58A93;}
 #opp .oppSay{font-size:clamp(18px,4.2vw,22px);min-height:28px;color:#1E9E5C;text-align:center;}
 #opp .oppSay.bad{color:#E63946;}
 #opp .oppTip{font-size:15px;color:#7C6F5E;text-align:center;min-height:20px;}
 #opp .oppDoneBtn{
   font-family:inherit;font-size:20px;padding:12px 26px;
-  border-radius:999px;border:3px solid #21325E;
-  background:#FFE169;color:#21325E;box-shadow:0 4px 0 #21325E;cursor:pointer;margin-top:8px;
+  border-radius:999px;border:2px solid #F0BC49;
+  background:#FFE169;color:#21325E;box-shadow:0 4px 0 rgba(180,120,20,.22);cursor:pointer;margin-top:8px;
 }
-body.scr-opp #opp > .top .buddy{
-  width:30px!important;height:30px!important;min-width:0!important;min-height:0!important;
-  padding:0!important;flex:none!important;display:block!important;
-}
-body.scr-opp #opp > .top .buddy svg{width:30px!important;height:30px!important;display:block;}
 
 /* 나머지 3개 임시 오버레이 (문장 출동 · 쌍둥이 찾기 · 영웅 동화책) */
 #e4Overlay{position:fixed;inset:0;z-index:9980;display:none;flex-direction:column;background:#FFF8EC;color:#21325E;font-family:'Jua','Noto Sans KR',sans-serif;overflow-y:auto;}
@@ -7256,15 +7364,18 @@ hot?hot.ready(start):start(hot?.data??{});
     var s = document.getElementById('opp');
     if(s) return s;
     s = document.createElement('section');
-    s.className = 'screen';
+    s.className = 'screen choosing';
     s.id = 'opp';
     s.innerHTML =
-      '<div class="top"><h1>반대말 짝꿍</h1>'+
-      '<div class="wrTopR"><button class="buddy" id="oppBuddy" aria-label="내 영웅"></button><span class="badge" id="oppSub">짝꿍 0/14</span></div></div>'+
-      '<div class="road tRoad"><div class="gauge" id="oppGauge"></div></div>'+
-      '<div class="oppModeRow">'+
-        '<button class="oppTab on" id="oppMQuiz" type="button">짝꿍 퀴즈</button>'+
-        '<button class="oppTab" id="oppMMatch" type="button">짝 맞추기</button>'+
+      '<div class="top">'+
+        '<button class="vback" id="oppBack" type="button" aria-label="고르기로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="#21325E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>고르기</span></button>'+
+        '<h1>반대말 짝꿍</h1>'+
+        '<div class="wrTopR"><span class="badge" id="oppSub">짝꿍 0/8</span></div>'+
+      '</div>'+
+      '<div class="road tRoad"><div class="gauge" id="oppGauge"></div><div class="runner still" id="oppRunner"></div><div class="goal" id="oppGoal"></div></div>'+
+      '<div class="oppPick" id="oppPick">'+
+        '<button class="oppChoice" id="oppPickQuiz" type="button"><span class="ocI">🎯</span><b>짝꿍 퀴즈</b><small>반대말 고르기 · 8문제</small></button>'+
+        '<button class="oppChoice" id="oppPickMatch" type="button"><span class="ocI">🔗</span><b>짝 맞추기</b><small>4쌍 이어 주기</small></button>'+
       '</div>'+
       '<div class="oppMain" id="oppMain"></div>';
     var anchor = document.getElementById('train') || document.getElementById('home');
@@ -7277,39 +7388,90 @@ hot?hot.ready(start):start(hot?.data??{});
     var wn = w.querySelector('.wn'); if(wn) wn.textContent = pct>=100?'완료!':(pct>0?pct+'%':'');
     w.classList.toggle('done', pct>=100);
   }
-  function syncOppBuddy(){
-    var ob = document.getElementById('oppBuddy');
-    var src = document.querySelector('#listen .buddy, #train .buddy, #write .buddy');
-    if(ob && src && src.innerHTML) ob.innerHTML = src.innerHTML;
+  function syncOppActors(){
+    var r = document.getElementById('oppRunner');
+    var g = document.getElementById('oppGoal');
+    try{
+      if(r && typeof HEROES!=='undefined' && typeof P!=='undefined' && HEROES[P.hero]){
+        r.innerHTML = HEROES[P.hero].svg;
+      }
+      if(g && typeof VIL!=='undefined' && typeof VIL.eat==='function'){
+        g.innerHTML = VIL.eat('');
+      }
+    }catch(e){}
   }
-  function drawOppGauge(done, total){
+  function placeOppHero(done, instant){
+    var r = document.getElementById('oppRunner');
+    var gauge = document.getElementById('oppGauge');
+    if(!r || !gauge || !r.parentElement) return;
+    var road = r.parentElement.getBoundingClientRect();
+    var w = r.getBoundingClientRect().width || 44;
+    var cells = gauge.children;
+    var x = 0;
+    if(done > 0 && cells[done-1]){
+      var c = cells[done-1].getBoundingClientRect();
+      x = c.left + c.width/2 - road.left - w/2;
+    }
+    if(instant){
+      r.classList.add('still');
+      r.style.left = Math.max(0, x)+'px';
+      void r.offsetWidth;
+      r.classList.remove('still');
+    } else {
+      r.style.left = Math.max(0, x)+'px';
+      r.classList.remove('pow');
+      r.classList.add('walking');
+      setTimeout(function(){ r.classList.remove('walking'); r.classList.add('pow'); }, 750);
+    }
+  }
+  function drawOppGauge(done, total, instant){
     var g = document.getElementById('oppGauge'); if(!g) return;
     var h = '';
     for(var i=0;i<total;i++) h += '<i class="'+(i<done?'on':'')+'"></i>';
     g.innerHTML = h;
     var sub = document.getElementById('oppSub');
     if(sub) sub.textContent = '짝꿍 '+done+'/'+total;
+    requestAnimationFrame(function(){ placeOppHero(done, instant); });
   }
-  function startOpp(mode){
-    mode = mode || 'quiz';
-    ensureOppScreen();
-    syncOppBuddy();
+  function oppHitVil(){
+    var g = document.getElementById('oppGoal'); if(!g) return;
+    g.classList.remove('hit','ouch');
+    void g.offsetWidth;
+    g.classList.add('ouch');
+  }
+  function showOppPicker(){
+    var s = ensureOppScreen();
+    s.classList.add('choosing');
+    var sub = document.getElementById('oppSub');
+    if(sub) sub.textContent = '전체 '+OPPS.length+'쌍';
     if(typeof show==='function') show('opp');
     else {
       document.querySelectorAll('.screen').forEach(function(sc){ sc.classList.remove('on'); });
-      document.getElementById('opp').classList.add('on');
+      s.classList.add('on');
     }
-    var mQuiz = document.getElementById('oppMQuiz'), mMatch = document.getElementById('oppMMatch');
-    mQuiz.classList.toggle('on', mode==='quiz');
-    mMatch.classList.toggle('on', mode==='match');
-    mQuiz.onclick = function(){ beep(true); startOpp('quiz'); };
-    mMatch.onclick = function(){ beep(true); startOpp('match'); };
+    var pq = document.getElementById('oppPickQuiz'), pm = document.getElementById('oppPickMatch'), bk = document.getElementById('oppBack');
+    if(pq) pq.onclick = function(){ beep(true); startOpp('quiz'); };
+    if(pm) pm.onclick = function(){ beep(true); startOpp('match'); };
+    if(bk) bk.onclick = function(){ beep(true); showOppPicker(); };
+  }
+  function startOpp(mode){
+    mode = mode || 'quiz';
+    var s = ensureOppScreen();
+    s.classList.remove('choosing');
+    syncOppActors();
+    if(typeof show==='function') show('opp');
+    else {
+      document.querySelectorAll('.screen').forEach(function(sc){ sc.classList.remove('on'); });
+      s.classList.add('on');
+    }
+    var bk = document.getElementById('oppBack');
+    if(bk) bk.onclick = function(){ beep(true); try{ window.speechSynthesis && speechSynthesis.cancel(); }catch(e){} showOppPicker(); };
     var box = document.getElementById('oppMain');
 
     if(mode==='match'){
       var sub = shuf(OPPS).slice(0,4), left = shuf(sub), right = shuf(sub), selL=null, done=0;
       function drawMatch(){
-        drawOppGauge(done, sub.length);
+        drawOppGauge(done, sub.length, done===0);
         if(done>=sub.length){
           updateOppCard(100);
           box.innerHTML = '<div class="oppAsk"><div style="font-size:64px">🤝🎉</div><b style="font-size:28px;font-weight:400">4쌍 모두 연결했어요!</b><button class="oppDoneBtn" id="oppAg" type="button">다른 4쌍 해 보기</button></div>';
@@ -7339,7 +7501,8 @@ hot?hot.ready(start):start(hot?.data??{});
               msg.className='oppSay'; msg.textContent=selL.dataset.a+' ↔ '+btn.dataset.b+'! 딱 맞았어!';
               say(selL.dataset.a+', '+btn.dataset.b+'!', 0.85);
               selL=null;
-              drawOppGauge(done, sub.length);
+              drawOppGauge(done, sub.length, false);
+              oppHitVil();
               if(done>=sub.length) setTimeout(drawMatch, 900);
             } else {
               btn.classList.add('bad'); beep(false);
@@ -7355,7 +7518,7 @@ hot?hot.ready(start):start(hot?.data??{});
 
     var idx = 0, list = shuf(OPPS).slice(0,8);
     function render(){
-      drawOppGauge(idx, list.length);
+      drawOppGauge(idx, list.length, idx===0);
       if(idx >= list.length){
         updateOppCard(100);
         box.innerHTML = '<div class="oppAsk"><div style="font-size:64px">🤝🎉</div><b style="font-size:28px;font-weight:400">반대말 '+list.length+'개를 다 찾았어요!</b><button class="oppDoneBtn" id="oppAg" type="button">한 번 더 하기</button></div>';
@@ -7390,6 +7553,8 @@ hot?hot.ready(start):start(hot?.data??{});
             slot.classList.remove('blank'); slot.classList.add('filled');
             slot.innerHTML = '<span class="oe">'+cur.be+'</span><b>'+cur.b+'</b>';
             beep(true);
+            oppHitVil();
+            drawOppGauge(idx+1, list.length, false);
             msg.className='oppSay'; msg.textContent=cur.a+' ↔ '+cur.b+'! 정답!';
             tip.textContent = cur.tip;
             say('맞았어! '+cur.tip, 0.85);
@@ -7488,7 +7653,7 @@ hot?hot.ready(start):start(hot?.data??{});
   /* 카드 연결 */
   document.getElementById('wSent').addEventListener('click', function(){ beep(true); startSent(); });
   document.getElementById('wTwin').addEventListener('click', function(){ beep(true); startTwin(); });
-  document.getElementById('wOpp').addEventListener('click',  function(){ beep(true); startOpp(); });
+  document.getElementById('wOpp').addEventListener('click',  function(){ beep(true); showOppPicker(); });
   document.getElementById('wBook').addEventListener('click', function(){ beep(true); startBook(); });
 })();
 </script>
