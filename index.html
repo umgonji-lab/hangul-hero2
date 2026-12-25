@@ -9801,10 +9801,10 @@ hot?hot.ready(start):start(hot?.data??{});
         readTimer = setTimeout(function(){ if(mySeq === readSeq) setLit(-1); }, 700);
       }
       // boundary 이벤트가 없는 브라우저용: 글자 수 비례 타이머로 순차 표시
-      var t = 140;
+      var t = 110;
       words.forEach(function(w,i){
         var syl = (w.match(/[\uAC00-\uD7A3]/g) || []).length || w.length;
-        var dur = Math.max(360, syl * 260) + (/[.!?]$/.test(w) ? 250 : 0);
+        var dur = Math.max(290, syl * 210) + (/[.!?]$/.test(w) ? 200 : 0);
         readTimers.push(setTimeout(function(){ setLit(i); }, t));
         t += dur;
       });
