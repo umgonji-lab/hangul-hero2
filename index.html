@@ -9823,10 +9823,10 @@ hot?hot.ready(start):start(hot?.data??{});
           var vs = speechSynthesis.getVoices() || [];
           var ko = vs.filter(function(v){ return /ko/i.test(v.lang); });
           if(ko.length) u.voice = ko[0];
-          var boundarySeen = false;
           u.onboundary = function(e){
             if(mySeq !== readSeq || typeof e.charIndex !== 'number') return;
-            if(!boundarySeen){ boundarySeen = true; clearTimers(); }
+            // boundary가 와도 타이머는 끄지 않는다. 노란 체크는 타이머대로 가고,
+            // boundary는 타이머보다 앞설 때만 반영된다(setLit이 뒤로 되돌리기를 막음).
             var idx = 0;
             for(var i=0;i<offsets.length;i++){ if(e.charIndex >= offsets[i]) idx = i; }
             setLit(idx);
