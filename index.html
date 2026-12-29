@@ -6616,15 +6616,15 @@ body.scr-book #book:not(.choosing) .natMain{
 </style>
 <style id="bk-landscape-fit">/* 펼친 폴드·태블릿 가로: 책을 화면 높이에 맞춰 가운데, 버튼까지 한 화면에 */
 @media (min-width:760px) and (min-aspect-ratio:1/1){
-  body.scr-book #book{max-width:none!important;padding:8px 16px 10px!important;gap:6px!important;}
-  body.scr-book #book:not(.choosing) .tRoad{--w:40px!important;height:62px!important;}
-  .bkSeaTiles.bkTileDock{min-height:92px!important;margin:0 auto 2px!important;gap:2px!important;}
-  .bkSeaTiles .bkSeaTileRow{min-height:44px!important;}
-  .bkSeaTiles .bkSeaTile{height:44px!important;max-width:52px!important;font-size:26px!important;}
-  .bkSeaTiles .bkSeaExplain{min-height:44px!important;}
-  .bkSeaTiles .bkChip{min-width:44px!important;height:44px!important;font-size:22px!important;}
-  .bkReadSpread.bkV2,.bkReadSpread.bkV2.bkExact,.bkReadSpread.bkV2.bkXmasExact{width:min(97vw,calc((100svh - 248px) * 1024 / 673))!important;}
-  .bkReadSpread.bkV2.bkWhaleExact{width:min(97vw,calc((100svh - 248px) * 1024 / 652))!important;}
+  body.scr-book #book{max-width:none!important;height:100dvh!important;min-height:0!important;box-sizing:border-box!important;padding:6px 16px 8px!important;gap:4px!important;justify-content:center!important;}
+  body.scr-book #book:not(.choosing) .tRoad{--w:36px!important;height:56px!important;}
+  .bkSeaTiles.bkTileDock{min-height:84px!important;margin:0 auto 2px!important;gap:2px!important;}
+  .bkSeaTiles .bkSeaTileRow{min-height:40px!important;}
+  .bkSeaTiles .bkSeaTile{height:40px!important;max-width:50px!important;font-size:24px!important;}
+  .bkSeaTiles .bkSeaExplain{min-height:40px!important;}
+  .bkSeaTiles .bkChip{min-width:40px!important;height:40px!important;font-size:21px!important;}
+  .bkReadSpread.bkV2,.bkReadSpread.bkV2.bkExact,.bkReadSpread.bkV2.bkXmasExact{width:min(94vw,calc((100dvh - 340px) * 1024 / 673))!important;}
+  .bkReadSpread.bkV2.bkWhaleExact{width:min(94vw,calc((100dvh - 340px) * 1024 / 652))!important;}
   .bkV2FootNav{margin-top:4px!important;}
   .bkShelfBtn{padding:8px 18px!important;font-size:18px!important;}
 }
