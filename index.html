@@ -6629,6 +6629,17 @@ body.scr-book #book:not(.choosing) .natMain{
   .bkShelfBtn{padding:8px 18px!important;font-size:18px!important;}
 }
 </style>
+<style id="bk-shelf-portrait-fit">/* 책꽂이 표지: 그림 전체 보이게(잘림 방지) + 펼친 세로 화면 가운데 정렬 */
+.bkRealBook img{object-fit:contain!important;object-position:center bottom!important;}
+@media (min-width:700px) and (max-aspect-ratio:1/1){
+  body.scr-book #book.choosing{height:100dvh!important;min-height:0!important;box-sizing:border-box!important;overflow:hidden!important;}
+  body.scr-book #book.choosing .natMain{flex:1 1 auto!important;min-height:0!important;justify-content:center!important;}
+  .bkRealShelf{flex:1 1 auto!important;justify-content:center!important;gap:clamp(40px,8dvh,84px)!important;padding:12px 0 20px!important;box-sizing:border-box!important;}
+  .bkOakBooks{width:min(97vw,1100px)!important;gap:clamp(14px,2.4vw,30px)!important;padding:0 clamp(10px,2vw,24px)!important;}
+  .bkRealBook img{width:100%!important;height:auto!important;aspect-ratio:220/390!important;max-height:none!important;object-fit:contain!important;object-position:center bottom!important;}
+  .bkOakLabel{font-size:clamp(13px,1.8vw,17px)!important;}
+}
+</style>
 </head>
 <body>
 <button class="fsb" id="fsBtn" aria-label="전체 화면"><svg viewBox="0 0 24 24" fill="none" stroke="#21325E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="fsIco" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
