@@ -6614,6 +6614,21 @@ body.scr-book #book:not(.choosing) .natMain{
 @keyframes bkChipPop{from{opacity:0;transform:scale(.6) translateY(6px);}to{opacity:1;transform:scale(1) translateY(0);}}
 .bkReadSpread.bkV2.bkWhaleExact .bkV2Words{font-size:clamp(20px,4.2vw,48px)!important;}
 </style>
+<style id="bk-landscape-fit">/* 펼친 폴드·태블릿 가로: 책을 화면 높이에 맞춰 가운데, 버튼까지 한 화면에 */
+@media (min-width:760px) and (min-aspect-ratio:1/1){
+  body.scr-book #book{max-width:none!important;padding:8px 16px 10px!important;gap:6px!important;}
+  body.scr-book #book:not(.choosing) .tRoad{--w:40px!important;height:62px!important;}
+  .bkSeaTiles.bkTileDock{min-height:92px!important;margin:0 auto 2px!important;gap:2px!important;}
+  .bkSeaTiles .bkSeaTileRow{min-height:44px!important;}
+  .bkSeaTiles .bkSeaTile{height:44px!important;max-width:52px!important;font-size:26px!important;}
+  .bkSeaTiles .bkSeaExplain{min-height:44px!important;}
+  .bkSeaTiles .bkChip{min-width:44px!important;height:44px!important;font-size:22px!important;}
+  .bkReadSpread.bkV2,.bkReadSpread.bkV2.bkExact,.bkReadSpread.bkV2.bkXmasExact{width:min(97vw,calc((100svh - 248px) * 1024 / 673))!important;}
+  .bkReadSpread.bkV2.bkWhaleExact{width:min(97vw,calc((100svh - 248px) * 1024 / 652))!important;}
+  .bkV2FootNav{margin-top:4px!important;}
+  .bkShelfBtn{padding:8px 18px!important;font-size:18px!important;}
+}
+</style>
 </head>
 <body>
 <button class="fsb" id="fsBtn" aria-label="전체 화면"><svg viewBox="0 0 24 24" fill="none" stroke="#21325E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="fsIco" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
