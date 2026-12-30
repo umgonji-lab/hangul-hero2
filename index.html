@@ -5070,6 +5070,8 @@ body.scr-opp #opp .tRoad .goal svg{
 #fMicBar.on{display:flex;}
 #fMicBar{flex-direction:column;gap:8px;padding:12px 14px;}
 #fMicBar .fmTiles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;}
+#fMicBar .fmRow{display:flex;align-items:center;justify-content:center;gap:10px;}
+#fMicBar .fmRow .cls{min-width:44px!important;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;font-size:18px!important;flex:none!important;}
 #fMicBar .fmTile{display:grid;place-items:center;width:clamp(54px,9.5dvh,76px);height:clamp(54px,9.5dvh,76px);font-size:clamp(38px,6.8dvh,54px);line-height:1;color:#21325E;background:#FFF6EC;border:3px dashed #F0C26B;border-radius:16px;}
 @media (min-width:600px) and (min-aspect-ratio:1/1){
   body.scr-fac #fac.free{position:relative;}
@@ -10031,10 +10033,8 @@ hot?hot.ready(start):start(hot?.data??{});
       bar.classList.remove('listening');
       bar.innerHTML =
         '<span class="fmTxt">들은 말'+(safeR!==safeW?' <small style="color:#8A7E6E">('+safeR+')</small>':'')+'</span>'+
-        '<div class="fmTiles" aria-label="'+safeW+'">'+safeW.split('').map(function(ch){return '<span class="fmTile">'+ch+'</span>';}).join('')+'</div>'+
-        '<div class="fmActs">'+
-          '<button type="button" class="cls" aria-label="닫기">✕</button>'+
-        '</div>';
+        '<div class="fmRow"><div class="fmTiles" aria-label="'+safeW+'">'+safeW.split('').map(function(ch){return '<span class="fmTile">'+ch+'</span>';}).join('')+'</div>'+
+          '<button type="button" class="cls" aria-label="닫기">✕</button></div>';
       bar.classList.add('on');
       bar.querySelector('.cls').onclick = function(){ bar.classList.remove('on'); };
       sayKo(word+'!', 0.85);
