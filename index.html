@@ -5068,6 +5068,13 @@ body.scr-opp #opp .tRoad .goal svg{
   color:#21325E;
 }
 #fMicBar.on{display:flex;}
+#fMicBar{flex-direction:column;gap:8px;padding:12px 14px;}
+#fMicBar .fmTiles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;}
+#fMicBar .fmTile{display:grid;place-items:center;width:clamp(54px,9.5dvh,76px);height:clamp(54px,9.5dvh,76px);font-size:clamp(38px,6.8dvh,54px);line-height:1;color:#21325E;background:#FFF6EC;border:3px dashed #F0C26B;border-radius:16px;}
+@media (min-width:600px) and (min-aspect-ratio:1/1){
+  body.scr-fac #fac.free{position:relative;}
+  body.scr-fac #fac.free #fMicBar{position:absolute;left:18px;top:44dvh;width:min(42vw,500px);margin:0;z-index:20;}
+}
 #fMicBar.listening{
   background:#FFF4F1;
   border-color:#F3A89C;
@@ -9998,7 +10005,9 @@ hot?hot.ready(start):start(hot?.data??{});
     var bar = document.createElement('div');
     bar.id = 'fMicBar';
     bar.setAttribute('role','status');
-    fNote.parentNode.insertBefore(bar, fNote);
+    var fWork = document.querySelector('#fac .fWork');
+    if(fWork && fWork.parentNode) fWork.parentNode.insertBefore(bar, fWork);
+    else fNote.parentNode.insertBefore(bar, fNote);
 
     var setListeningUI = function(on){
       btn.classList.toggle('listening', !!on);
@@ -10021,7 +10030,8 @@ hot?hot.ready(start):start(hot?.data??{});
       var safeR = String(raw||'').replace(/[<>&"]/g,'');
       bar.classList.remove('listening');
       bar.innerHTML =
-        '<span class="fmTxt">들은 말: <b class="fmWord">'+safeW+'</b>'+(safeR!==safeW?' <small style="color:#8A7E6E">('+safeR+')</small>':'')+'</span>'+
+        '<span class="fmTxt">들은 말'+(safeR!==safeW?' <small style="color:#8A7E6E">('+safeR+')</small>':'')+'</span>'+
+        '<div class="fmTiles" aria-label="'+safeW+'">'+safeW.split('').map(function(ch){return '<span class="fmTile">'+ch+'</span>';}).join('')+'</div>'+
         '<div class="fmActs">'+
           '<button type="button" class="go" id="fmGoalBtn">🎯 따라 만들기</button>'+
           '<button type="button" id="fmNoteBtn">📒 바로 쓰기</button>'+
