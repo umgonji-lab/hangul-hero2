@@ -10033,21 +10033,11 @@ hot?hot.ready(start):start(hot?.data??{});
         '<span class="fmTxt">들은 말'+(safeR!==safeW?' <small style="color:#8A7E6E">('+safeR+')</small>':'')+'</span>'+
         '<div class="fmTiles" aria-label="'+safeW+'">'+safeW.split('').map(function(ch){return '<span class="fmTile">'+ch+'</span>';}).join('')+'</div>'+
         '<div class="fmActs">'+
-          '<button type="button" class="go" id="fmGoalBtn">🎯 따라 만들기</button>'+
-          '<button type="button" id="fmNoteBtn">📒 바로 쓰기</button>'+
           '<button type="button" class="cls" aria-label="닫기">✕</button>'+
         '</div>';
       bar.classList.add('on');
-      document.getElementById('fmGoalBtn').onclick = function(){
-        if(window.__hgSetGoal && window.__hgSetGoal(word)) bar.classList.remove('on');
-        else showMsg('이 글자는 만들 수 없어요. 다른 말을 해 봐!');
-      };
-      document.getElementById('fmNoteBtn').onclick = function(){
-        if(window.__hgPutNote) window.__hgPutNote(word);
-        bar.classList.remove('on');
-      };
       bar.querySelector('.cls').onclick = function(){ bar.classList.remove('on'); };
-      sayKo(word+'! 따라 만들기나 바로 쓰기를 눌러 봐!', 0.85);
+      sayKo(word+'!', 0.85);
     };
 
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
