@@ -6655,6 +6655,16 @@ body.scr-book #book:not(.choosing) .natMain{
   .bkRealBook img{width:100%!important;height:auto!important;aspect-ratio:220/374!important;max-height:none!important;object-fit:contain!important;}
   .bkOakLabel{font-size:clamp(13px,1.8vw,17px)!important;}
 }
+/* 책 높이 약 12% 축소: 표지 비율 유지한 채 너비만 줄이고, 행 간격·세로 균형 보정 */
+.bkRealBook img{width:88%!important;}
+.bkRealShelf{gap:clamp(20px,4.5svh,44px)!important;flex:1 1 auto!important;justify-content:space-evenly!important;}
+@media (min-width:700px) and (min-aspect-ratio:1/1){
+  .bkOakBooks{width:min(97vw,1100px,calc((100dvh - 215px) * 0.94))!important;}
+  .bkRealBook img{width:88%!important;}
+}
+@media (min-width:700px) and (max-aspect-ratio:1/1){
+  .bkRealBook img{width:88%!important;}
+}
 </style>
 </head>
 <body>
