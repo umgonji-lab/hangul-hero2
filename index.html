@@ -7892,7 +7892,6 @@ const refreshVilDisplays=oldName=>{document.querySelectorAll('svg[aria-label]').
  ['x','y','width','height','class','style'].forEach(a=>{if(svg.hasAttribute(a))ns.setAttribute(a,svg.getAttribute(a))});
  svg.replaceWith(ns)});
  const wm=$('wdMsg');if(wm&&oldName&&wm.textContent.includes(oldName))wm.textContent=wm.textContent.split(oldName).join(VN())};
-window.__openVilQ=openVilQ;
 $('misVil').addEventListener('click',()=>{if($('mis').classList.contains('on')&&!$('ready').classList.contains('on'))openVilQ()});
 [['ls','listen'],['tr','train'],['wq','wordq']].forEach(([k,id])=>{const g=$(k+'Goal');g&&g.addEventListener('click',e=>{e.stopPropagation();const sc=$(id);if(sc.classList.contains('on')&&!sc.classList.contains('intro')&&!$('ready').classList.contains('on'))openVilQ()})});
 $('vilQ').addEventListener('click',e=>{if(e.target.id==='vilQ'){$('vilQ').classList.remove('on');return}const b=e.target.closest('#vqGrid button');if(!b||b.dataset.face)return;vqPick=b.dataset.k;$('vqGrid').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));tone([523,440]);speak(VK(vqPick).name+'!')});
@@ -8738,18 +8737,6 @@ hot?hot.ready(start):start(hot?.data??{});
       vEl.dataset.pk='1'; vEl.setAttribute('role','button'); vEl.setAttribute('tabindex','0'); vEl.setAttribute('aria-label','악당 바꾸기');
       vEl.addEventListener('click',function(){ var cv=document.getElementById('chVil'); if(cv) cv.click(); });
     }
-  }catch(e){}
-
-  /* 반대말·문장·다른 글자·동화책 화면: 악당(goal) 누르면 악당 바꾸기, 영웅(runner) 누르면 영웅 바꾸기 */
-  try{
-    document.addEventListener('click',function(e){
-      if(!e.target||!e.target.closest) return;
-      if(e.target.closest('#vilQ,#heroQ')) return;
-      var g=e.target.closest('#opp .goal,#sent .goal,#twin .goal,#book .goal');
-      if(g){ if(window.__openVilQ) window.__openVilQ(); return; }
-      var r=e.target.closest('#opp .runner,#sent .runner,#twin .runner,#book .runner');
-      if(r&&window.__openHeroQ) window.__openHeroQ();
-    });
   }catch(e){}
 
   /* 부모님 🔒 모달: 닫기 버튼 + 바깥 영역 탭으로 닫기 (크롬·모바일에서 아래로 잘리지 않게 보장) */
