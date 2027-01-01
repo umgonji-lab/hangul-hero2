@@ -7901,11 +7901,23 @@ const openHeroQ=()=>{hqPick=null;$('hqGrid').innerHTML=Object.entries(HEROES).ma
 $('hqVil').addEventListener('click',()=>{$('heroQ').classList.remove('on');openVilQ()});
 $('misHero').addEventListener('click',()=>{if($('mis').classList.contains('on'))openHeroQ()});
 [['ls','listen'],['tr','train'],['wq','wordq']].forEach(([k,id])=>{const r=$(k+'Runner');r&&r.addEventListener('click',e=>{e.stopPropagation();const sc=$(id);if(sc.classList.contains('on')&&!sc.classList.contains('intro'))openHeroQ()})});
+/* 악당·영웅이 나오는 화면은 어디서든 캐릭터를 누르면 바꾸기 창 (이미 연결된 화면·고르기 격자·인트로·클릭 통과 요소 제외, UI 변경 없음) */
+document.addEventListener('click',e=>{
+ if(document.body.classList.contains('galOn'))return;
+ const v=e.target.closest('#oppGoal,#sentGoal,#twinGoal,#bookGoal,#winVil,#wdVil,#wmVil,#forest .wVil');
+ const h=v?null:e.target.closest('#oppRunner,#sentRunner,#twinRunner,#bookRunner,#winHero,#readyHero,#byeHero,#mHero,.wpHero');
+ const t=v||h;if(!t)return;
+ const r=t.getBoundingClientRect();if(!r.width||!r.height)return;
+ const sc=t.closest('.screen');if(sc&&!sc.classList.contains('on'))return;
+ if($('vilQ').classList.contains('on')||$('heroQ').classList.contains('on'))return;
+ e.preventDefault();e.stopPropagation();
+ if(v)openVilQ();else openHeroQ();
+},true);
 let hqPick=null,vqPick=null;
 $('hqX').addEventListener('click',()=>{hqPick=null;$('heroQ').classList.remove('on');tone([659,523])});$('vqX').addEventListener('click',()=>{vqPick=null;$('vilQ').classList.remove('on');tone([659,523])});
 $('heroQ').addEventListener('click',e=>{if(e.target.id==='heroQ'){$('heroQ').classList.remove('on');return}const b=e.target.closest('#hqGrid button');if(!b||b.dataset.face)return;hqPick=b.dataset.k;$('hqGrid').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));tone([660,880]);speak(HEROES[hqPick].name+'!')});
 $('hqNo').addEventListener('click',()=>{$('heroQ').classList.remove('on');if(!hqPick||hqPick===P.hero){tone([659,523]);return}
- P.hero=hqPick;hqPick=null;save();const h=HEROES[P.hero];$('misHero').innerHTML=h.svg;['ls','tr','wq'].forEach(k=>{const r=$(k+'Runner');if(r)r.innerHTML=h.svg});const lm=document.querySelector('#q .lmH');if(lm)lm.innerHTML=h.svg;['opp','sent','twin','book'].forEach(k=>{const r=$(k+'Runner');if(r)r.innerHTML=h.svg});['lsIntroH','trIntroH','wqIntroH','winHero','readyHero','wqHero','hpH'].forEach(id=>{const e=$(id);if(e&&e.innerHTML)e.innerHTML=h.svg});placeHero();drawBuddies();if($('homeHero'))$('homeHero').innerHTML=h.svg;if($('vil').classList.contains('on')&&$('vil').classList.contains('map'))drawMap();tone([392,523,659,784]);speak(h.name+' 출동!')});
+ P.hero=hqPick;hqPick=null;save();const h=HEROES[P.hero];$('misHero').innerHTML=h.svg;['ls','tr','wq'].forEach(k=>{const r=$(k+'Runner');if(r)r.innerHTML=h.svg});const lm=document.querySelector('#q .lmH');if(lm)lm.innerHTML=h.svg;['opp','sent','twin','book'].forEach(k=>{const r=$(k+'Runner');if(r)r.innerHTML=h.svg});['lsIntroH','trIntroH','wqIntroH','winHero','readyHero','wqHero','hpH','byeHero'].forEach(id=>{const e=$(id);if(e&&e.innerHTML)e.innerHTML=h.svg});placeHero();drawBuddies();document.querySelectorAll('.wpHero').forEach(e=>e.innerHTML=h.svg);if($('homeHero'))$('homeHero').innerHTML=h.svg;if($('vil').classList.contains('on')&&$('vil').classList.contains('map'))drawMap();tone([392,523,659,784]);speak(h.name+' 출동!')});
 const startMission=()=>{QS=build(M());qi=0;waitNext=false;busy=false;const tok=++misTok;$('q').innerHTML=`<div class="launchMsg" role="button" tabindex="0"><div class="lmH">${HEROES[P.hero].svg}</div><b>${tgt()} 구하러 출동!</b><small class="lmTap">눌러서 바로 시작 ▶</small></div>`;$('askTxt').textContent='';$('misSay').textContent='';gaugeDraw();$('ready').classList.remove('on');$('nextBtn').classList.remove('on');$('tapNote').classList.remove('on');const r=$('misHero');r.classList.add('still');r.style.left='0px';void r.offsetWidth;r.classList.remove('still');r.innerHTML=HEROES[P.hero].svg;$('misVil').innerHTML=VIL.eat(tgt());show('mis');let go=false;const first=()=>{if(go||tok!==misTok||!$('mis').classList.contains('on'))return;go=true;render()};const lmEl=$('q').querySelector('.launchMsg');if(lmEl){lmEl.addEventListener('click',e=>{e.stopPropagation();window.__hgStopVoice&&window.__hgStopVoice();first()});}const hk1=vPick('go');if(hk1){playClip(hk1,()=>{const h8=()=>{const k8=vcOn('h8')&&Math.random()<.5?'h8':null;if(k8)setTimeout(()=>playClip(k8,first),200);else first()};if(vcOn('v1'))setTimeout(()=>playClip('v1',h8),200);else first()})}else speak(callName()+', 출동! '+J(tgt(),'을','를')+' 되찾으러 가자!',()=>{if(vcOn('v1'))playClip('v1',first);else first()});setTimeout(()=>{if(go)return;try{vcAud&&vcAud.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}first()},9000)};
 const anim=(id,c)=>{const el=$(id);el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
 // 글자 강조: 천천히, 또박또박, 글자가 크게 커짐
