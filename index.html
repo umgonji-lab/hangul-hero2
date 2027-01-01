@@ -6665,6 +6665,12 @@ body.scr-book #book:not(.choosing) .natMain{
 @media (min-width:700px) and (max-aspect-ratio:1/1){
   .bkRealBook img{width:88%!important;}
 }
+
+/* 영웅·악당 눌러서 바꾸기: tRoad 캐릭터 pointer-events 복구 (동화책·반대말·문장·다른 글자) */
+body.scr-book #book .tRoad .runner,body.scr-book #book .tRoad .goal,
+body.scr-opp #opp .tRoad .runner,body.scr-opp #opp .tRoad .goal,
+body.scr-sent #sent .tRoad .runner,body.scr-sent #sent .tRoad .goal,
+body.scr-twin #twin .tRoad .runner,body.scr-twin #twin .tRoad .goal{pointer-events:auto!important;cursor:pointer}
 </style>
 </head>
 <body>
