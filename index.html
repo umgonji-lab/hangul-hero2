@@ -6609,17 +6609,18 @@ body.scr-book #book:not(.choosing) .natMain{
 .bkReadSpread.bkV2 .bkWord.bkV2Word.lit{box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important;}
 </style>
 <style id="bk-sea-word-tiles">/* 동화책 전부: 글자 칸은 책 위 빈 공간에, 책은 책대로 */
-.bkSeaTiles.bkTileDock{min-height:clamp(118px,17vw,126px);width:min(96%,760px);margin:2px auto 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;}
-.bkSeaTiles .bkSeaTileRow{display:flex;gap:clamp(4px,1vw,8px);justify-content:center;width:100%;min-height:clamp(48px,8vw,58px);}
-.bkSeaTiles .bkSeaTile{flex:1 1 0;min-width:0;max-width:60px;height:clamp(48px,8vw,58px);border-radius:14px;background:rgba(255,255,255,.92);border:3px solid #FF8A65;color:#1D3566;font-family:'Jua','Noto Sans KR',sans-serif;font-size:clamp(22px,3.8vw,32px);line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 3px 8px rgba(180,110,60,.16);}
-.bkSeaTiles .bkSeaTile.on{background:#FF8A65;color:#fff;}
-.bkSeaTiles .bkSeaExplain{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.2vw,8px);width:100%;min-height:clamp(44px,7vw,52px);font-family:'Jua','Noto Sans KR',sans-serif;white-space:nowrap;}
-.bkSeaTiles .bkChip{min-width:clamp(38px,11vw,52px);height:clamp(44px,7vw,52px);padding:0 8px;border-radius:14px;background:#fff;font-size:clamp(20px,5.5vw,26px);line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(180,110,60,.18);animation:bkChipPop .28s cubic-bezier(.34,1.56,.64,1) both;}
-.bkSeaTiles .bkChip.cho{color:#3B6FE0;}
-.bkSeaTiles .bkChip.jung{color:#E85D3D;}
-.bkSeaTiles .bkChip.jong{color:#2E9E5B;}
-.bkSeaTiles .bkChip.result{background:#FFE066;color:#1D3566;}
-.bkSeaTiles .bkChipOp{font-size:clamp(18px,5vw,24px);font-weight:800;color:#B08968;animation:bkChipPop .28s ease both;}
+.bkSeaTiles.bkTileDock{min-height:clamp(158px,23vw,168px);width:min(96%,760px);margin:2px auto 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;box-sizing:border-box;}
+.bkSeaTiles .bkSeaTileRow{display:flex;gap:clamp(6px,1.6vw,10px);justify-content:center;width:100%;min-height:56px;}
+.bkSeaTiles .bkSeaTile{flex:1 1 0;min-width:0;max-width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.75);border:2px dashed #D8C3AE;color:#1D3566;font-family:'Jua','Noto Sans KR',sans-serif;font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-sizing:border-box;}
+.bkSeaTiles .bkSeaTile.on{background:#FFE08A;border:3px solid #F5A623;color:#1D3566;box-shadow:0 4px 10px rgba(245,166,35,.35);}
+.bkSeaTiles .bkSeaExplain{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.6vw,10px);width:fit-content;max-width:100%;min-height:92px;padding:10px clamp(8px,2.5vw,16px);background:#FFF7E6;border:2px solid #F5A623;border-radius:22px;box-shadow:0 6px 16px rgba(180,110,60,.14);font-family:'Jua','Noto Sans KR',sans-serif;white-space:nowrap;box-sizing:border-box;}
+.bkSeaTiles .bkSeaExplain:empty{visibility:hidden;}
+.bkSeaTiles .bkChip{flex:0 1 auto;min-width:clamp(44px,15vw,64px);height:clamp(52px,16vw,64px);padding:0 6px;border-radius:16px;background:#fff;font-size:clamp(28px,9vw,36px);line-height:1;display:flex;align-items:center;justify-content:center;box-sizing:border-box;animation:bkChipPop .28s cubic-bezier(.34,1.56,.64,1) both;}
+.bkSeaTiles .bkChip.cho{background:#DCEBFF;color:#2563EB;}
+.bkSeaTiles .bkChip.jung{background:#FFE1D6;color:#E4572E;}
+.bkSeaTiles .bkChip.jong{background:#DDF3E4;color:#1E8A4C;}
+.bkSeaTiles .bkChip.result{min-width:clamp(52px,17vw,72px);height:clamp(60px,18vw,72px);border-radius:18px;background:#FFE08A;border:3px solid #F5A623;color:#1D3566;font-size:clamp(34px,10.5vw,42px);box-sizing:border-box;}
+.bkSeaTiles .bkChipOp{font-size:clamp(22px,7vw,28px);font-weight:900;color:#222;animation:bkChipPop .28s ease both;}
 @keyframes bkChipPop{from{opacity:0;transform:scale(.6) translateY(6px);}to{opacity:1;transform:scale(1) translateY(0);}}
 .bkReadSpread.bkV2.bkWhaleExact .bkV2Words{font-size:clamp(20px,4.2vw,48px)!important;}
 </style>
@@ -6627,13 +6628,15 @@ body.scr-book #book:not(.choosing) .natMain{
 @media (min-width:760px) and (min-aspect-ratio:1/1){
   body.scr-book #book{max-width:none!important;height:100dvh!important;min-height:0!important;box-sizing:border-box!important;padding:6px 16px 8px!important;gap:4px!important;justify-content:center!important;}
   body.scr-book #book:not(.choosing) .tRoad{--w:36px!important;height:56px!important;}
-  .bkSeaTiles.bkTileDock{min-height:84px!important;margin:0 auto 2px!important;gap:2px!important;}
-  .bkSeaTiles .bkSeaTileRow{min-height:40px!important;}
-  .bkSeaTiles .bkSeaTile{height:40px!important;max-width:50px!important;font-size:24px!important;}
-  .bkSeaTiles .bkSeaExplain{min-height:40px!important;}
-  .bkSeaTiles .bkChip{min-width:40px!important;height:40px!important;font-size:21px!important;}
-  .bkReadSpread.bkV2,.bkReadSpread.bkV2.bkExact,.bkReadSpread.bkV2.bkXmasExact{width:min(94vw,calc((100dvh - 340px) * 1024 / 673))!important;}
-  .bkReadSpread.bkV2.bkWhaleExact{width:min(94vw,calc((100dvh - 340px) * 1024 / 652))!important;}
+  .bkSeaTiles.bkTileDock{min-height:112px!important;margin:0 auto 2px!important;gap:4px!important;}
+  .bkSeaTiles .bkSeaTileRow{min-height:44px!important;}
+  .bkSeaTiles .bkSeaTile{height:44px!important;max-width:48px!important;font-size:26px!important;}
+  .bkSeaTiles .bkSeaExplain{min-height:60px!important;padding:6px 12px!important;}
+  .bkSeaTiles .bkChip{min-width:44px!important;height:44px!important;font-size:26px!important;}
+  .bkSeaTiles .bkChip.result{min-width:50px!important;height:50px!important;font-size:30px!important;}
+  .bkSeaTiles .bkChipOp{font-size:22px!important;}
+  .bkReadSpread.bkV2,.bkReadSpread.bkV2.bkExact,.bkReadSpread.bkV2.bkXmasExact{width:min(94vw,calc((100dvh - 368px) * 1024 / 673))!important;}
+  .bkReadSpread.bkV2.bkWhaleExact{width:min(94vw,calc((100dvh - 368px) * 1024 / 652))!important;}
   .bkV2FootNav{margin-top:4px!important;}
   .bkShelfBtn{padding:8px 18px!important;font-size:18px!important;}
 }
